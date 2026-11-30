@@ -58,6 +58,11 @@ function getAgentConfig() {
     burstLimit: intFromEnv('AGENT_BURST_LIMIT', 20, { min: 1, max: 1000 }),
     burstWindowMs: intFromEnv('AGENT_BURST_WINDOW_MS', 10 * 60 * 1000, { min: 1000 }),
     historyTurns: intFromEnv('AGENT_HISTORY_TURNS', 10, { min: 0, max: 50 }),
+    // Stream the provider response so the UI can render an answer progressively.
+    // Set AGENT_UPSTREAM_STREAM=0 to force the legacy single-shot request.
+    upstreamStream: process.env.AGENT_UPSTREAM_STREAM !== '0',
+    // Self-learning: extract structured user facts after each finished turn.
+    memoryEnabled: process.env.AGENT_MEMORY_ENABLED !== '0',
     maxMessageLength: 2000,
   };
 }

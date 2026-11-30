@@ -23,7 +23,7 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 - **Product**: LearnPath, a career/education guidance website for Vietnamese high-school students and parents.
 - **Scope**: admission data is read-only for users and editable by admins through a hidden `/admin` area (sửa đề án tuyển sinh, sửa điểm chuẩn, thêm dữ liệu mới thủ công); home and auth pages are public.
 - **Frontend**: React 18 + Vite 5 + Tailwind 3; 10 protected feature pages plus home, login, register, change password, and a lazy admin area.
-- **Backend**: Express 4 + `sql.js`; the admission DB is loaded into RAM and admin writes go through a guarded engine; auth uses a separate small writable auth DB (schema v7).
+- **Backend**: Express 4 + `sql.js`; the admission DB is loaded into RAM and admin writes go through a guarded engine; auth uses a separate small writable auth DB (schema v11).
 - **Data**: 307 proposal Markdown files; 2,617 score rows; 1,131,975 candidates; 260 schools; 245 blocks in the current DB.
 - **Current risk area**: admin/auth operational limits, the unexpected real auth DB migration, data mapping/coverage, and ranking semantics. See `KNOWN_ISSUES.md`.
 
@@ -56,15 +56,16 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 | Current DB | Loaded | 245 blocks, 260 schools, 2,617 score rows, 307 proposals, 1,131,975 candidates |
 | Import source parser | Pass in temp DB | 260 block files → 281 unique codes; 1 file skipped; 12 zero score cells preserved; 5 all-null candidate rows |
 | Browser E2E | Pass (temporary scripts) | 16 auth/route/UI checks; 19 admin checks on temp DBs |
-| Unit/integration tests | Pass 243/243 | Backend `node:test` suite (shared profile scores, career score/rubric validation, onboarding, target sync, custom questions admin CRUD, schema v8 migration, interest scoring/API/admin, rubric invariants, career match M1–M23, three-component group fit W1–W14 + G1, career config writes U1–U10 + admin API, agent tools/loop/api); temp auth/admission DBs and temp JSON copies; real admission DB untouched |
+| Unit/integration tests | Pass 266/266 | Backend `node:test` suite (shared profile scores, career score/rubric validation, onboarding, target sync, custom questions admin CRUD, schema v11 migration, interest scoring/API/admin, rubric invariants, career match M1–M23, three-component group fit W1–W14 + G1, career config writes U1–U10 + admin API, agent tools/loop/api/detached-run/resume/cancel/memory); temp auth/admission DBs and temp JSON copies; real admission DB untouched |
 | Admin career config | Pass | `GET /api/admin/career/group-config/priorities` lists 143 rows with unique keys; `PUT .../groups` and `PUT .../priorities` validate, back up, write atomically, clear the cache, and audit; no-op saves write nothing; MBTI `c/t` remain null so M stays null |
 | Interest instrument | Pass | 60 RIASEC + 48 pairs; 6 groups × 10, 4 pairs × 12 (6 even + 6 odd); per-item `leftKey`/`rightKey`; T1–T14 scoring tests |
 | Rubric normalization (M-0) | Pass | 145 rubrics → 143 valid, 2 excluded (`entryScore > 30`); 0 valid L2/L3/L5 errors; `RUBRIC_CHANGELOG.md` |
 | Career match M18 | Pass | 143 computable rubrics; median `hocLucFit` 77.6 at 7.0/subject; 33/143 ≥ 95 % |
 | CI | Workflow added | `.github/workflows/ci.yml`: backend tests, frontend build, non-blocking audit; not run on GitHub until push |
 | Admission DB integrity | Pass | SHA-256 unchanged after API/UI/admin tests (`C06329AD8FBB3B8FCC87FAEEB16D5B9ECEA9E8DCB2A19E660B24824ED0ED0F05`) |
-| Real auth DB | v7 (migrated 2026-10-31) | 13 users, 1 admin, 108 interest items, 8 weight rows, 7 config keys; backups `auth.db.v6-backup-20261031130214132` and `auth.db.pre-m0-20261031130214177`; historical v1 backup `auth.db.v1-backup-20261023141514808` (KI-24) |
-| AI provider | Switched 2026-11-23 | `backend/.env` → `https://motapis.com/v1`, `deepseek-v4-flash`; real `/chat/completions` tool round-trip OK; backend 252/252 tests pass |
+| Real auth DB | v11 (migrated 2026-12-01) | 28 users, 1 admin, 108 interest items, 8 weight rows, 7 config keys; v11 added `agent_user_facts` + `chat_messages.status` with backup `auth.db.v10-backup-20261130173730810`; historical backups `auth.db.v6-backup-20261031130214132`, `auth.db.v7-backup-20261107113941850`, `auth.db.v8-backup-20261107165802902`, `auth.db.v9-backup-20261107175949592` (KI-24 covers the v1 backup) |
+| AI provider | Switched 2026-11-23 | `backend/.env` → `https://motapis.com/v1`, `deepseek-v4-flash`; real `/chat/completions` tool round-trip OK |
+| AI agent upgrade | Pass 2026-12-01 | Detached runs + resume + self-learning: backend `npm test` 266/266, frontend `npm test` 22/22, `npm run build` pass; live E2E smoke 26/26 (client disconnected mid-run → answer saved `done`, resume stream replayed `done`, foreign attach 404, 2 facts learned, usage counted); real auth DB migrated v10→v11 with backup |
 
 Important: the 281-block result is from a **temporary** database. The live DB still has 245 blocks until the user approves a rebuild and a backup is made.
 

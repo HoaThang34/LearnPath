@@ -52,7 +52,7 @@ Notes:
 | Charts / Markdown | Recharts; react-markdown + remark-gfm + rehype-raw |
 | Backend | Express 4 + `sql.js` 1.10 (SQLite compiled to WebAssembly) |
 | Admission DB | `backend/database/learnpath.db` (~109 MiB), not committed; public APIs read it, admins write through a guarded engine |
-| Auth DB | `backend/database/auth.db` (small, auto-created if missing, not committed; present with real data, schema v7), writable |
+| Auth DB | `backend/database/auth.db` (small, auto-created if missing, not committed; present with real data, schema v11), writable |
 | Import | `backend/src/database/init.js` |
 | Auth | Custom username/password; Node `crypto` scrypt; server-side sessions; separate admin auth/CSRF/audit; `sql.js` auth DB; user profile |
 | Tests / lint / CI | Committed backend `node:test` suite (206 tests) + GitHub Actions (tests/build/audit); lint and E2E not committed |
@@ -64,7 +64,7 @@ Runtime facts:
 - Vite proxies `/api` to `http://localhost:3001` in development.
 - Production needs a reverse proxy for `/api`, HTTPS, an SPA fallback to `index.html`, the correct `APP_ORIGIN`, and production secrets for admin CSRF/IP hashing.
 - The backend refuses to start if the admission DB is missing. It does not create an old schema (fixed in KI-01).
-- The auth DB schema is versioned with `PRAGMA user_version = 7`; older versions are migrated with a backup. An incompatible or incomplete auth DB stops startup.
+- The auth DB schema is versioned with `PRAGMA user_version = 11`; older versions are migrated with a backup. An incompatible or incomplete auth DB stops startup.
 - Interest module: 108 items (60 RIASEC + 48 pairs) seeded from `backend/src/data/interest_instrument_v1.json`; scoring is pure and versioned. Pair items store `leftKey`/`rightKey` per row; odd items put the first letter on the left, even on the right. Missing answers are not zero.
 - Career match: `hocLucFit` uses the percentile of the student's self-reported exam total against the national distribution; `tinhCachFit` is histogram intersection over complete RIASEC groups; `tongHopFit` is the weighted pair and is null if either component is null. `pBench` is the share of candidates at or above a total and is never an admission probability.
 - Three-component major-group fit (added 2026-11-01): `F_m = w_L,g·L_m + w_H,g·H_m + w_M,g·M_m`, all three on a 0–100 scale.

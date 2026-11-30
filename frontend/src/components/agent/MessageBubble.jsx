@@ -37,6 +37,9 @@ export default function MessageBubble({ message, isStreaming = false, statusText
   const isAssistant = message.role === 'assistant'
   const artifacts = message.artifacts || []
   const trace = message.trace || []
+  // 'running' messages come from the database when a reload happens mid-answer.
+  const messageStatus = message.status || 'done'
+  const isLive = isStreaming || messageStatus === 'running'
 
   const [copied, setCopied] = useState(false)
   const [thinkingExpanded, setThinkingExpanded] = useState(true)
@@ -44,8 +47,13 @@ export default function MessageBubble({ message, isStreaming = false, statusText
   // Parse structured sections: thinking, analysis, answer
   const parsed = useMemo(() => {
     if (!isAssistant) return null
-    return parseAssistantMessage(message.content || '')
-  }, [isAssistant, message.content])
+    const fallback =
+      messageStatus === 'error' && !message.content
+        ? '⚠️ **Lỗi:** Đã xảy ra lỗi khi trợ lý AI xử lý câu hỏi.'
+        : ''
+    return parseAssistantMessage(message.content || fallback)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAssistant, message.content, messageStatus])
 
   const handleCopy = async () => {
     if (!message.content) return
@@ -92,10 +100,11 @@ export default function MessageBubble({ message, isStreaming = false, statusText
     parsed?.thinking ||
     parsed?.isThinkingStreaming ||
     trace.length > 0 ||
-    (isStreaming && statusText)
+    (isLive && statusText)
   )
 
-  const showBouncingDots = isStreaming && !parsed?.thinking && !parsed?.answer && !parsed?.analysis
+  const showBouncingDots = isLive && !parsed?.thinking && !parsed?.answer && !parsed?.analysis
+  const liveStatusText = statusText || (messageStatus === 'running' ? 'Trợ lý đang trả lời…' : '')
 
   return (
     <div className="flex gap-3 py-4 px-2 sm:px-4 rounded-xl transition-colors bg-white border border-slate-100 shadow-sm">
@@ -126,7 +135,7 @@ export default function MessageBubble({ message, isStreaming = false, statusText
                 })}
               </span>
             )}
-            {message.content && !isStreaming && (
+            {message.content && !isLive && (
               <button
                 type="button"
                 onClick={handleCopy}
@@ -144,10 +153,10 @@ export default function MessageBubble({ message, isStreaming = false, statusText
         </div>
 
         {/* Live status banner if streaming and tools executing */}
-        {isStreaming && statusText && (
+        {isLive && liveStatusText && (
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 text-teal-800 text-xs font-medium border border-teal-200 animate-pulse">
             <Clock className="h-3.5 w-3.5 text-teal-600 animate-spin" />
-            <span>{statusText}</span>
+            <span>{liveStatusText}</span>
           </div>
         )}
 
@@ -161,10 +170,10 @@ export default function MessageBubble({ message, isStreaming = false, statusText
             >
               <div className="flex items-center gap-2 min-w-0">
                 <div className="h-5 w-5 rounded-md bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                  <Brain className={cn('h-3.5 w-3.5', isStreaming && 'animate-pulse text-indigo-600')} />
+                  <Brain className={cn('h-3.5 w-3.5', isLive && 'animate-pulse text-indigo-600')} />
                 </div>
                 <span className="text-xs font-semibold text-slate-800 truncate">
-                  {isStreaming && (parsed?.isThinkingStreaming || (!parsed?.answer && !parsed?.analysis))
+                  {isLive && (parsed?.isThinkingStreaming || (!parsed?.answer && !parsed?.analysis))
                     ? 'Đang suy nghĩ & phân tích yêu cầu…'
                     : 'Quá trình suy nghĩ & xử lý'}
                 </span>

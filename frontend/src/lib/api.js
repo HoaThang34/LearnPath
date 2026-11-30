@@ -101,16 +101,74 @@ export const giveAgentConsent = () => api.post('/agent/consent');
 export const getAgentConversations = () => api.get('/agent/conversations');
 export const getAgentConversation = (id) => api.get(`/agent/conversations/${id}`);
 export const deleteAgentConversation = (id) => api.delete(`/agent/conversations/${id}`);
+export const getAgentActiveRun = () => api.get('/agent/chat/active');
+export const cancelAgentRun = (runId) => api.post(`/agent/chat/${runId}/cancel`);
+export const getAgentMemory = () => api.get('/agent/memory');
+export const deleteAgentMemory = (id) => api.delete(`/agent/memory/${id}`);
+export const clearAgentMemory = () => api.delete('/agent/memory');
 
+// Shared SSE reader: splits `event:`/`data:` frames and dispatches them.
+async function readSseResponse(response, handlers = {}) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder('utf-8');
+  let buffer = '';
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const parts = buffer.split('\n\n');
+    buffer = parts.pop() || '';
+
+    for (const part of parts) {
+      let event = 'message';
+      let dataStr = '';
+      for (const line of part.split('\n')) {
+        if (line.startsWith('event: ')) event = line.slice(7).trim();
+        else if (line.startsWith('data: ')) dataStr = line.slice(6).trim();
+      }
+      if (!dataStr) continue;
+      let parsed;
+      try {
+        parsed = JSON.parse(dataStr);
+      } catch {
+        continue;
+      }
+
+      if (event === 'run') handlers.onRun?.(parsed);
+      else if (event === 'status') handlers.onStatus?.(parsed);
+      else if (event === 'artifact') handlers.onArtifact?.(parsed);
+      else if (event === 'delta') handlers.onDelta?.(parsed);
+      else if (event === 'message') handlers.onMessage?.(parsed);
+      else if (event === 'done') handlers.onDone?.(parsed);
+      else if (event === 'error') handlers.onError?.(parsed);
+    }
+  }
+}
+
+async function readSseError(response) {
+  let errJson = null;
+  try {
+    errJson = await response.json();
+  } catch {
+    // The body was already consumed or is not JSON; fall through to the generic message.
+  }
+  const error = new Error(errJson?.error || 'Đã xảy ra lỗi khi kết nối với Trợ lý AI.');
+  error.code = errJson?.code;
+  error.status = response.status;
+  return error;
+}
+
+/**
+ * POST /api/agent/chat — starts a turn and follows it over SSE.
+ * The server keeps the run going even if this connection drops; `onRun` gives
+ * the ids needed to resume later with `streamAgentRun`.
+ */
 export async function streamAgentChat({
   message,
   conversationId,
-  onStatus,
-  onArtifact,
-  onMessage,
-  onDone,
-  onError,
   signal,
+  ...handlers
 }) {
   try {
     const response = await fetch('/api/agent/chat', {
@@ -124,57 +182,34 @@ export async function streamAgentChat({
       signal,
     });
 
-    if (!response.ok) {
-      let errJson = null;
-      try {
-        errJson = await response.json();
-      } catch {}
-      const error = new Error(errJson?.error || 'Đã xảy ra lỗi khi kết nối với Trợ lý AI.');
-      error.code = errJson?.code;
-      error.status = response.status;
-      throw error;
-    }
-
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder('utf-8');
-    let buffer = '';
-
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      const parts = buffer.split('\n\n');
-      buffer = parts.pop() || '';
-
-      for (const part of parts) {
-        const lines = part.split('\n');
-        let event = 'message';
-        let dataStr = '';
-        for (const line of lines) {
-          if (line.startsWith('event: ')) {
-            event = line.slice(7).trim();
-          } else if (line.startsWith('data: ')) {
-            dataStr = line.slice(6).trim();
-          }
-        }
-        if (!dataStr) continue;
-        let parsed;
-        try {
-          parsed = JSON.parse(dataStr);
-        } catch {
-          continue;
-        }
-
-        if (event === 'status') onStatus?.(parsed);
-        else if (event === 'artifact') onArtifact?.(parsed);
-        else if (event === 'message') onMessage?.(parsed);
-        else if (event === 'done') onDone?.(parsed);
-        else if (event === 'error') onError?.(parsed);
-      }
-    }
+    if (!response.ok) throw await readSseError(response);
+    await readSseResponse(response, handlers);
   } catch (err) {
     if (signal?.aborted) return;
-    onError?.({ error: err.message || 'Lỗi kết nối tới máy chủ.' });
+    handlers.onError?.({ error: err.message || 'Lỗi kết nối tới máy chủ.' });
+    throw err;
+  }
+}
+
+/**
+ * GET /api/agent/chat/:runId/events — resume a run that is still going (after
+ * a reload or reopening the page). Replays what already happened, then streams
+ * the rest. RUN_NOT_FOUND (404) means the caller should reload the conversation.
+ */
+export async function streamAgentRun(runId, { signal, ...handlers } = {}) {
+  try {
+    const response = await fetch(`/api/agent/chat/${runId}/events`, {
+      method: 'GET',
+      headers: { 'ngrok-skip-browser-warning': 'true' },
+      credentials: 'include',
+      signal,
+    });
+
+    if (!response.ok) throw await readSseError(response);
+    await readSseResponse(response, handlers);
+  } catch (err) {
+    if (signal?.aborted) return;
+    handlers.onError?.({ error: err.message || 'Lỗi kết nối tới máy chủ.' });
     throw err;
   }
 }

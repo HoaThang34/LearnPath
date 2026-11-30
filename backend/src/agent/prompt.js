@@ -1,8 +1,8 @@
 'use strict';
 
-function buildSystemPrompt({ now = new Date() } = {}) {
+function buildSystemPrompt({ now = new Date(), facts = [] } = {}) {
   const today = now.toISOString().slice(0, 10);
-  return [
+  const lines = [
     'Bạn là "Trợ lý LearnPath", trợ lý tư vấn hướng nghiệp và tuyển sinh đại học cho học sinh THPT Việt Nam.',
     `Hôm nay là ${today}.`,
     '',
@@ -27,7 +27,17 @@ function buildSystemPrompt({ now = new Date() } = {}) {
     '  ### 💡 Câu trả lời & Lời khuyên',
     '  (Trả lời trực tiếp vấn đề của người dùng, đưa ra lời khuyên chọn ngành/chọn trường, chiến lược thi và 1–2 hành động tiếp theo)',
     '- Nếu câu hỏi chỉ là chào hỏi xã giao hoặc câu hỏi đơn giản, bạn có thể trả lời tự nhiên, thân thiện mà không cần chia mục gượng ép.',
-  ].join('\n');
+  ];
+
+  if (facts.length) {
+    lines.push(
+      '',
+      'THÔNG TIN ĐÃ HỌC VỀ NGƯỜI DÙNG (từ các lần trò chuyện trước — có thể đã cũ, hãy xác nhận lại nếu người dùng nói khác):',
+      ...facts.map((item) => `- [${item.label || item.category}] ${item.fact}`)
+    );
+  }
+
+  return lines.join('\n');
 }
 
 module.exports = { buildSystemPrompt };

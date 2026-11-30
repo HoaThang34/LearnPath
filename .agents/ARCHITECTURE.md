@@ -66,7 +66,7 @@ Environment variables:
 - `reloadDb()` — reload the in-memory DB after the admin write engine replaces the file.
 - `queryAll(sql, params)` / `queryOne(sql, params)` / `run(sql, params)` helpers.
 
-`backend/src/auth/authDb.js` exports the same query helpers plus `AUTH_DB_PATH`, `SCHEMA_VERSION`, `getAuthDb()`, `saveAuthDb()`, `runAuthMutation()`, and `reloadAuthDb()`. Auth writes are exported to a temp file, fsynced, and renamed over `auth.db`; a previous-file fallback protects against a failed rename. The file is given mode `0600` where supported. The schema is versioned with `PRAGMA user_version = 7`; v5→v6 replaces legacy unstructured profile scores with shared structured academic scores. v6→v7 adds the interest module (`interest_instruments`, `interest_items`, `interest_attempts`, `interest_responses`, `interest_results`, `interest_group_weights`, `interest_group_pairs`), `users.interest_completed`, `career_match_config`, and `user_exam_scores`; it also seeds instrument v1 (60 + 48 items), 8 major-group weight rows, and 7 match-config keys inside the migration transaction.
+`backend/src/auth/authDb.js` exports the same query helpers plus `AUTH_DB_PATH`, `SCHEMA_VERSION`, `getAuthDb()`, `saveAuthDb()`, `runAuthMutation()`, and `reloadAuthDb()`. Auth writes are exported to a temp file, fsynced, and renamed over `auth.db`; a previous-file fallback protects against a failed rename. The file is given mode `0600` where supported. The schema is versioned with `PRAGMA user_version = 11`; v5→v6 replaces legacy unstructured profile scores with shared structured academic scores. v6→v7 adds the interest module (`interest_instruments`, `interest_items`, `interest_attempts`, `interest_responses`, `interest_results`, `interest_group_weights`, `interest_group_pairs`), `users.interest_completed`, `career_match_config`, and `user_exam_scores`; it also seeds instrument v1 (60 + 48 items), 8 major-group weight rows, and 7 match-config keys inside the migration transaction. Later migrations add the agent module (v8), curricula (v9), career simulations (v10), and agent memory + `chat_messages.status` (v11); see the migration list in the Auth DB section.
 
 `backend/src/admin/admissionWrite.js` serializes admission writes. It creates `backend/database/backups/` (max 5 files), copies the DB before the first write and before destructive operations, runs the mutation inside a transaction, checks `PRAGMA quick_check`, writes atomically, and reloads. A failed reload sets a write-block flag so the server does not continue on a stale or broken DB. Thao tác ghi hỗ trợ chỉnh sửa đề án tuyển sinh, chỉnh sửa điểm chuẩn và thêm dữ liệu mới thủ công.
 
@@ -90,7 +90,7 @@ Environment variables:
 | `/kham-pha-so-thich` | `pages/InterestLanding.jsx` | Protected | `/api/interest/instrument`, `/api/interest/attempt`, `/api/interest/results/latest` |
 | `/kham-pha-so-thich/lam-bai` | `pages/InterestRunner.jsx` (lazy) | Protected | `/api/interest/attempt`, `/api/interest/attempt/:id/responses`, `/submit` |
 | `/kham-pha-so-thich/ket-qua` | `pages/InterestResult.jsx` (lazy) | Protected | `/api/interest/results/latest`, `/api/interest/results/:attemptId` |
-| `/tro-ly-ai` | `pages/TroLyAI.jsx` (lazy) | Protected | `/api/agent/status`, `/api/agent/consent`, `/api/agent/chat`, `/api/agent/conversations` |
+| `/tro-ly-ai` | `pages/TroLyAI.jsx` (lazy) | Protected | `/api/agent/status`, `/api/agent/consent`, `/api/agent/chat`, `/api/agent/chat/active`, `/api/agent/chat/:runId/events`, `/api/agent/chat/:runId/cancel`, `/api/agent/conversations`, `/api/agent/memory` |
 
 Implementation notes:
 
@@ -450,12 +450,22 @@ All endpoints require `requireAuth` + `requirePasswordChanged` + trusted `Origin
 |---|---|---|
 | GET | `/status` | Returns `{ enabled, configured, consented, usage: { today, dailyLimit }, maxMessageLength }` |
 | POST | `/consent` | Records user consent in `agent_consents` table |
-| POST | `/chat` | Body `{ conversationId?, message }`. Validates consent, length, burst/daily limit. Returns `text/event-stream` (SSE events: `status`, `artifact`, `message`, `done`, `error`) |
+| POST | `/chat` | Body `{ conversationId?, message }`. Validates consent, length, burst/daily limit, one run per user (409 `AGENT_BUSY`). Starts a **detached run** and follows it over SSE (events: `run`, `status`, `artifact`, `delta`, `message`, `done`, `error`). Disconnecting only detaches the listener — the run keeps going and the exchange stays saved |
+| GET | `/chat/active` | The user's in-flight run (`{ run: { runId, conversationId, statusText, content, artifacts, trace } \| null }`), used to resume after a reload. Rows left `running` by a server restart are converted to an explicit error |
+| GET | `/chat/:runId/events` | Resume an in-flight run over SSE: replays the run's event log (seq order) then streams live events. Owner only; unknown run → `404 RUN_NOT_FOUND` (client should reload the conversation) |
+| POST | `/chat/:runId/cancel` | Explicit "Dừng": aborts the run, stores `status = 'error'` with "Bạn đã dừng trả lời." → `204`; unknown/finished run → `404` |
 | GET | `/conversations` | Lists current user's conversations sorted by `updated_at DESC` |
-| GET | `/conversations/:id` | Returns conversation details and message history with visual artifacts (user-isolated) |
-| DELETE | `/conversations/:id` | Deletes conversation and its messages |
+| GET | `/conversations/:id` | Returns conversation details and message history with visual artifacts (user-isolated). Each message carries `status`: `running` \| `done` \| `error` |
+| DELETE | `/conversations/:id` | Cancels any run of that conversation first, then deletes it and its messages |
+| GET | `/memory` | Learned user facts: `{ facts: [{ id, category, label, fact, source, createdAt, updatedAt }] }`. Requires consent |
+| DELETE | `/memory/:id` | Deletes one fact (404 for other users' facts) |
+| DELETE | `/memory` | Clears the whole memory → `204` |
 
-AI backend: the agent calls an OpenAI-compatible `/chat/completions` endpoint. Configuration comes from `backend/.env` (legacy names retained): `OLLAMA_BASE_URL` = `https://motapis.com/v1`, `OLLAMA_API_KEY`, `OLLAMA_MODEL` = `deepseek-v4-flash`. `backend/src/agent/ollama.js` keeps its legacy module/function names but sends OpenAI-style JSON (`tools`, `stream: false`, `temperature`) and reads `choices[0].message` plus `usage.total_tokens`; tool results are sent back with `tool_call_id`. The key is server-side only: it is never returned by `/status` or logged. `config.js` sets `dns.setDefaultResultOrder('ipv4first')` because the provider's IPv6 route resets Node's `fetch`; this applies to outbound DNS in the backend process.
+Run lifecycle lives in `backend/src/agent/runs.js`: `startRun` persists conversation + user message + an assistant placeholder (`status='running'`) **before** the model is called, then executes with its own timeout, flushes partial content/artifacts/trace to `chat_messages` every ~400 ms, and finishes with `finishExchange`/`failExchange` (which also count the daily usage). `attach(runId, listener)` replays `run.events` and registers a live listener; a closed HTTP response only detaches it. Finished runs stay attachable for 5 minutes so a reconnecting client still gets the terminal events.
+
+Self-learning lives in `backend/src/agent/memory.js`: after each finished turn (message ≥ 12 chars, `AGENT_MEMORY_ENABLED=0` disables it) the model is asked for a strict JSON list of stable user facts; `parseFacts` validates categories (9 Vietnamese-labelled enums), caps 6 facts/turn and 160 chars/fact, deduplicates, and `store.upsertFacts` keeps the newest 60 per user in `agent_user_facts`. Facts are injected into the system prompt as "THÔNG TIN ĐÃ HỌC VỀ NGƯỜI DÙNG" and are deletable through `/memory`. Failures are logged and never affect the chat turn.
+
+AI backend: the agent calls an OpenAI-compatible `/chat/completions` endpoint. Configuration comes from `backend/.env` (legacy names retained): `OLLAMA_BASE_URL` = `https://motapis.com/v1`, `OLLAMA_API_KEY`, `OLLAMA_MODEL` = `deepseek-v4-flash`. `backend/src/agent/ollama.js` keeps its legacy module/function names but sends OpenAI-style JSON (`tools`, `temperature`); when a turn is rendered progressively it sets `stream: true`, accumulates `delta.content` and fragmented `delta.tool_calls` (arguments arrive split), and reports the accumulated text through `onDelta`. Safe fallbacks: a plain-JSON body is parsed as before, a 4xx on the streaming request retries once without streaming, and `AGENT_UPSTREAM_STREAM=0` forces the legacy single-shot request; `usage.total_tokens` is read from either mode. Tool results are sent back with `tool_call_id`. The key is server-side only: it is never returned by `/status` or logged. `config.js` sets `dns.setDefaultResultOrder('ipv4first')` because the provider's IPv6 route resets Node's `fetch`; this applies to outbound DNS in the backend process.
 
 ### Admin interest API (`/api/admin/interest/*`)
 
@@ -551,7 +561,7 @@ Indexes: `ma_truong`, `phuong_thuc`, `to_hop_mon`.
 
 ### Auth DB (`auth.db`)
 
-Created, migrated, and version-checked by `backend/src/auth/authDb.js`; it is **separate from the admission schema** and is never imported by `init.js`. The current schema is **v4** (`PRAGMA user_version = 4`).
+Created, migrated, and version-checked by `backend/src/auth/authDb.js`; it is **separate from the admission schema** and is never imported by `init.js`. The current schema is **v11** (`PRAGMA user_version = 11`).
 
 Migrations:
 - v1 → v2: adds `users.status`, `updated_at`, `last_login_at`, `must_change_password`, `deleted_at`, creates `admins`, `admin_sessions`, and `admin_audit`.
@@ -561,6 +571,9 @@ Migrations:
 - v5 → v6: replaces the legacy unstructured profile score columns with shared structured academic scores.
 - v6 → v7: adds the interest module (7 `interest_*` tables), `users.interest_completed`, `career_match_config`, and `user_exam_scores`; seeds instrument v1, 8 major-group weights, and 7 match-config keys in the same migration transaction. `verifySchema()` also checks that the active instrument has 60 RIASEC + 48 pair items.
 - v7 → v8: adds the personalized AI agent module (`chat_conversations`, `chat_messages`, `agent_usage`, `agent_consents`), supporting tool-calling conversational agent with persistent chat histories, visual artifact storage, user consent flags, and daily/burst rate limiting.
+- v8 → v9: adds the curriculum tables (`curriculums`).
+- v9 → v10: adds the gamified career simulation tables (`career_simulations`, `user_simulation_logs`) plus their seed data.
+- v10 → v11: adds the agent self-learning memory table (`agent_user_facts`: `user_id`, `category`, `fact`, `source`, timestamps, unique per user) and the `chat_messages.status` column (`running` \| `done` \| `error`) that powers detached runs and resume. Additive only.
 
 Mỗi lần di chuyển phiên bản đều tự động sao lưu bản backup có gắn dấu thời gian `auth.db.v${version}-backup-<timestamp>` trước khi chạy transaction nâng cấp.
 

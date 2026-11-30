@@ -15,6 +15,7 @@ import {
   GraduationCap,
   BarChart3,
   Cpu,
+  Brain,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -24,11 +25,18 @@ import {
   getAgentConversation,
   deleteAgentConversation,
   streamAgentChat,
+  streamAgentRun,
+  getAgentActiveRun,
+  cancelAgentRun,
+  getAgentMemory,
+  deleteAgentMemory,
+  clearAgentMemory,
 } from '@/lib/api'
 import MessageBubble from '@/components/agent/MessageBubble'
 import ChatComposer from '@/components/agent/ChatComposer'
 import ConversationSidebar from '@/components/agent/ConversationSidebar'
 import ConsentDialog from '@/components/agent/ConsentDialog'
+import MemoryPanel from '@/components/agent/MemoryPanel'
 import { cn } from '@/lib/utils'
 
 export default function TroLyAI() {
@@ -50,8 +58,15 @@ export default function TroLyAI() {
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true)
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
 
+  const [memoryOpen, setMemoryOpen] = useState(false)
+  const [facts, setFacts] = useState([])
+  const [loadingFacts, setLoadingFacts] = useState(false)
+  const [memoryError, setMemoryError] = useState('')
+
   const scrollRef = useRef(null)
   const abortControllerRef = useRef(null)
+  // Run id of the turn currently being followed, for the "Dừng" button.
+  const activeRunRef = useRef(null)
 
   // Fetch status on mount
   const loadStatus = async () => {
@@ -85,6 +100,13 @@ export default function TroLyAI() {
   useEffect(() => {
     loadStatus()
     loadConversations()
+    resumeActiveRun()
+    // Leaving the page only detaches this connection: the server keeps the
+    // run going and saves the answer, and the next visit resumes it.
+    return () => {
+      abortControllerRef.current?.abort()
+      abortControllerRef.current = null
+    }
   }, [])
 
   // Auto-scroll to bottom of messages
@@ -94,12 +116,9 @@ export default function TroLyAI() {
     }
   }, [messages, streamStatusText, isStreaming])
 
-  // Select a conversation
-  const handleSelectConversation = async (id) => {
-    if (isStreaming) return
-    setActiveConversationId(id)
+  // Load one conversation's messages (also used to refresh after a lost stream)
+  const loadMessages = async (id) => {
     setLoadingMessages(true)
-    setMobileSidebarOpen(false)
     try {
       const res = await getAgentConversation(id)
       setMessages(res.data?.data?.messages || [])
@@ -110,12 +129,66 @@ export default function TroLyAI() {
     }
   }
 
+  // Select a conversation
+  const handleSelectConversation = async (id) => {
+    if (isStreaming) return
+    setActiveConversationId(id)
+    setMobileSidebarOpen(false)
+    await loadMessages(id)
+  }
+
   // New Chat
   const handleNewChat = () => {
     if (isStreaming) return
     setActiveConversationId(null)
     setMessages([])
     setMobileSidebarOpen(false)
+  }
+
+  // ------------------------------------------------------------- memory
+
+  const loadFacts = async () => {
+    setLoadingFacts(true)
+    setMemoryError('')
+    try {
+      const res = await getAgentMemory()
+      setFacts(res.data?.data?.facts || [])
+    } catch (err) {
+      console.error('[agent] Error loading memory:', err)
+      setMemoryError(err.response?.data?.error || 'Không thể tải bộ nhớ cá nhân.')
+    } finally {
+      setLoadingFacts(false)
+    }
+  }
+
+  const handleToggleMemory = () => {
+    setMemoryOpen((prev) => {
+      if (!prev) loadFacts()
+      return !prev
+    })
+  }
+
+  const handleDeleteFact = async (fact) => {
+    try {
+      await deleteAgentMemory(fact.id)
+      setFacts((prev) => prev.filter((item) => item.id !== fact.id))
+    } catch (err) {
+      console.error('[agent] Error deleting fact:', err)
+      setMemoryError(err.response?.data?.error || 'Không thể xoá thông tin này.')
+    }
+  }
+
+  const handleClearFacts = async () => {
+    if (!window.confirm('Bạn có chắc muốn xoá toàn bộ những gì trợ lý đã ghi nhớ về mình không?')) {
+      return
+    }
+    try {
+      await clearAgentMemory()
+      setFacts([])
+    } catch (err) {
+      console.error('[agent] Error clearing memory:', err)
+      setMemoryError(err.response?.data?.error || 'Không thể xoá bộ nhớ.')
+    }
   }
 
   // Delete conversation
@@ -145,6 +218,87 @@ export default function TroLyAI() {
     }
   }
 
+  // Patch the last assistant bubble (the one currently being streamed into)
+  const patchLastAssistant = (patch) => {
+    setMessages((prev) => {
+      const next = [...prev]
+      const last = next[next.length - 1]
+      if (last && last.role === 'assistant') {
+        next[next.length - 1] = { ...last, ...patch }
+      }
+      return next
+    })
+  }
+
+  const finalizeStream = () => {
+    setIsStreaming(false)
+    setStreamStatusText('')
+    abortControllerRef.current = null
+    activeRunRef.current = null
+  }
+
+  /**
+   * Handlers shared by "send" and "resume". They rebuild the assistant bubble
+   * from status/artifact/delta events (the SSE resume replays them in order)
+   * and finish the stream on done/error.
+   */
+  function createStreamHandlers() {
+    let accumulatedContent = ''
+    const accumulatedArtifacts = []
+    const accumulatedTrace = []
+
+    return {
+      onRun: (data) => {
+        if (data.runId) activeRunRef.current = data.runId
+        if (data.conversationId) {
+          setActiveConversationId(data.conversationId)
+          loadConversations()
+        }
+      },
+      onStatus: (data) => {
+        setStreamStatusText(data.text || '')
+        if (data.tool) {
+          accumulatedTrace.push({ tool: data.tool, ok: true })
+          patchLastAssistant({ trace: [...accumulatedTrace] })
+        }
+      },
+      onArtifact: (artifact) => {
+        accumulatedArtifacts.push(artifact)
+        patchLastAssistant({ artifacts: [...accumulatedArtifacts] })
+      },
+      onDelta: (data) => {
+        accumulatedContent = data.content || ''
+        patchLastAssistant({ content: accumulatedContent })
+      },
+      onMessage: (data) => {
+        accumulatedContent = data.content || ''
+        patchLastAssistant({ content: accumulatedContent })
+      },
+      onDone: (data) => {
+        if (data.conversationId) setActiveConversationId(data.conversationId)
+        const patch = { status: 'done' }
+        if (data.content) {
+          accumulatedContent = data.content
+          patch.content = data.content
+        }
+        if (data.trace) patch.trace = data.trace
+        patchLastAssistant(patch)
+        setStatus((prev) =>
+          prev?.usage
+            ? { ...prev, usage: { ...prev.usage, today: (prev.usage.today || 0) + 1 } }
+            : prev
+        )
+        loadConversations()
+        finalizeStream()
+      },
+      onError: (errData) => {
+        const errMsg = errData.error || 'Đã xảy ra lỗi khi tạo phản hồi.'
+        patchLastAssistant({ status: 'error', content: `⚠️ **Lỗi:** ${errMsg}` })
+        finalizeStream()
+      },
+    }
+  }
+
   // Send message
   const handleSendMessage = async (text) => {
     if (!text.trim() || isStreaming) return
@@ -160,6 +314,7 @@ export default function TroLyAI() {
       content: '',
       artifacts: [],
       trace: [],
+      status: 'running',
       createdAt: Date.now(),
     }
 
@@ -169,122 +324,83 @@ export default function TroLyAI() {
 
     const controller = new AbortController()
     abortControllerRef.current = controller
-
-    let accumulatedContent = ''
-    const accumulatedArtifacts = []
-    const accumulatedTrace = []
+    const handlers = createStreamHandlers()
 
     try {
       await streamAgentChat({
         message: text,
         conversationId: activeConversationId,
         signal: controller.signal,
-        onStatus: (data) => {
-          setStreamStatusText(data.text || '')
-          if (data.tool) {
-            accumulatedTrace.push({ tool: data.tool, ok: true })
-            setMessages((prev) => {
-              const next = [...prev]
-              const last = next[next.length - 1]
-              if (last && last.role === 'assistant') {
-                next[next.length - 1] = {
-                  ...last,
-                  trace: [...accumulatedTrace],
-                }
-              }
-              return next
-            })
-          }
-        },
-        onArtifact: (artifact) => {
-          accumulatedArtifacts.push(artifact)
-          setMessages((prev) => {
-            const next = [...prev]
-            const last = next[next.length - 1]
-            if (last && last.role === 'assistant') {
-              next[next.length - 1] = {
-                ...last,
-                artifacts: [...accumulatedArtifacts],
-              }
-            }
-            return next
-          })
-        },
-        onMessage: (data) => {
-          accumulatedContent = data.content || ''
-          setMessages((prev) => {
-            const next = [...prev]
-            const last = next[next.length - 1]
-            if (last && last.role === 'assistant') {
-              next[next.length - 1] = {
-                ...last,
-                content: accumulatedContent,
-              }
-            }
-            return next
-          })
-        },
-        onDone: (data) => {
-          if (data.conversationId) {
-            setActiveConversationId(data.conversationId)
-            loadConversations()
-          }
-          if (data.trace) {
-            setMessages((prev) => {
-              const next = [...prev]
-              const last = next[next.length - 1]
-              if (last && last.role === 'assistant') {
-                next[next.length - 1] = {
-                  ...last,
-                  trace: data.trace,
-                }
-              }
-              return next
-            })
-          }
-          // Increment daily count in status
-          setStatus((prev) => {
-            if (!prev || !prev.usage) return prev
-            return {
-              ...prev,
-              usage: { ...prev.usage, today: (prev.usage.today || 0) + 1 },
-            }
-          })
-        },
-        onError: (errData) => {
-          const errMsg = errData.error || 'Đã xảy ra lỗi khi tạo phản hồi.'
-          setMessages((prev) => {
-            const next = [...prev]
-            const last = next[next.length - 1]
-            if (last && last.role === 'assistant') {
-              next[next.length - 1] = {
-                ...last,
-                content: `⚠️ **Lỗi:** ${errMsg}`,
-              }
-            }
-            return next
-          })
-        },
+        ...handlers,
       })
     } catch (err) {
       if (!controller.signal.aborted) {
         console.error('[agent] Send message error:', err)
       }
     } finally {
-      setIsStreaming(false)
-      setStreamStatusText('')
-      abortControllerRef.current = null
+      if (abortControllerRef.current === controller) finalizeStream()
     }
   }
 
-  // Stop generation
-  const handleStopStream = () => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort()
-      abortControllerRef.current = null
+  // Follow a run that is already in flight (reload, back navigation, reopened tab)
+  const resumeRun = async (runId, conversationId) => {
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+    activeRunRef.current = runId
+    const handlers = createStreamHandlers()
+
+    try {
+      await streamAgentRun(runId, { signal: controller.signal, ...handlers })
+    } catch (err) {
+      if (controller.signal.aborted) return
+      console.error('[agent] Resume run error:', err)
+      // The run no longer exists (restart/expired): show the stored state.
+      if (err?.status === 404 && conversationId) {
+        await loadMessages(conversationId)
+      }
+    } finally {
+      if (abortControllerRef.current === controller) finalizeStream()
     }
-    setIsStreaming(false)
-    setStreamStatusText('')
+  }
+
+  /**
+   * On mount: if the user has a turn still running on the server, reopen that
+   * conversation and keep watching it from where it left off.
+   */
+  const resumeActiveRun = async () => {
+    try {
+      const res = await getAgentActiveRun()
+      const run = res.data?.data?.run
+      if (!run) return
+      setActiveConversationId(run.conversationId)
+      await loadMessages(run.conversationId)
+      await resumeRun(run.runId, run.conversationId)
+    } catch (err) {
+      console.error('[agent] Error resuming active run:', err)
+    }
+  }
+
+  // Stop generation: ask the server to stop the run, then detach this view.
+  const handleStopStream = async () => {
+    const runId = activeRunRef.current
+    const controller = abortControllerRef.current
+    let stopped = false
+    if (runId) {
+      try {
+        await cancelAgentRun(runId)
+        stopped = true
+      } catch (err) {
+        console.error('[agent] Error cancelling run:', err)
+      }
+    }
+    if (controller) controller.abort()
+    if (stopped) {
+      patchLastAssistant({
+        status: 'error',
+        content: '⚠️ **Đã dừng:** Bạn đã dừng trả lời.',
+      })
+    }
+    finalizeStream()
   }
 
   if (loadingStatus) {
@@ -372,7 +488,18 @@ export default function TroLyAI() {
       )}
 
       {/* Main Chat Viewport */}
-      <div className="flex-1 flex flex-col h-full min-w-0 bg-white">
+      <div className="relative flex-1 flex flex-col h-full min-w-0 bg-white">
+        {/* Personal memory popover (what the assistant learned about you) */}
+        <MemoryPanel
+          open={memoryOpen}
+          onClose={() => setMemoryOpen(false)}
+          facts={facts}
+          loading={loadingFacts}
+          error={memoryError}
+          onDelete={handleDeleteFact}
+          onClear={handleClearFacts}
+          onReload={loadFacts}
+        />
         {/* Top Header */}
         <div className="h-14 border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between bg-white shrink-0 z-10">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -442,6 +569,26 @@ export default function TroLyAI() {
                 </span>
               </div>
             )}
+            <button
+              type="button"
+              onClick={handleToggleMemory}
+              className={cn(
+                'inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full border transition-colors shadow-sm',
+                memoryOpen
+                  ? 'bg-purple-50 border-purple-300 text-purple-700'
+                  : 'bg-slate-50 border-slate-200 text-muted-foreground hover:text-purple-700 hover:border-purple-200'
+              )}
+              title="Những gì trợ lý đã học về bạn"
+              aria-label="Mở bộ nhớ cá nhân"
+            >
+              <Brain className="h-3 w-3" />
+              <span className="hidden sm:inline">Bộ nhớ</span>
+              {facts.length > 0 && (
+                <span className="inline-flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-purple-600 text-white text-[10px] font-semibold">
+                  {facts.length}
+                </span>
+              )}
+            </button>
           </div>
         </div>
 

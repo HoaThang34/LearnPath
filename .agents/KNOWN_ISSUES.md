@@ -40,6 +40,7 @@ All fixes below are in the working tree only. Nothing has been committed or push
 | KI-24 | P1 | Auth DB state | Real `auth.db` was migrated v1→v2 outside the test suite; 0 admins | Mitigated |
 | KI-25 | P2 | Performance | First `/api/career/recommendations` request scans `diem_thi_thptqg` per rubric combo; cached 10 min | Open |
 | KI-26 | P3 | Docs/data | Mathematical proof shows 62/64 sets across 143/145 rubrics; 79 was an early unnormalized draft | Resolved |
+| KI-27 | P3 | AI chat UI | Switching conversation / starting a new chat is still blocked while a turn is streaming (only leaving the page resumes) | Deferred |
 
 ## Data snapshot
 
@@ -411,6 +412,20 @@ import also reports **62** distinct weight sets, not 79.
 
 **Remediation**: ask the brief's author which definition produces 79 (e.g. a different rubric snapshot, a
 filter on `isValid`, or a grouping by major family). Until then, documents cite the measured counts above.
+
+## KI-27 — Chat UI blocks conversation switching during an active run (Deferred)
+
+Observed 2026-12-01 while upgrading the agent to detached runs: `frontend/src/pages/TroLyAI.jsx` still returns
+early from `handleSelectConversation` / `handleNewChat` when `isStreaming` is true. The 2026-12-01 upgrade made
+**leaving the page** safe (the run continues server-side and the next visit resumes it, see
+`plans/nang-cap-ai-agent.md`), but switching to another conversation mid-answer in the same tab remains blocked.
+
+**Impact**: cosmetic/UX only. No data is lost and no run is cancelled by the guard.
+
+**Remediation (deferred)**: allow switching while streaming by keeping one SSE subscription per run in a ref
+map, re-attaching when the user returns to that conversation (`GET /api/agent/chat/:runId/events` already
+supports it), and showing a "đang trả lời" badge in the sidebar. Needs a product decision on what the composer
+should accept while another run is active.
 
 ## Out of scope / not changed
 

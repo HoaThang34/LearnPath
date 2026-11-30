@@ -34,19 +34,22 @@ function cleanupPath(filePath) {
   fs.rmSync(filePath, { force: true });
 }
 
-test('initializes schema v10 in a new auth database', async () => {
+test('initializes schema v11 in a new auth database', async () => {
   await getAuthDb();
 
   assert.equal(fs.existsSync(AUTH_DB_PATH), true);
-  assert.equal(SCHEMA_VERSION, 10);
+  assert.equal(SCHEMA_VERSION, 11);
   assert.equal(queryOne('PRAGMA user_version').user_version, SCHEMA_VERSION);
 
   const tables = queryOne(
     "SELECT group_concat(name, ',') AS names FROM sqlite_master WHERE type = 'table'"
   ).names.split(',');
-  for (const table of ['users', 'sessions', 'admins', 'admin_sessions', 'admin_audit', 'user_profiles', 'survey_questions', 'academic_scores', 'career_selections', 'career_rubrics', 'career_rubric_subjects', 'interest_instruments', 'interest_items', 'interest_attempts', 'interest_responses', 'interest_results', 'interest_group_weights', 'interest_group_pairs', 'career_match_config', 'user_exam_scores', 'chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents', 'curriculums', 'career_simulations', 'user_simulation_logs']) {
+  for (const table of ['users', 'sessions', 'admins', 'admin_sessions', 'admin_audit', 'user_profiles', 'survey_questions', 'academic_scores', 'career_selections', 'career_rubrics', 'career_rubric_subjects', 'interest_instruments', 'interest_items', 'interest_attempts', 'interest_responses', 'interest_results', 'interest_group_weights', 'interest_group_pairs', 'career_match_config', 'user_exam_scores', 'chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents', 'agent_user_facts', 'curriculums', 'career_simulations', 'user_simulation_logs']) {
     assert.ok(tables.includes(table), `expected table ${table}`);
   }
+
+  const messageColumns = queryAll('PRAGMA table_info(chat_messages)').map((row) => row.name);
+  assert.ok(messageColumns.includes('status'), 'expected chat_messages.status');
 
   const userColumns = queryAll('PRAGMA table_info(users)').map((row) => row.name);
   for (const column of [
@@ -826,9 +829,13 @@ test('migrates a v7 auth database to v8 with agent tables and keeps users', asyn
     const tables = migrated
       .exec("SELECT name FROM sqlite_master WHERE type = 'table'")
       .flatMap((r) => r.values.map((row) => row[0]));
-    for (const table of ['chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents']) {
+    for (const table of ['chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents', 'agent_user_facts']) {
       assert.ok(tables.includes(table), `expected migrated table ${table}`);
     }
+    const migratedMessageCols = migrated
+      .exec('PRAGMA table_info(chat_messages)')
+      .flatMap((r) => r.values.map((row) => row[1]));
+    assert.ok(migratedMessageCols.includes('status'), 'expected chat_messages.status after migration');
     assert.equal(migrated.exec("SELECT username FROM users WHERE username = 'KeepV7'").length, 1);
   } finally {
     migrated.close();

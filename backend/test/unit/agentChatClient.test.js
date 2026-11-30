@@ -121,3 +121,120 @@ test('AI C5: rejects a payload without a choice message', async () => {
     (error) => error instanceof AgentUpstreamError && /không hợp lệ/.test(error.message)
   );
 });
+
+// ---------------------------------------------------------------- streaming
+
+function sseResponse(frames) {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      for (const frame of frames) controller.enqueue(encoder.encode(frame));
+      controller.close();
+    },
+  });
+  return {
+    ok: true,
+    status: 200,
+    headers: { get: (name) => (name.toLowerCase() === 'content-type' ? 'text/event-stream' : null) },
+    body: stream,
+  };
+}
+
+function jsonStreamResponse(payload) {
+  return {
+    ok: true,
+    status: 200,
+    headers: { get: (name) => (name.toLowerCase() === 'content-type' ? 'application/json' : null) },
+    json: async () => payload,
+  };
+}
+
+test('AI C6: streams deltas and reassembles fragmented tool calls', async () => {
+  const deltas = [];
+  let call;
+  const fetchImpl = async (url, options) => {
+    call = { url, options };
+    return sseResponse([
+      'data: {"choices":[{"index":0,"delta":{"content":"Xin "}}]}\n\n',
+      'data: {"choices":[{"index":0,"delta":{"content":"chào bạn"}}]}\n\n',
+      'data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","function":{"name":"get_khoi_thi","arguments":"{\\"co"}}]}}]}\n\n',
+      'data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"de\\":\\"A00\\"}"}}]}}]}\n\n',
+      'data: {"choices":[{"index":0,"finish_reason":"tool_calls","delta":{}}],"usage":{"total_tokens":42}}\n\n',
+      'data: [DONE]\n\n',
+    ]);
+  };
+
+  const result = await ollamaChat({
+    messages: [{ role: 'user', content: 'Khối A00' }],
+    tools: [{ type: 'function', function: { name: 'get_khoi_thi', parameters: {} } }],
+    fetchImpl,
+    config,
+    onDelta: (content) => deltas.push(content),
+  });
+
+  const body = JSON.parse(call.options.body);
+  assert.equal(body.stream, true);
+  assert.deepEqual(deltas, ['Xin ', 'Xin chào bạn']);
+  assert.equal(result.message.content, 'Xin chào bạn');
+  assert.equal(result.message.tool_calls.length, 1);
+  assert.equal(result.message.tool_calls[0].function.name, 'get_khoi_thi');
+  assert.equal(result.message.tool_calls[0].function.arguments, '{"code":"A00"}');
+  assert.equal(result.tokens, 42);
+});
+
+test('AI C7: still works when the provider answers with plain JSON', async () => {
+  const deltas = [];
+  const result = await ollamaChat({
+    messages: [],
+    fetchImpl: async () =>
+      jsonStreamResponse({
+        choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: 'Trả lời nguyên khối' } }],
+        usage: { total_tokens: 9 },
+      }),
+    config,
+    onDelta: (content) => deltas.push(content),
+  });
+
+  assert.equal(result.message.content, 'Trả lời nguyên khối');
+  assert.deepEqual(deltas, ['Trả lời nguyên khối']);
+  assert.equal(result.tokens, 9);
+});
+
+test('AI C8: retries once without streaming when the provider rejects stream mode', async () => {
+  const modes = [];
+  const fetchImpl = async (url, options) => {
+    const body = JSON.parse(options.body);
+    modes.push(body.stream);
+    if (body.stream) return fakeResponse({ error: 'stream is not supported here' }, 400);
+    return jsonStreamResponse({
+      choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: 'Vẫn trả lời được' } }],
+      usage: { total_tokens: 5 },
+    });
+  };
+
+  const originalError = console.error;
+  console.error = () => {};
+  try {
+    const result = await ollamaChat({ messages: [], fetchImpl, config, onDelta: () => {} });
+    assert.equal(result.message.content, 'Vẫn trả lời được');
+    assert.deepEqual(modes, [true, false]);
+  } finally {
+    console.error = originalError;
+  }
+});
+
+test('AI C9: no streaming request is sent without an onDelta callback', async () => {
+  let sent;
+  await ollamaChat({
+    messages: [],
+    fetchImpl: async (url, options) => {
+      sent = JSON.parse(options.body);
+      return fakeResponse({
+        choices: [{ index: 0, finish_reason: 'stop', message: { role: 'assistant', content: 'ok' } }],
+        usage: { total_tokens: 1 },
+      });
+    },
+    config,
+  });
+  assert.equal(sent.stream, false);
+});

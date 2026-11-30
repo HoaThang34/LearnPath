@@ -30,21 +30,24 @@ function serializeToolResult(data) {
 
 /**
  * Run one agent turn: model ↔ tools until the model answers or the step limit
- * is reached. `onEvent` receives `{ type: 'status' | 'artifact', ... }`.
+ * is reached. `onEvent` receives `{ type: 'status' | 'artifact' | 'delta', ... }`;
+ * `delta` carries the accumulated content of the current model call so the UI
+ * can render the answer progressively.
  *
  * @returns {Promise<{ content: string, artifacts: object[], trace: object[], tokens: number }>}
  */
-async function runAgentTurn({ userId, history = [], message, onEvent = () => {}, signal, chat = ollamaChat, config }) {
+async function runAgentTurn({ userId, history = [], message, onEvent = () => {}, signal, chat = ollamaChat, config, facts = [] }) {
   const cfg = config || getAgentConfig();
   const toolDefs = getToolDefinitions();
   const messages = [
-    { role: 'system', content: buildSystemPrompt() },
+    { role: 'system', content: buildSystemPrompt({ facts }) },
     ...history.map((item) => ({ role: item.role, content: item.content })),
     { role: 'user', content: message },
   ];
   const artifacts = [];
   const trace = [];
   let tokens = 0;
+  const emitDelta = (text) => onEvent({ type: 'delta', text });
 
   for (let step = 0; step <= cfg.maxToolSteps; step += 1) {
     const lastStep = step === cfg.maxToolSteps;
@@ -55,7 +58,7 @@ async function runAgentTurn({ userId, history = [], message, onEvent = () => {},
       });
     }
     onEvent({ type: 'status', text: step === 0 ? 'Đang suy nghĩ…' : 'Đang tổng hợp kết quả…' });
-    const response = await chat({ messages, tools: lastStep ? [] : toolDefs, signal, config: cfg });
+    const response = await chat({ messages, tools: lastStep ? [] : toolDefs, signal, config: cfg, onDelta: emitDelta });
     tokens += response.tokens || 0;
     const reply = response.message;
     const calls = lastStep ? [] : reply.tool_calls || [];

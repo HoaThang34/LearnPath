@@ -24,15 +24,15 @@ cd backend
 npm test
 ```
 
-Expected: **206/206 tests pass** with no leftover temp DB. The suite uses a temporary auth DB via `LEARNPATH_AUTH_DB_PATH` and a temporary admission fixture via `LEARNPATH_DB_PATH`; it does not open or write `backend/database/auth.db` or `backend/database/learnpath.db`. `M18` reads the real admission DB read-only when it is present and skips when it is absent. `careerGroupFit.test.js` (W1–W14 unit + G1 integration) covers the 12 group weights, the CNTT worked example, the explicit MBTI-profile gap, and the subject-priority L index. `careerConfigWrite.test.js` (U1–U10) and `careerGroupConfig.test.js` cover the admin write path against temporary JSON copies (`LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`); they never touch the real data files or `learnpath.db`.
+Expected: **266/266 tests pass** with no leftover temp DB. The suite uses a temporary auth DB via `LEARNPATH_AUTH_DB_PATH` and a temporary admission fixture via `LEARNPATH_DB_PATH`; it does not open or write `backend/database/auth.db` or `backend/database/learnpath.db`. `M18` reads the real admission DB read-only when it is present and skips when it is absent. `careerGroupFit.test.js` (W1–W14 unit + G1 integration) covers the 12 group weights, the CNTT worked example, the explicit MBTI-profile gap, and the subject-priority L index. `careerConfigWrite.test.js` (U1–U10) and `careerGroupConfig.test.js` cover the admin write path against temporary JSON copies (`LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`); they never touch the real data files or `learnpath.db`.
 
 Test files:
 
 | Group | Files | Covers |
 |---|---|---|
-| Unit | `origin`, `password`, `rateLimit`, `session`, `validation`, `interestScoring`, `interestInstrument`, `rubricInvariants`, `careerMatch`, `careerGroupFit`, `careerConfigWrite` | Origin checks, scrypt, rate-limit buckets, cookie parsing, username/password rules, T1–T14, 108-item contract, M-0 invariants, M1–M23, W1–W14, U1–U10 config validation/atomic writes/backups |
-| Integration | `auth`, `admin`, `adminData`, `adminCli`, `interest`, `adminInterest`, `careerRecommendations`, `careerGroupFit`, `careerGroupConfig` | Register/login/forced change, admin auth/CSRF/session, user CRUD, admission CRUD, interest draft/submit/idempotency, admin import/activate/weights/stats/CSV, recommendation null reasons and per-user isolation, G1, admin group/priority writes + audit |
-| DB | `authDb` | Schema v7 creation, persistence, migration v1/v2/v3/v6→v7, unsafe-path rejection, newer/incomplete schema rejection, instrument seed 60/48 |
+| Unit | `origin`, `password`, `rateLimit`, `session`, `validation`, `interestScoring`, `interestInstrument`, `rubricInvariants`, `careerMatch`, `careerGroupFit`, `careerConfigWrite`, `agentChatClient`, `agentLoop`, `agentMemory` | Origin checks, scrypt, rate-limit buckets, cookie parsing, username/password rules, T1–T14, 108-item contract, M-0 invariants, M1–M23, W1–W14, U1–U10 config validation/atomic writes/backups, agent client (AI C1–C9: JSON + SSE streaming + retry), agent loop, memory parsing (M1–M7) |
+| Integration | `auth`, `admin`, `adminData`, `adminCli`, `interest`, `adminInterest`, `careerRecommendations`, `careerGroupFit`, `careerGroupConfig`, `agentApi` | Register/login/forced change, admin auth/CSRF/session, user CRUD, admission CRUD, interest draft/submit/idempotency, admin import/activate/weights/stats/CSV, recommendation null reasons and per-user isolation, G1, admin group/priority writes + audit, agent status/consent/chat SSE + detached run after disconnect + resume replay + cancel + memory CRUD + user isolation |
+| DB | `authDb` | Schema v11 creation, persistence, migration v1/v2/v3/v6→v7/v7→v8/v8→v9/v9→v10/v10→v11, unsafe-path rejection, newer/incomplete schema rejection, instrument seed 60/48, `agent_user_facts` + `chat_messages.status` |
 
 Individual groups:
 
@@ -306,6 +306,29 @@ Expected:
 - The real `backend/database/learnpath.db` SHA-256 is unchanged.
 
 Current end-to-end result for this procedure: **19 checks passed** on 2026-10-23 with temp DBs. The temporary server was stopped and the temp DBs/backups were removed.
+
+### 2.8 Agent detached-run + self-learning smoke (temporary auth DB, real provider)
+
+Run with a **temporary** auth DB (never the real one) and the configured provider from `backend/.env`:
+
+```powershell
+$env:PORT='3101'
+$env:LEARNPATH_AUTH_DB_PATH="$env:TEMP\agent-smoke-auth.db"
+cd backend
+node server.js
+```
+
+Then, as a registered user with consent, verify:
+
+1. `POST /api/agent/chat` answers `200` with `Content-Type: text/event-stream` whose first frame is `event: run` (`{ runId, conversationId }`).
+2. Cancel the client fetch/reader right after that first frame — the server keeps running: `GET /api/agent/chat/active` shows the run while it executes and returns `{ run: null }` after it finishes on its own.
+3. `GET /api/agent/conversations/:id` then contains **both** the question and the answer with `status = 'done'` (nothing lost by leaving the page).
+4. `GET /api/agent/chat/:runId/events` replays `event: message` + `event: done`; a **different** user gets `404`, an unknown run id gets `404 RUN_NOT_FOUND`.
+5. `POST /api/agent/chat/:runId/cancel` during a run → `204`, the stored assistant message ends with `status = 'error'` and "Bạn đã dừng trả lời."; cancelling again → `404`.
+6. `GET /api/agent/memory` returns the facts learned from the turn (labels in Vietnamese); `DELETE /api/agent/memory/:id` → `204`, `DELETE /api/agent/memory` clears all; another user's fact id → `404`.
+7. `GET /api/agent/status` shows the daily usage incremented by the finished turn.
+
+Current result: **26 checks passed** on 2026-12-01 with the real provider (2 facts learned: "Muốn học ở Hà Nội", "Thích máy tính"). Automated coverage lives in `backend/test/integration/agentApi.test.js` (detached/resume/cancel/memory) and `backend/test/unit/{agentChatClient,agentMemory}.test.js`.
 
 ## 3. Frontend
 

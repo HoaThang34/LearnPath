@@ -10,7 +10,7 @@ const MAIN_DB_PATH = process.env.LEARNPATH_DB_PATH
   ? path.resolve(process.env.LEARNPATH_DB_PATH)
   : path.join(__dirname, '../../database/learnpath.db');
 
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 const INTEREST_WEIGHTS = [
   {
@@ -443,6 +443,31 @@ function createAgentSchema(database) {
   `);
 }
 
+// v11: agent self-learning memory (structured facts) + per-message run status.
+function createAgentMemorySchema(database) {
+  database.run(`
+    CREATE TABLE IF NOT EXISTS agent_user_facts (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id    INTEGER NOT NULL,
+      category   TEXT NOT NULL,
+      fact       TEXT NOT NULL,
+      source     TEXT NOT NULL DEFAULT 'chat',
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL,
+      UNIQUE (user_id, category, fact),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_user_facts_user ON agent_user_facts(user_id, updated_at);
+  `);
+  // chat_messages.status: 'running' | 'done' | 'error' (enforced in store.js).
+  // Guarded: during a migration of a broken DB the table may be missing, and
+  // verifySchema() must be the one reporting the incomplete schema.
+  const messageColumns = getColumnNames(database, 'chat_messages');
+  if (messageColumns.length && !messageColumns.includes('status')) {
+    database.run(`ALTER TABLE chat_messages ADD COLUMN status TEXT NOT NULL DEFAULT 'done';`);
+  }
+}
+
 // v9: university & major academic curriculum.
 function createCurriculumSchema(database) {
   database.run(`
@@ -676,6 +701,7 @@ function createSchema(database) {
   createInterestSchema(database);
   seedInterestDefaults(database);
   createAgentSchema(database);
+  createAgentMemorySchema(database);
   createCurriculumSchema(database);
   createCareerSimulationSchema(database);
   seedCareerSimulationDefaults(database);
@@ -709,6 +735,7 @@ function verifySchema(database) {
     'chat_messages',
     'agent_usage',
     'agent_consents',
+    'agent_user_facts',
     'curriculums',
     'career_simulations',
     'user_simulation_logs',
@@ -832,7 +859,7 @@ function backupBeforeMigration(version) {
 }
 
 function migrateSchema(database, version) {
-  if (version >= 1 && version <= 9) {
+  if (version >= 1 && version <= 10) {
     backupBeforeMigration(version);
 
     database.run('BEGIN');
@@ -984,6 +1011,11 @@ function migrateSchema(database, version) {
       if (version <= 9) {
         createCareerSimulationSchema(database);
         seedCareerSimulationDefaults(database);
+      }
+
+      // v10 → v11: agent memory facts and chat message run status (additive only).
+      if (version <= 10) {
+        createAgentMemorySchema(database);
       }
 
       database.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);
