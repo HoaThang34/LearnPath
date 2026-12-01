@@ -641,6 +641,8 @@ Migrations:
 
 Mỗi lần di chuyển phiên bản đều tự động sao lưu bản backup có gắn dấu thời gian `auth.db.v${version}-backup-<timestamp>` trước khi chạy transaction nâng cấp.
 
+Curriculum seed data: `backend/src/data/curriculum_bka.json` holds 67 official-source BKA programs (upserted into `curriculums` by `backend/scripts/seed-curriculum-bka.js`, which validates every record — required fields, case-insensitive unique `majorName`, known `programType` — **before** any DB write). The pre-existing EE2 row (`Kỹ thuật Điều khiển và Tự động hóa`, id 1) is untouched; 68 rows total after seeding. Only the 10 mapped columns are stored — `programType`, `sources`, `confidence`, `notes` live inside `content` ("## 6. Nguồn tham khảo").
+
 #### `users`
 
 | Column | Type | Notes |

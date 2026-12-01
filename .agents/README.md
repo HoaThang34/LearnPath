@@ -108,6 +108,9 @@ Important: the 281-block result is from a **temporary** database. The live DB st
 | `backend/scripts/audit-rubrics.js` | Read-only rubric audit (L1–L5) |
 | `backend/scripts/normalize-rubrics.js` | M-0 normalization; dry-run by default, `--write` applies |
 | `backend/scripts/reseed-rubrics.js` | Re-seed auth DB rubrics; dry-run by default, `--apply` writes with backup |
+| `backend/src/curriculum/curriculumStore.js` | Curriculum CRUD store; unique key `LOWER(school_name)+LOWER(major_name)`; validates before any write |
+| `backend/src/data/curriculum_bka.json` | 67 ĐHBK Hà Nội (BKA) curriculum programs from official sources (`ts.hust.edu.vn`, catalog PDF); 10 include per-semester courses (621 courses), 57 are `semesters: null` |
+| `backend/scripts/seed-curriculum-bka.js` | Validates then upserts `curriculum_bka.json` into auth DB `curriculums` (`node scripts/seed-curriculum-bka.js`); back up `auth.db` first |
 | `RUBRIC_CHANGELOG.md` | M-0 change record and rollback notes |
 | `frontend/src/context/AuthContext.jsx` | Auth state, login/register/logout/changePassword, 401 handling |
 | `frontend/src/components/ProtectedRoute.jsx` | Redirects guests to `/dang-nhap` and preserves the target |

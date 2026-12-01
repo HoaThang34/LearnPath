@@ -355,6 +355,29 @@ Then register a fresh user and verify (UTF-8 bodies need `charset=utf-8` or Viet
 
 Current result: **29 checks passed** on 2026-12-01 (temp auth DB, real admission DB, real `PUT /api/career/scores` + interest submit). The temp auth DB and the dev server were removed afterwards. Automated coverage: `backend/test/integration/{admissionStats,snapshots,interest}.test.js` + `backend/test/unit/admissionStats.test.js`.
 
+### 2.10 Curriculum (Chương trình học) smoke
+
+Seeding (writes the **real** `auth.db` — back up first; validation runs before any write):
+
+```powershell
+cd backend
+Copy-Item database\auth.db database\backups\auth.db.bak-<timestamp>
+node scripts/seed-curriculum-bka.js     # expect: 67 upserts, 0 invalid
+```
+
+Read-only DB check (`curriculums` = 68 rows, BKA = 68, 0 duplicate `LOWER(school)+LOWER(major)`, 0 empty `description`/`content`, 11 rows with non-empty `semesters`).
+
+With `npm run dev` on `:3001` and a registered session, verify:
+
+1. `GET /api/chuong-trinh-hoc/schools` → one school, `majorCount = 68`.
+2. `GET /api/chuong-trinh-hoc/majors?school=BKA` (and by full school name) → 68 majors.
+3. `GET /api/chuong-trinh-hoc?school=BKA&limit=100` → `total = 68`, 11 items with `semesters`.
+4. `GET /api/chuong-trinh-hoc/detail?...&major=_CNTT: Khoa học Máy tính` → 200, content contains `## 6. Nguồn tham khảo`, `semesters = null` (honest — no official per-semester table).
+5. Detail for `Kỹ thuật điện` → 8 semesters; `Kỹ thuật Điều khiển và Tự động hóa` (pre-existing row) → preserved.
+6. `GET /api/chuong-trinh-hoc/:id` → 200; anonymous calls → `401`.
+
+Current result: **11/11 smoke checks passed** on 2026-12-01 against the real DB (backup `auth.db.bak-20261201-223425`); 315/315 backend tests, 40/40 frontend tests, build pass.
+
 ## 3. Frontend
 
 ### Career analysis MVP
