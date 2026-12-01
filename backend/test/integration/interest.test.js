@@ -217,6 +217,17 @@ test('interest API integration', async (t) => {
     assert.equal(result.part1.rankingAvailable, true);
     assert.ok(result.interpretation.disclaimer.length > 0);
     assert.equal(queryOne('SELECT interest_completed FROM users WHERE id = (SELECT user_id FROM interest_attempts WHERE id = ?)', [attemptId]).interest_completed, 1);
+
+    // Snapshot hook (plan D10): submitting freezes a longitudinal mark.
+    assert.ok(submit.data.snapshot, 'submit response must surface the capture result');
+    assert.equal(submit.data.snapshot.created, true);
+    const snapRow = queryOne(
+      'SELECT source, attempt_id FROM assessment_snapshots WHERE user_id = (SELECT user_id FROM interest_attempts WHERE id = ?) ORDER BY id DESC LIMIT 1',
+      [attemptId]
+    );
+    assert.ok(snapRow, 'a snapshot row must exist');
+    assert.equal(snapRow.source, 'interest_submit');
+    assert.equal(Number(snapRow.attempt_id), Number(attemptId));
   });
 
   await t.test('re-submitting is idempotent for results and submittedAt', async () => {
@@ -231,6 +242,15 @@ test('interest API integration', async (t) => {
     });
     assert.equal(again.response.status, 200);
     assert.equal(again.data.data.submittedAt, submittedAt);
+    // Nothing about the user's inputs changed, so no second mark is written.
+    assert.ok(again.data.snapshot, 're-submit must also surface the capture result');
+    assert.equal(again.data.snapshot.created, false);
+    assert.equal(again.data.snapshot.reason, 'unchanged');
+    assert.equal(
+      Number(queryOne('SELECT COUNT(*) AS total FROM assessment_snapshots WHERE user_id = (SELECT user_id FROM interest_attempts WHERE id = ?)', [attemptId]).total),
+      1,
+      're-submitting must not duplicate the mark'
+    );
     assert.equal(
       Number(queryOne('SELECT COUNT(*) AS total FROM interest_results WHERE attempt_id = ?', [attemptId]).total),
       1

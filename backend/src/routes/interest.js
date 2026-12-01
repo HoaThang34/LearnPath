@@ -16,6 +16,7 @@ const {
   getResult,
   getStatus,
 } = require('../interest/store');
+const { captureAfter } = require('../snapshot/hook');
 
 const router = express.Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -91,7 +92,11 @@ router.post('/attempt/:id/submit', async (req, res) => {
     const attemptId = parseAttemptId(req.params.id);
     if (!attemptId) return res.status(400).json({ error: 'Mã bài làm không hợp lệ.' });
     const result = await submitAttempt(req.user.id, attemptId, req.body || {});
-    return res.json({ data: result });
+    // Snapshot hook (plan D10): freeze the result as a longitudinal mark.
+    // Non-fatal: the test is already saved, so a snapshot failure only adds
+    // `snapshot` to the payload instead of failing the request.
+    const snapshot = await captureAfter(req.user.id, 'interest_submit', { attemptId });
+    return res.json({ data: result, snapshot });
   } catch (error) {
     return sendError(res, error, 'Không thể nộp bài làm sở thích.');
   }

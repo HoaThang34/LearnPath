@@ -17,6 +17,7 @@ import {
   Activity,
   Compass,
   Bot,
+  History,
   PanelLeft,
   PanelLeftClose,
   BookOpenCheck,
@@ -37,6 +38,7 @@ const menuItems = [
   { path: '/thu-hang', label: 'Tra cứu thứ hạng', icon: Trophy },
   { path: '/phan-tich-nang-luc', label: 'Phân tích năng lực', icon: Activity },
   { path: '/kham-pha-so-thich', label: 'Sở thích nghề nghiệp', icon: Compass },
+  { path: '/so-sanh-tien-trinh', label: 'So sánh tiến trình', icon: History },
   { path: '/tro-ly-ai', label: 'Trợ lý AI', icon: Bot },
 ]
 

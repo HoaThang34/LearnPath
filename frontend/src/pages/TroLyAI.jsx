@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   Bot,
   Sparkles,
@@ -37,10 +37,12 @@ import ChatComposer from '@/components/agent/ChatComposer'
 import ConversationSidebar from '@/components/agent/ConversationSidebar'
 import ConsentDialog from '@/components/agent/ConsentDialog'
 import MemoryPanel from '@/components/agent/MemoryPanel'
+import { parseCompareParam, buildCompareMessage } from '@/lib/snapshotHelpers'
 import { cn } from '@/lib/utils'
 
 export default function TroLyAI() {
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [status, setStatus] = useState(null)
   const [loadingStatus, setLoadingStatus] = useState(true)
   const [statusError, setStatusError] = useState('')
@@ -379,6 +381,26 @@ export default function TroLyAI() {
       console.error('[agent] Error resuming active run:', err)
     }
   }
+
+  /**
+   * `?compare=<first>,<second>` hand-off from /so-sanh-tien-trinh: send the
+   * prepared question exactly once. The param is cleared after sending so a
+   * reload does not send it a second time.
+   */
+  const compareParam = searchParams.get('compare')
+  const compareSentRef = useRef(false)
+  useEffect(() => {
+    if (!compareParam || compareSentRef.current) return
+    const ids = parseCompareParam(compareParam)
+    if (!ids) return
+    if (loadingStatus || !status?.consented || isStreaming) return
+    compareSentRef.current = true
+    const message = buildCompareMessage(ids.first, ids.second)
+    // Clear the query first: the URL must not re-trigger on refresh.
+    setSearchParams({}, { replace: true })
+    handleSendMessage(message)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compareParam, status, loadingStatus, isStreaming])
 
   // Stop generation: ask the server to stop the run, then detach this view.
   const handleStopStream = async () => {

@@ -17,6 +17,8 @@ const { getBlockSubjects, BLOCK_CODES } = require('../career/subjects');
 const { getComboStats, buildBenchmark } = require('../career/match');
 const { buildRecommendations, MAX_LIMIT } = require('../career/recommendations');
 const { getLatestResult } = require('../interest/store');
+const { listSnapshots, getSnapshot, compareSnapshots } = require('../snapshot/store');
+const { getAdmissionStats } = require('../admission/store');
 
 class ToolInputError extends Error {
   constructor(message) {
@@ -32,6 +34,8 @@ const PAGE_LINKS = {
   ranking: { path: '/thu-hang', label: 'Tra cứu thứ hạng' },
   diemChuan: { path: '/diem-chuan', label: 'Xem bảng điểm chuẩn' },
   deAn: { path: '/de-an', label: 'Xem đề án tuyển sinh' },
+  compareHistory: { path: '/so-sanh-tien-trinh', label: 'So sánh tiến trình qua các mốc' },
+  admissionStats: { path: '/phan-tich-nang-luc', label: 'Xem tình hình tuyển sinh trong Bản đồ ngành' },
 };
 
 // ---------------------------------------------------------------- helpers
@@ -583,6 +587,322 @@ const tools = [
         nam: row.year,
       }));
       return { data: { soLuong: selections.length, danhSach: selections }, artifacts: [] };
+    },
+  },
+  {
+    name: 'get_user_snapshots',
+    description:
+      'Danh sách các mốc thời gian (snapshot) đã lưu của học sinh: mỗi mốc ghi lại điểm Holland, ' +
+      'xu hướng tính cách, điểm học bạ/điểm thi và ngành mục tiêu tại thời điểm đó. ' +
+      'Nếu truyền snapshotId thì trả chi tiết của đúng mốc đó. Dùng để biết học sinh đã có bao nhiêu mốc ' +
+      'trước khi so sánh bằng compare_two_snapshots.',
+    parameters: {
+      type: 'object',
+      properties: {
+        snapshotId: { type: 'integer', description: 'Mã mốc cần xem chi tiết (không bắt buộc)' },
+        limit: { type: 'integer', description: 'Số mốc liệt kê, 1–20, mặc định 10' },
+      },
+    },
+    async handler(ctx, args) {
+      const limit = optInt(args, 'limit', 10, { min: 1, max: 20 });
+      const snapshotId = optInt(args, 'snapshotId', null, { min: 1, max: Number.MAX_SAFE_INTEGER });
+
+      if (snapshotId !== null) {
+        const detail = getSnapshot(ctx.userId, snapshotId);
+        if (!detail) {
+          return {
+            data: { coDuLieu: false, lyDo: 'Không tìm thấy mốc thời gian (có thể không thuộc học sinh này).' },
+            artifacts: [],
+          };
+        }
+        const snap = detail.snapshot;
+        return {
+          data: {
+            coDuLieu: true,
+            maMoc: snap.id,
+            taoLuc: new Date(snap.createdAt).toISOString(),
+            nguon: snap.source,
+            maHolland: snap.hollandCode,
+            loaiMbti: snap.mbtiType,
+            namDiemChuanThamChieu: snap.cutoffReferenceYear,
+            diemHocBa: (snap.academicProfile && snap.academicProfile.scores) || [],
+            diemThiToHop: (snap.academicProfile && snap.academicProfile.examScores) || [],
+            nganhMucTieu: (snap.targetMajors || []).map((row) => ({
+              loai: row.kind,
+              truong: row.schoolName,
+              nganh: row.majorName,
+            })),
+            soNganhDanhGia: detail.majors.length,
+          },
+          artifacts: [
+            {
+              type: 'links',
+              title: `Mốc ${snap.id} · ${new Date(snap.createdAt).toLocaleString('vi-VN')}`,
+              links: [PAGE_LINKS.compareHistory],
+            },
+          ],
+        };
+      }
+
+      const { snapshots, total } = listSnapshots(ctx.userId, { limit });
+      if (!total) {
+        return {
+          data: {
+            coDuLieu: false,
+            lyDo: 'Học sinh chưa có mốc thời gian nào. Mốc tự tạo khi nộp bài trắc nghiệm hoặc lưu điểm.',
+          },
+          artifacts: [{ type: 'links', title: 'Chưa có mốc thời gian', links: [PAGE_LINKS.compareHistory, PAGE_LINKS.interest] }],
+        };
+      }
+      return {
+        data: {
+          coDuLieu: true,
+          tongSoMoc: total,
+          hienThi: snapshots.length,
+          danhSach: snapshots.map((row) => ({
+            maMoc: row.id,
+            taoLuc: new Date(row.createdAt).toISOString(),
+            nguon: row.source,
+            maHolland: row.hollandCode,
+            loaiMbti: row.mbtiType,
+            soNganhDanhGia: row.majorCount,
+          })),
+          huongDan: 'Dùng compare_two_snapshots với hai mã mốc để phân tích sự thay đổi.',
+        },
+        artifacts: [
+          { type: 'links', title: `${total} mốc thời gian đã lưu`, links: [PAGE_LINKS.compareHistory] },
+        ],
+      };
+    },
+  },
+  {
+    name: 'compare_two_snapshots',
+    description:
+      'So sánh hai mốc thời gian của học sinh và báo cáo sự thay đổi: mã Holland, 4 trục tính cách (D), ' +
+      'điểm học bạ/điểm thi, ngành mục tiêu và điểm phù hợp của các ngành. ' +
+      'Nhận hai mã mốc (lấy từ get_user_snapshots). Không suy diễn — chỉ trả đúng những gì hai mốc ghi lại.',
+    parameters: {
+      type: 'object',
+      properties: {
+        first: { type: 'integer', description: 'Mã mốc cũ (đầu kỳ)' },
+        second: { type: 'integer', description: 'Mã mốc mới (cuối kỳ)' },
+      },
+      required: ['first', 'second'],
+    },
+    async handler(ctx, args) {
+      const first = optInt(args, 'first', null, { min: 1, max: Number.MAX_SAFE_INTEGER });
+      const second = optInt(args, 'second', null, { min: 1, max: Number.MAX_SAFE_INTEGER });
+      if (first === null || second === null) throw new ToolInputError('Cần cả hai mã mốc first và second.');
+      if (first === second) throw new ToolInputError('Hai mã mốc phải khác nhau.');
+
+      const diff = compareSnapshots(ctx.userId, first, second);
+      if (!diff) {
+        return {
+          data: { coDuLieu: false, lyDo: 'Không tìm thấy một trong hai mốc thời gian.' },
+          artifacts: [],
+        };
+      }
+
+      const fmt = (iso) => new Date(iso).toLocaleString('vi-VN');
+      const holland = diff.holland
+        ? {
+            maTruoc: diff.holland.codeBefore,
+            maSau: diff.holland.codeAfter,
+            doi: diff.holland.codeChanged,
+            nhom: diff.holland.groups.map((g) => ({ ma: g.code, truoc: g.before, sau: g.after, chenhLech: g.delta })),
+          }
+        : null;
+      const mbti = diff.mbti
+        ? {
+            loaiTruoc: diff.mbti.typeBefore,
+            loaiSau: diff.mbti.typeAfter,
+            doi: diff.mbti.typeChanged,
+            cap: diff.mbti.pairs.map((p) => ({
+              ma: p.code,
+              truoc: p.before,
+              sau: p.after,
+              chenhLech: p.delta,
+              nghiengTruoc: p.leanBefore,
+              nghiengSau: p.leanAfter,
+              doiNghieng: p.leanChanged,
+            })),
+          }
+        : null;
+
+      const majorChanges = diff.majors.changed.map((row) => ({
+        nganh: row.majorName,
+        truong: row.schoolName,
+        phuHopTruoc: row.before,
+        phuHopSau: row.after,
+        chenhLech: row.delta,
+      }));
+
+      const summaryLines = [];
+      if (diff.summary.hollandChanged) summaryLines.push(`Mã Holland đổi ${holland.maTruoc} → ${holland.maSau}`);
+      if (diff.summary.mbtiChanged) summaryLines.push(`Loại xu hướng đổi ${mbti.loaiTruoc} → ${mbti.loaiSau}`);
+      if (diff.summary.scoreChanges) summaryLines.push(`${diff.summary.scoreChanges} thay đổi điểm`);
+      if (diff.summary.targetChanges) summaryLines.push(`${diff.summary.targetChanges} thay đổi ngành mục tiêu`);
+      if (diff.summary.majorChanges) summaryLines.push(`${diff.summary.majorChanges} ngành đổi điểm phù hợp`);
+      if (diff.summary.identical) summaryLines.push('Không có gì thay đổi giữa hai mốc');
+
+      return {
+        data: {
+          coDuLieu: true,
+          mocCu: { ma: diff.from.id, taoLuc: fmt(diff.from.createdAt), nguon: diff.from.source },
+          mocMoi: { ma: diff.to.id, taoLuc: fmt(diff.to.createdAt), nguon: diff.to.source },
+          tongKet: diff.summary,
+          cacThayDoi: summaryLines,
+          holland,
+          tinhCach: mbti,
+          diem: diff.academic.scores,
+          diemThi: diff.academic.examScores,
+          nganhMucTieu: {
+            them: diff.targets.added.map((r) => `${r.majorName} · ${r.schoolName}`),
+            bo: diff.targets.removed.map((r) => `${r.majorName} · ${r.schoolName}`),
+            giuNguyen: diff.targets.keptCount,
+          },
+          nganhPhuHop: {
+            them: diff.majors.added.map((r) => ({ nganh: r.majorName, truong: r.schoolName, phuHop: r.fitScore })),
+            mat: diff.majors.removed.map((r) => ({ nganh: r.majorName, truong: r.schoolName, phuHop: r.fitScore })),
+            doiDiem: majorChanges,
+          },
+        },
+        artifacts: [
+          { type: 'links', title: 'Xem giao diện so sánh chi tiết', links: [PAGE_LINKS.compareHistory] },
+        ],
+      };
+    },
+  },
+  {
+    name: 'get_program_admission_context',
+    description:
+      'Tình hình tuyển sinh của một ngành/trường qua các năm: chỉ tiêu (Q), số nhập học (N), ' +
+      'TỶ LỆ THỰC HIỆN CHỈ TIÊU (B = N/Q), mức quan tâm NV1 (D) và xu hướng nhập học (G). ' +
+      'Dữ liệu do trường công bố; một số trường/năm chưa có. D phải là "Chưa có dữ liệu" khi thiếu số NV1 — ' +
+      'TUYỆT ĐỐI không suy D từ số trúng tuyển. Đây KHÔNG phải độ hot và KHÔNG phải xác suất trúng tuyển.',
+    parameters: {
+      type: 'object',
+      properties: {
+        schoolCode: { type: 'string', description: 'Mã trường, ví dụ BKA' },
+        majorName: { type: 'string', description: 'Tên ngành (khớp gần đúng tên chương trình đào tạo)' },
+        programKey: { type: 'string', description: 'Khóa chương trình dạng "MÃTRƯỜNG|tên ngành" nếu đã biết' },
+        year: { type: 'integer', description: 'Lọc một năm, ví dụ 2025 (không bắt buộc)' },
+      },
+    },
+    async handler(ctx, args) {
+      await getDb();
+      const schoolCode = optString(args, 'schoolCode', 32);
+      const majorName = optString(args, 'majorName', 300);
+      const programKey = optString(args, 'programKey', 300);
+      const year = optInt(args, 'year', null, { min: 2000, max: 2100 });
+      if (!schoolCode && !programKey && !majorName) {
+        throw new ToolInputError('Cần ít nhất một trong schoolCode, programKey, majorName.');
+      }
+
+      const query = {};
+      if (schoolCode) query.ma_truong = schoolCode.toUpperCase();
+      if (programKey) query.program_key = programKey;
+      if (majorName) query.major_name = majorName;
+      if (year !== null) query.year = year;
+
+      const result = getAdmissionStats(query);
+      if (!result.available) {
+        return {
+          data: {
+            coDuLieu: false,
+            lyDo: 'Bảng tình hình tuyển sinh chưa được nhập vào hệ thống.',
+            nv1_status: 'NO_DATA',
+          },
+          artifacts: [],
+        };
+      }
+
+      const data = result.data;
+      const programs = data.programs || [];
+      if (!programs.length) {
+        return {
+          data: {
+            coDuLieu: false,
+            lyDo: majorName
+              ? `Không tìm thấy chương trình nào khớp với "${majorName}"${schoolCode ? ` tại ${schoolCode}` : ''}.`
+              : 'Không có dữ liệu tình hình tuyển sinh cho yêu cầu này.',
+            doKhop: data.match ? data.match.confidence : null,
+            nv1_status: 'NO_DATA',
+          },
+          artifacts: [],
+        };
+      }
+
+      const program = programs[0];
+      const years = program.years.map((row) => ({
+        nam: row.year,
+        chiTieuQ: row.quota,
+        nhapHocN: row.enrolledCount,
+        tyLeThucHienChiTieuB: row.fulfillmentRate,
+        vuotChiTieu: row.overQuota,
+        // NV1 is never inferred: NO_DATA stays NO_DATA in the model output.
+        nv1InterestRatioD: row.nv1InterestRatio,
+        nv1_status: row.nv1Status,
+        xuHuongNhapHocG: row.yoyEnrollmentGrowth,
+        lyDoGNull: row.yoyGrowthReason,
+        diemChuan: row.cutoff ? row.cutoff.score : null,
+        thangDiem: row.cutoff ? row.cutoff.scale : null,
+        phuongThucDiemChuan: row.cutoff ? row.cutoff.method : null,
+        trangThaiDuLieu: row.dataStatus,
+        nganhMoi: row.isNewProgram,
+      }));
+
+      const latest = years[years.length - 1];
+      return {
+        data: {
+          coDuLieu: true,
+          maTruong: data.school ? data.school.maTruong : program.schoolCode,
+          tenTruong: data.school ? data.school.tenTruong : null,
+          nganh: program.programName,
+          maChuongTrinh: program.programCode,
+          doKhop: data.match ? data.match.confidence : null,
+          cacNam: years,
+          nhanChiTieu: data.labels.fulfillmentRate,
+          ghiChu: [
+            'B là tỷ lệ thực hiện chỉ tiêu (N/Q), không phải độ hot hay xác suất trúng tuyển.',
+            'D chỉ có khi có số nguyện vọng 1; nếu thiếu, nv1_status = NO_DATA và phải nói "Chưa có dữ liệu".',
+            `Năm dữ liệu mới nhất: ${latest ? latest.nam : 'không có'}.`,
+          ],
+          nguon: data.sources,
+        },
+        artifacts: years.length
+          ? [
+              {
+                type: 'table',
+                title: `Tình hình tuyển sinh · ${program.programName}`,
+                columns: [
+                  { key: 'nam', label: 'Năm' },
+                  { key: 'chiTieuQ', label: 'Chỉ tiêu (Q)' },
+                  { key: 'nhapHocN', label: 'Nhập học (N)' },
+                  { key: 'tyLeThucHienChiTieuB', label: 'B (%)' },
+                  { key: 'nv1InterestRatioD', label: 'D (NV1)' },
+                  { key: 'xuHuongNhapHocG', label: 'G (%)' },
+                  { key: 'diemChuan', label: 'Điểm chuẩn' },
+                ],
+                rows: years.map((row) => ({
+                  ...row,
+                  tyLeThucHienChiTieuB:
+                    row.tyLeThucHienChiTieuB === null ? 'Chưa có dữ liệu' : row.tyLeThucHienChiTieuB,
+                  nv1InterestRatioD:
+                    row.nv1_status === 'NO_DATA' ? 'Chưa có dữ liệu' : row.nv1InterestRatioD,
+                  xuHuongNhapHocG:
+                    row.xuHuongNhapHocG === null
+                      ? row.lyDoGNull
+                        ? `Chưa có dữ liệu (${row.lyDoGNull})`
+                        : 'Chưa có dữ liệu'
+                      : row.xuHuongNhapHocG,
+                })),
+                warning:
+                  'B là tỷ lệ thực hiện chỉ tiêu, không phải độ hot. D thiếu số NV1 thì hiển thị "Chưa có dữ liệu".',
+              },
+            ]
+          : [],
+      };
     },
   },
 ];

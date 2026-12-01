@@ -86,10 +86,11 @@ Environment variables:
 | `/thu-hang` | `pages/ThuHang.jsx` | Protected | `/api/diem-thi/ranking`, `/api/diem-thi/stats`, `/api/diem-thi/hsa/exams`, `/api/diem-thi/hsa/ranking`, `/api/diem-thi/tsa/exams`, `/api/diem-thi/tsa/ranking` |
 | `/thong-tin-ca-nhan` | `pages/ThongTinCaNhan.jsx` | Protected | `/api/auth/profile` |
 | `/khao-sat` | `pages/KhaoSat.jsx` | Protected | `/api/auth/survey/questions`, `/api/auth/survey/submit` |
-| `/phan-tich-nang-luc` | `pages/PhanTichNangLuc.jsx` | Protected | `/api/career/overview`, `/api/career/scores`, `/api/career/majors`, `/api/career/selections`, `/api/career/map-data`, `/api/career/recommendations`, `/api/career/benchmark` |
+| `/phan-tich-nang-luc` | `pages/PhanTichNangLuc.jsx` | Protected | `/api/career/overview`, `/api/career/scores`, `/api/career/majors`, `/api/career/selections`, `/api/career/map-data`, `/api/career/recommendations`, `/api/career/benchmark`, `/api/tinh-hinh-tuyen-sinh` (drawer panel) |
 | `/kham-pha-so-thich` | `pages/InterestLanding.jsx` | Protected | `/api/interest/instrument`, `/api/interest/attempt`, `/api/interest/results/latest` |
 | `/kham-pha-so-thich/lam-bai` | `pages/InterestRunner.jsx` (lazy) | Protected | `/api/interest/attempt`, `/api/interest/attempt/:id/responses`, `/submit` |
 | `/kham-pha-so-thich/ket-qua` | `pages/InterestResult.jsx` (lazy) | Protected | `/api/interest/results/latest`, `/api/interest/results/:attemptId` |
+| `/so-sanh-tien-trinh` | `pages/SoSanhTienTrinh.jsx` (lazy) | Protected | `/api/snapshots`, `/api/snapshots/:id`, `/api/snapshots/compare`; hands off to `/tro-ly-ai?compare=a,b` |
 | `/tro-ly-ai` | `pages/TroLyAI.jsx` (lazy) | Protected | `/api/agent/status`, `/api/agent/consent`, `/api/agent/chat`, `/api/agent/chat/active`, `/api/agent/chat/:runId/events`, `/api/agent/chat/:runId/cancel`, `/api/agent/conversations`, `/api/agent/memory` |
 
 Implementation notes:
@@ -109,6 +110,8 @@ Implementation notes:
 - The Exam blocks page shows the source `so_truong` as “trường xét tuyển” and a separate count of schools actually joined to score data.
 - The ranking page discloses that the current API does not rank within a subject combination.
 - Bipolar (Phần 2) charts share one sign rule in `frontend/src/lib/bipolar.js` (`axisPercent`, `formatD`, `describePair`). `BipolarAxisChart.jsx` draws one combined chart for all four pairs on `/kham-pha-so-thich/ket-qua`; `BipolarBars` in `InterestChart.jsx` reuses the same helpers. First letter on the left (+24), second on the right (−24), centre = 0; an incomplete pair has `D = null` and no marker. Regression test: `cd frontend && npm test` (B1–B7).
+- Admission statistics live in `frontend/src/components/career/AdmissionStatsPanel.jsx`, rendered inside the CareerMap drawer right under the fit/điểm chuẩn card. It fetches `/api/tinh-hinh-tuyen-sinh?ma_truong=&major_name=` and draws a D3 bar (Q) + line (N) chart plus an indicator × year matrix. Formatting rules are **not** in the component: `frontend/src/lib/admissionStats.js` owns `NO_DATA`, `buildIndicatorRows`, `buildIndicatorMatrix`, `chartMax`, `DISCLAIMERS` (unit tests in `frontend/test/admissionStats.test.js`). Missing values render as "Chưa có dữ liệu" (italic), over-quota B stays >100 % and is flagged with ▲, and the panel shows `match.confidence` so a near-match reads "Khớp tương ứng".
+- Snapshot comparison lives in `frontend/src/pages/SoSanhTienTrinh.jsx`: pick two marks, get the API diff, draw an overlaid D3 RIASEC radar (`from`/`to` polygons, only when both sides have all 6 groups), then tables for Holland, 4 MBTI axes, scores, targets and fit changes. Pure helpers are in `frontend/src/lib/snapshotHelpers.js` (`parseCompareParam`, `buildCompareMessage`, `hollandAxes`, `mbtiPairRows`, `summaryChips`, `defaultPair`; tests in `frontend/test/snapshotHelpers.test.js`). "Hỏi AI Agent" navigates to `/tro-ly-ai?compare=<first>,<second>`; `TroLyAI.jsx` reads the param, sends `buildCompareMessage(...)` **once** (a ref guard) and clears the query string so a reload cannot burn a second turn. The "Hỏi AI Agent" flow must keep saying "không có thay đổi" when the diff is identical — never invent progress.
 
 ## 4. API reference
 
@@ -442,6 +445,39 @@ All endpoints require `requireAuth` + `requirePasswordChanged`.
 
 Scoring lives in `backend/src/interest/scoring.js` (pure): `scoreAttempt({ instrument, items, responses })`. The pair contract is per item: odd `itemNo` puts the first letter on the left, even on the right; `D = Σ(even) − Σ(odd)`, range −24…+24. Missing answers are **not** zero: an incomplete group is `partial`/`empty`, and an incomplete pair has `d = null`.
 
+`POST /attempt/:id/submit` also runs the **snapshot capture hook** (`backend/src/snapshot/hook.js` → `captureSnapshot(user, 'interest_submit')`) and appends `{ snapshot: { created, reason, snapshotId? } }` to the response. The hook is non-fatal: a capture failure is logged and returned as `reason:'error'` without failing the already-committed submit. The same hook runs on `PUT /api/career/scores` and `PUT /api/career/exam-scores` with `source='profile_update'`; re-saving identical input returns `created:false, reason:'unchanged'`.
+
+### Tinh hinh tuyen sinh API (`GET /api/tinh-hinh-tuyen-sinh`)
+
+Read-only statistics over `program_admission_stats` (see §5). Requires `requireAuth` + `requirePasswordChanged`; `401` otherwise.
+
+Query parameters (invalid values → `400`): `ma_truong`, `program_key`, `major_name`, `year` (integer), `limit` (1–500, default 200), `offset` (≥ 0).
+
+- `200 { available: true, school, match, programs[], totals[], sources[], labels, year, pagination? }`
+  - `programs[]` → `{ programKey, programName, programCode, standardMajorCode/Name, schoolCode, years[] }`, years ascending.
+  - A year row carries `quota (Q)`, `enrolledCount (N)`, `admittedCount`, `nv1Count`, `fulfillmentRate (B)`, `overQuota`, `nv1InterestRatio (D)` + `nv1Status`, `yoyEnrollmentGrowth (G)` + `yoyGrowthReason`, `cutoff {score, scale, method, all[]}`, `dataStatus`, `isNewProgram`.
+  - `major_name` mode narrows to the single best match and sets `match.confidence` to `exact | standard | partial | null` (rubric name → program name; partial is surfaced so the UI can say "tương ứng").
+  - `labels` are **fixed server-side**: `fulfillmentRate: "Tỷ lệ thực hiện chỉ tiêu"`, `nv1InterestRatio: "Mức quan tâm NV1"`, `yoyEnrollmentGrowth: "Xu hướng nhập học"`, `scoreDelta`, `noData: "Chưa có dữ liệu"`. Clients cannot rebrand B.
+- `200 { available: false, reason: 'chua_co_bang_tinh_hinh_tuyen_sinh', message, data: null }` when the table has not been imported — **never a 500**.
+- Missing indicators stay `null`; `nv1Status` is `NO_DATA` whenever `nv1_interest_ratio IS NULL` (it is never derived from Q or N).
+
+`GET /api/tinh-hinh-tuyen-sinh/meta` → `{ labels, indicators: [{ key, formula, unit, label }], nv1Status, disclaimers[] }` with the three fixed disclaimers (B ≠ "độ hot"; D thiếu → "Chưa có dữ liệu", never inferred; fit ratios ≠ "% đỗ").
+
+Store: `backend/src/admission/store.js` (`getAdmissionStats`, `findProgramByMajorName`, `scoreDeltaForRow`, `hasStatsTable` with a process-level cache + `resetTableCheckCache`). ETL: `backend/scripts/parse-school-stats-pdf.js` → `backend/scripts/import-program-stats.js` (dry-run by default; `--apply` goes through `writeAdmission` = backup → transaction → `quick_check` → atomic write → RAM reload).
+
+### Snapshot API (`/api/snapshots/*`)
+
+Owner-scoped longitudinal marks over `assessment_snapshots` + `snapshot_major_fits` (auth DB, see §5). Every store call takes `req.user.id`, so a guessed id returns `404`.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/` | Newest-first list `{ snapshots[], total, limit, offset }`; `limit` 1–100 (400 otherwise). List rows never carry content payloads; each has `majorCount` |
+| GET | `/:id` | `{ snapshot: {...content}, majors: [] }` for the owner; `404` otherwise |
+| GET | `/compare?first=&second=` | Structured diff: `from`, `to`, `changes`, `holland`, `mbti`, `academic`, `targets`, `majors`, `summary`. `400` on missing/identical ids, `404` when either mark is foreign |
+| POST | `/` | `{ source }` ∈ `interest_submit \| profile_update \| manual` (else `400`); `201 { created:true, snapshotId }` or `200 { created:false, reason:'unchanged', snapshotId }` when `content_hash` matches the newest mark |
+
+`content_hash` covers **only user inputs** (holland, mbti, academic, targets) — derived major fits are excluded so config/rubric changes never churn history. `compareSnapshots` reports `status: added | removed | changed` per score/major row with `delta = null` when one side is missing. Capture: `backend/src/snapshot/store.js`; routes: `backend/src/routes/snapshots.js`.
+
 ### Agent API (`/api/agent/*`)
 
 All endpoints require `requireAuth` + `requirePasswordChanged` + trusted `Origin`.
@@ -464,6 +500,8 @@ All endpoints require `requireAuth` + `requirePasswordChanged` + trusted `Origin
 Run lifecycle lives in `backend/src/agent/runs.js`: `startRun` persists conversation + user message + an assistant placeholder (`status='running'`) **before** the model is called, then executes with its own timeout, flushes partial content/artifacts/trace to `chat_messages` every ~400 ms, and finishes with `finishExchange`/`failExchange` (which also count the daily usage). `attach(runId, listener)` replays `run.events` and registers a live listener; a closed HTTP response only detaches it. Finished runs stay attachable for 5 minutes so a reconnecting client still gets the terminal events.
 
 Self-learning lives in `backend/src/agent/memory.js`: after each finished turn (message ≥ 12 chars, `AGENT_MEMORY_ENABLED=0` disables it) the model is asked for a strict JSON list of stable user facts; `parseFacts` validates categories (9 Vietnamese-labelled enums), caps 6 facts/turn and 160 chars/fact, deduplicates, and `store.upsertFacts` keeps the newest 60 per user in `agent_user_facts`. Facts are injected into the system prompt as "THÔNG TIN ĐÃ HỌC VỀ NGƯỜI DÙNG" and are deletable through `/memory`. Failures are logged and never affect the chat turn.
+
+Tool registry: `backend/src/agent/tools.js` exposes a **read-only** tool list to the model; every handler receives `ctx.userId` from the session (the model can never pass a user id), tools never write, and each returns `{ data, artifacts }` where `data` goes back to the model and `artifacts` (`fit_ranking`, `table`, `links`, `interest_profile`, …) are rendered by `frontend/src/components/agent/ArtifactRenderer.jsx`. Current tools: `get_user_overview`, `get_academic_scores`, `get_career_recommendations`, `search_diem_chuan`, `rank_thpt_score`, `get_de_an_excerpt`, `get_career_selections`, plus the three added by this upgrade — `get_user_snapshots` (list/detail of a user's marks), `compare_two_snapshots` (structured diff; `ToolInputError` on missing/duplicate ids, `coDuLieu:false` for foreign marks) and `get_program_admission_context` (Q/N/B/D/G per year with the fixed label "Tỷ lệ thực hiện chỉ tiêu", `nv1_status: NO_DATA` kept as "Chưa có dữ liệu" in artifacts, `lyDoGNull`, source list, and a `table` artifact). `PAGE_LINKS` routes the model to `/so-sanh-tien-trinh` and `/phan-tich-nang-luc`. System-prompt rules 12 and 13 (in `backend/src/agent/prompt.js`) ban rebranding B as "độ hot", ban inferring D from N/Q, and require "không có thay đổi" when two marks are identical.
 
 AI backend: the agent calls an OpenAI-compatible `/chat/completions` endpoint. Configuration comes from `backend/.env` (legacy names retained): `OLLAMA_BASE_URL` = `https://motapis.com/v1`, `OLLAMA_API_KEY`, `OLLAMA_MODEL` = `deepseek-v4-flash`. `backend/src/agent/ollama.js` keeps its legacy module/function names but sends OpenAI-style JSON (`tools`, `temperature`); when a turn is rendered progressively it sets `stream: true`, accumulates `delta.content` and fragmented `delta.tool_calls` (arguments arrive split), and reports the accumulated text through `onDelta`. Safe fallbacks: a plain-JSON body is parsed as before, a 4xx on the streaming request retries once without streaming, and `AGENT_UPSTREAM_STREAM=0` forces the legacy single-shot request; `usage.total_tokens` is read from either mode. Tool results are sent back with `tool_call_id`. The key is server-side only: it is never returned by `/status` or logged. `config.js` sets `dns.setDefaultResultOrder('ipv4first')` because the provider's IPv6 route resets Node's `fetch`; this applies to outbound DNS in the backend process.
 
@@ -559,9 +597,34 @@ Indexes: `ma_truong`, `phuong_thuc`, `to_hop_mon`.
 | `noi_dung` | TEXT | Full Markdown |
 | `nguon` | TEXT | Source (currently empty) |
 
+### `program_admission_stats` (admission DB, additive)
+
+Created by `backend/src/database/programStatsSchema.js` (shared DDL used by `init.js`, the importer, and tests). One row per **program × year × admission round**; `program_key = ma_truong|program_name` is the stable join key.
+
+| Column | Type | Notes |
+|---|---|---|
+| `ma_truong` | TEXT | School code |
+| `program_name` | TEXT | Program name as published by the school |
+| `program_key` | TEXT | `ma_truong\|program_name` — the key the API/UI/agent use |
+| `program_code` | TEXT | e.g. `IT1` |
+| `standard_major_code`, `standard_major_name` | TEXT | Major-code standardisation (for `major_name` matching) |
+| `year`, `admission_round` | TEXT | e.g. `2025`, `dai_hoc_chinh_quy` |
+| `quota` | INTEGER | **Q** — chỉ tiêu |
+| `admitted_count`, `confirmed_count`, `enrolled_count` | INTEGER | Trúng tuyển / xác nhận / **N** nhập học |
+| `nv1_count` | INTEGER | Số nguyện vọng 1 (source of **D**) |
+| `cutoff_score`, `cutoff_scale`, `cutoff_method`, `cutoff_scores_json` | — | Primary cutoff + all methods (`[{method, score, scale}]`) |
+| `fulfillment_rate` | REAL | **B** = N/Q × 100 as stored; may exceed 100 (`over_quota = 1`) |
+| `nv1_interest_ratio` | REAL | **D**; `NULL` ⇒ `data_status` carries the reason |
+| `yoy_enrollment_growth`, `yoy_growth_reason` | REAL/TEXT | **G** + why it is NULL (`thieu_nam_truoc`, `thieu_nam_hien_tai`) |
+| `over_quota`, `is_new_program` | INTEGER 0/1 | Flags |
+| `data_status` | TEXT | `complete`, `partial`, `no_nv1_data`, `quota_only` |
+| `source_type`, `source_name`, `source_url`, `imported_at` | — | Provenance returned by the API |
+
+The DDL lives in one place (`programStatsSchema.js`) so `init.js`, `ensureProgramStatsSchema()` and the test fixtures can never drift. Migrating a live DB is done by `backend/scripts/import-program-stats.js --apply` (backup → transaction → `quick_check` → atomic write → RAM reload) — **never** by `npm run db:init`.
+
 ### Auth DB (`auth.db`)
 
-Created, migrated, and version-checked by `backend/src/auth/authDb.js`; it is **separate from the admission schema** and is never imported by `init.js`. The current schema is **v11** (`PRAGMA user_version = 11`).
+Created, migrated, and version-checked by `backend/src/auth/authDb.js`; it is **separate from the admission schema** and is never imported by `init.js`. The current schema is **v12** (`PRAGMA user_version = 12`).
 
 Migrations:
 - v1 → v2: adds `users.status`, `updated_at`, `last_login_at`, `must_change_password`, `deleted_at`, creates `admins`, `admin_sessions`, and `admin_audit`.
@@ -574,6 +637,7 @@ Migrations:
 - v8 → v9: adds the curriculum tables (`curriculums`).
 - v9 → v10: adds the gamified career simulation tables (`career_simulations`, `user_simulation_logs`) plus their seed data.
 - v10 → v11: adds the agent self-learning memory table (`agent_user_facts`: `user_id`, `category`, `fact`, `source`, timestamps, unique per user) and the `chat_messages.status` column (`running` \| `done` \| `error`) that powers detached runs and resume. Additive only.
+- v11 → v12: adds the longitudinal snapshot tables `assessment_snapshots` and `snapshot_major_fits` (`createSnapshotSchema`). Additive only; no existing table/column is touched. Real DB migrated 2026-12-01 with backup `auth.db.v11-backup-20261130192959967` (28 users intact).
 
 Mỗi lần di chuyển phiên bản đều tự động sao lưu bản backup có gắn dấu thời gian `auth.db.v${version}-backup-<timestamp>` trước khi chạy transaction nâng cấp.
 
@@ -702,6 +766,20 @@ Indexes: `survey_questions(order_index, is_active)`.
 
 The instrument seed is `backend/src/data/interest_instrument_v1.json` (60 + 48 items). The pair key contract is per item: odd `itemNo` → first letter on the left, even → first letter on the right. `D = Σ(even) − Σ(odd)`.
 
+#### Assessment snapshots (v12)
+
+| Table | Purpose |
+|---|---|
+| `assessment_snapshots` | One frozen mark: `user_id`, `source` (`interest_submit` \| `profile_update` \| `manual`), `created_at`, `attempt_id`, `content_hash`, `holland_code`, `holland_scores_json`, `mbti_type`, `mbti_scores_json`, `academic_profile_json`, `target_majors_json`, `cutoff_reference_year` |
+| `snapshot_major_fits` | Derived top-15 majors per mark: `program_key` + read-through columns (`school_code`, `school_name`, `major_name`, `admission_block`, `method`, `year`), `fit_score` (`groupFit` → fallback `tongHopFit`), `academic_fit`/`holland_fit`/`mbti_fit`, `cutoff_score_snapshot`, `score_delta` (= `T_student − cutoff`), `no_fit_reason` |
+
+Indexes: `assessment_snapshots(user_id, created_at DESC)`, `snapshot_major_fits(snapshot_id, fit_score DESC)`.
+
+- `content_hash` = SHA-256 of the **user inputs only** (holland + mbti + academic + targets). Derived fits are excluded on purpose: a rubric/config change must not create a new mark or rewrite history.
+- `mbti_type` is stored only when the reference code is 4 letters with no `?`; otherwise `NULL` (an incomplete code is not a type).
+- `cutoff_reference_year` = `MAX(nam)` from `diem_chuan` in the admission DB, falling back to `2025`.
+- Captures are owner-scoped reads/writes through `backend/src/snapshot/store.js`; `compareSnapshots` diffs two marks of the same user only.
+
 - `saveAuthDb()` exports to a temp file, fsyncs it, and renames it over `auth.db`; on Windows it first moves the previous file aside so the replacement stays close to atomic. The file is given mode `0600` where supported.
 - Auth mutations are serialized through `runAuthMutation()`. `reloadAuthDb()` reopens the file after an external replacement (used by tests/CLI); the server does not hot-reload auth writes from another process.
 - Never point `LEARNPATH_AUTH_DB_PATH` at `learnpath.db`; the module rejects it.
@@ -763,6 +841,10 @@ The instrument seed is `backend/src/data/interest_instrument_v1.json` (60 + 48 i
 - `so_nganh` is computed case-insensitively in the route.
 - The live DB still reflects the old importer (245 blocks, zero scores converted to null).
 - A fixed import was verified in a temporary DB; the real DB must not be rebuilt without approval and a backup.
+- `program_admission_stats` currently holds **only the BKA pilot** (192 rows, 2024–2026, `source_type = school_published`); other schools answer `200` with an empty `programs[]`, not an error. PDF §10 (ĐTTX) has a different table shape and is deliberately skipped (`SECTION_SKIPPED`), so that round is absent.
+- `nv1_interest_ratio` is `NULL` for every pilot row → D is always "Chưa có dữ liệu". D must never be inferred from `admitted_count`/`quota`, and B is a fulfillment ratio, never "độ hot" or an admission probability.
+- A rubric major name can match a *different campus/program* than the `entryScore` shown in the drawer (see KI-28); the API reports `match.confidence` instead of silently pretending the match is exact.
+- Snapshot `content_hash` covers user inputs only; derived `snapshot_major_fits` are recomputed at capture time and are excluded from the hash, so a config change does not duplicate history.
 
 ## 8. Error handling and security
 

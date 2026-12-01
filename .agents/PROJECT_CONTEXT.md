@@ -52,10 +52,10 @@ Notes:
 | Charts / Markdown | Recharts; react-markdown + remark-gfm + rehype-raw |
 | Backend | Express 4 + `sql.js` 1.10 (SQLite compiled to WebAssembly) |
 | Admission DB | `backend/database/learnpath.db` (~109 MiB), not committed; public APIs read it, admins write through a guarded engine |
-| Auth DB | `backend/database/auth.db` (small, auto-created if missing, not committed; present with real data, schema v11), writable |
+| Auth DB | `backend/database/auth.db` (small, auto-created if missing, not committed; present with real data, schema v12), writable |
 | Import | `backend/src/database/init.js` |
 | Auth | Custom username/password; Node `crypto` scrypt; server-side sessions; separate admin auth/CSRF/audit; `sql.js` auth DB; user profile |
-| Tests / lint / CI | Committed backend `node:test` suite (206 tests) + GitHub Actions (tests/build/audit); lint and E2E not committed |
+| Tests / lint / CI | Committed backend `node:test` suite (315 tests) + frontend `node:test` suite (40 tests) + GitHub Actions (tests/build/audit); lint and E2E not committed |
 
 Runtime facts:
 
@@ -64,7 +64,7 @@ Runtime facts:
 - Vite proxies `/api` to `http://localhost:3001` in development.
 - Production needs a reverse proxy for `/api`, HTTPS, an SPA fallback to `index.html`, the correct `APP_ORIGIN`, and production secrets for admin CSRF/IP hashing.
 - The backend refuses to start if the admission DB is missing. It does not create an old schema (fixed in KI-01).
-- The auth DB schema is versioned with `PRAGMA user_version = 11`; older versions are migrated with a backup. An incompatible or incomplete auth DB stops startup.
+- The auth DB schema is versioned with `PRAGMA user_version = 12`; older versions are migrated with a backup. An incompatible or incomplete auth DB stops startup.
 - Interest module: 108 items (60 RIASEC + 48 pairs) seeded from `backend/src/data/interest_instrument_v1.json`; scoring is pure and versioned. Pair items store `leftKey`/`rightKey` per row; odd items put the first letter on the left, even on the right. Missing answers are not zero.
 - Career match: `hocLucFit` uses the percentile of the student's self-reported exam total against the national distribution; `tinhCachFit` is histogram intersection over complete RIASEC groups; `tongHopFit` is the weighted pair and is null if either component is null. `pBench` is the share of candidates at or above a total and is never an admission probability.
 - Three-component major-group fit (added 2026-11-01): `F_m = w_L,g·L_m + w_H,g·H_m + w_M,g·M_m`, all three on a 0–100 scale.
@@ -82,6 +82,8 @@ Runtime facts:
 - Default admin cookie: `lp_admin_session` (`__Host-lp_admin_session` in production), HttpOnly, SameSite=Strict, Path=/, 8 h absolute/30 min idle, `Secure` in production.
 - If behind a trusted reverse proxy, set `TRUST_PROXY=1`; otherwise leave it unset to avoid spoofed client IPs.
 - AI agent provider (2026-11-23): OpenAI-compatible `https://motapis.com/v1/chat/completions`, model `deepseek-v4-flash`, key stored in `backend/.env` under the legacy `OLLAMA_*` env names. No SDK dependency; native tool calls map to the existing read-only tool registry. Outbound DNS prefers IPv4 because the provider's AAAA route resets Node's `fetch`.
+- Admission statistics (2026-12-01): `program_admission_stats` (admission DB, additive) stores one row per program × year × round with `program_key = ma_truong|program_name`. `GET /api/tinh-hinh-tuyen-sinh` returns only the Q/N/B/D/G indicators with server-fixed Vietnamese labels; a missing table answers `200 { available: false }` instead of a 500. Pilot data: 192 rows for ĐHBK Hà Nội (2024–2026). **B = "Tỷ lệ thực hiện chỉ tiêu" (never "độ hot"), D = "Chưa có dữ liệu" when `nv1Status = NO_DATA` (never inferred from Q or N), fit ratios are never "% đỗ".**
+- Longitudinal snapshots (2026-12-01): `assessment_snapshots` + `snapshot_major_fits` (auth DB v12) freeze the user's Holland/MBTI/academic/target inputs with a `content_hash` over **inputs only** (derived major fits excluded). Capture hooks fire on interest submit and on `PUT /api/career/scores|exam-scores`; a no-change re-save returns `created: false, reason: 'unchanged'`. `GET /api/snapshots/compare?first=&second=` returns a structured diff; `/so-sanh-tien-trinh` renders it and hands off to `/tro-ly-ai?compare=a,b`.
 
 ### Authentication and access
 
@@ -104,10 +106,11 @@ Runtime facts:
 | `data/diem_thptqg_2026/diem_thi_THPTQG_2026.csv` | CSV (UTF-8 BOM) | 1,131,975 rows | `diem_thi_thptqg` |
 | `data/khoi_thi/theo_khoi_thi/` | TXT | 260 files → **245 in the live DB**; parser now produces **281** | `khoi_thi` |
 | `data/khoi_thi/theo_truong/` | TXT | 260 files | `truong` |
+| `data/tinh_hinh_tuyen_sinh/*.pdf` (HUST §13 + Bảng 1) | PDF parsed with `pdf-parse@1.1.1` | 192 program-year rows (62×2024, 63×2025, 67×2026) | `program_admission_stats` |
 
 Live DB snapshot (2026-10-23):
 
-- 1,131,975 candidates; 2,617 score rows; 307 proposals; 260 schools; 245 blocks.
+- 1,131,975 candidates; 2,617 score rows; 307 proposals; 260 schools; 245 blocks; 192 `program_admission_stats` rows (BKA pilot).
 - 35 distinct score codes/names; only 33 join to `truong`; 227 of 260 schools have no score data.
 - 853 score rows have an empty `to_hop_mon`.
 - All 2,617 `diem_chuan` rows have `nam = 2025`, while the UI/product branding says 2026.
@@ -167,6 +170,7 @@ Details and status: `KNOWN_ISSUES.md`.
 - Main pages have error states instead of empty catches.
 - Pagination is validated and returns 400 for invalid values.
 - `de-an` returns the real total count.
+- Admission stats + longitudinal snapshots (2026-12-01): `GET /api/tinh-hinh-tuyen-sinh` (+ `/meta`), `GET|POST /api/snapshots`, `GET /api/snapshots/:id`, `GET /api/snapshots/compare`; `/so-sanh-tien-trinh` page; 3 read-only agent tools (`get_user_snapshots`, `compare_two_snapshots`, `get_program_admission_context`); capture hooks on interest submit and career score saves.
 - `so_nganh` uses case-insensitive distinct majors.
 - Data mapping, coverage, ranking semantics, and the real DB rebuild still need user approval.
 - The real `backend/database/auth.db` is now v7 with 13 users, 1 admin, 108 interest items, 8 weight rows, and 7 config keys. It was migrated from v6 and reseeded with the normalized rubrics on 2026-10-31; backups are `auth.db.v6-backup-20261031130214132` and `auth.db.pre-m0-20261031130214177`. The historical v1→v2 migration cause is not established; a v1 backup exists. Tests use temp auth DBs.

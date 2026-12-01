@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import HotMajorBadge from '@/components/career/HotMajorBadge'
+import AdmissionStatsPanel from '@/components/career/AdmissionStatsPanel'
 
 export const GROUP_COLORS = {
   'Kỹ thuật - Công nghệ': '#3b82f6',
@@ -955,6 +956,12 @@ export default function CareerMap({
                   </div>
                 </div>
               </div>
+
+              {/* Tinh hinh tuyen sinh: Q / N / B / D / G cua nganh nay */}
+              <AdmissionStatsPanel
+                schoolCode={selectedMajor.schoolCode}
+                majorName={selectedMajor.majorName}
+              />
 
               {/* Subject details */}
               <div className="mt-4">

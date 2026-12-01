@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { parse } = require('csv-parse/sync');
 const { getDb, saveDb, queryAll } = require('./db');
+const { ensureProgramStatsSchema } = require('./programStatsSchema');
 
 const DATA_DIR = path.join(__dirname, '../../../data');
 
@@ -325,6 +326,7 @@ async function main() {
   db.run('DROP TABLE IF EXISTS truong');
   db.run('DROP TABLE IF EXISTS diem_thi_thptqg');
   db.run('DROP TABLE IF EXISTS de_an_tuyen_sinh');
+  db.run('DROP TABLE IF EXISTS program_admission_stats');
 
   db.run(`CREATE TABLE khoi_thi (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -367,6 +369,8 @@ async function main() {
     noi_dung TEXT,
     nguon TEXT
   )`);
+
+  ensureProgramStatsSchema(db);
 
   importKhoiThi(db);
   importTruong(db);

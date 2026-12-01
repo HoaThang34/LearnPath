@@ -21,6 +21,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'))
 const InterestRunner = lazy(() => import('./pages/InterestRunner'))
 const InterestResult = lazy(() => import('./pages/InterestResult'))
 const TroLyAI = lazy(() => import('./pages/TroLyAI'))
+const SoSanhTienTrinh = lazy(() => import('./pages/SoSanhTienTrinh'))
 const ChuongTrinhHoc = lazy(() => import('./pages/ChuongTrinhHoc'))
 const MoPhongNgheNghiep = lazy(() => import('./pages/MoPhongNgheNghiep'))
 
@@ -192,6 +193,16 @@ function App() {
                   <ProtectedRoute>
                     <Suspense fallback={<PageFallback />}>
                       <TroLyAI />
+                    </Suspense>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/so-sanh-tien-trinh"
+                element={
+                  <ProtectedRoute>
+                    <Suspense fallback={<PageFallback />}>
+                      <SoSanhTienTrinh />
                     </Suspense>
                   </ProtectedRoute>
                 }

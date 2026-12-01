@@ -13,6 +13,7 @@ const { buildRecommendations } = require('../career/recommendations');
 const { getGroupConfig } = require('../career/groupMatch');
 const { getMbtiProfile } = require('../career/mbti');
 const { getPriorityConfig } = require('../career/hocLuc');
+const { captureAfter } = require('../snapshot/hook');
 
 const router = express.Router();
 router.use(requireAuth, requirePasswordChanged);
@@ -270,7 +271,13 @@ router.get('/overview', async (req, res) => {
 
 router.get('/scores', (req, res) => res.json({ data: getAcademicScores(req.user.id) }));
 router.put('/scores', async (req, res) => {
-  try { return res.json({ data: { scores: await saveAcademicScores(req.user.id, req.body?.scores) } }); } catch (error) { return sendCareerError(res, error); }
+  try {
+    const scores = await saveAcademicScores(req.user.id, req.body?.scores);
+    // Snapshot hook (plan D10): record the profile change. Skip-if-unchanged
+    // lives inside captureSnapshot, so re-saving identical scores is free.
+    const snapshot = await captureAfter(req.user.id, 'profile_update');
+    return res.json({ data: { scores }, snapshot });
+  } catch (error) { return sendCareerError(res, error); }
 });
 
 router.get('/exam-scores', (req, res) => res.json({ data: getExamScores(req.user.id) }));
@@ -329,7 +336,8 @@ router.get('/recommendations', async (req, res) => {
 router.put('/exam-scores', async (req, res) => {
   try {
     const scores = await saveExamScores(req.user.id, req.body?.scores);
-    return res.json({ data: { scores } });
+    const snapshot = await captureAfter(req.user.id, 'profile_update');
+    return res.json({ data: { scores }, snapshot });
   } catch (error) {
     return sendCareerError(res, error);
   }

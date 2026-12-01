@@ -11,7 +11,7 @@
 - **Repo**: `https://github.com/HoaThang34/LearnPath`.
 - **Last audit commit**: `5c443c5` — `allowed host fix`.
 - **Audit date**: 2026-10-23.
-- **State**: runs locally; auth, admin panel, frontend build, API smoke, and admin E2E checks pass; data gaps remain; no commit/push in this session. Real auth DB decision: keep schema v2; first admin to be created by the operator via CLI.
+- **State**: runs locally; auth, admin panel, frontend build, API smoke, and admin E2E checks pass; data gaps remain; no commit/push in this session. Real auth DB is at schema **v12** (v11 backup kept); first admin to be created by the operator via CLI.
 
 ## 2. Actual stack
 
@@ -22,10 +22,10 @@
 | Charts/Markdown | Recharts; react-markdown + remark-gfm + rehype-raw + rehype-slug |
 | Backend | Express 4 + `sql.js` 1.10 (SQLite WASM) |
 | Admission DB | `backend/database/learnpath.db` (~109 MiB), not committed; public read-only, admin writes via guarded engine |
-| Auth DB | `backend/database/auth.db` (small, not committed, present with real data, schema v2), writable |
+| Auth DB | `backend/database/auth.db` (small, not committed, present with real data, schema v12), writable |
 | Import | `backend/src/database/init.js`; `csv-parse/sync` for candidate CSV |
 | Auth | Custom username/password; Node `crypto` scrypt; server-side sessions; separate admin auth/CSRF/audit |
-| Tests/CI | Committed `node:test` backend suite (78 tests); GitHub Actions build/test |
+| Tests/CI | Committed `node:test` backend suite (315 tests) + frontend suite (40 tests); GitHub Actions build/test |
 
 ## 3. Verification status (2026-10-23)
 
@@ -88,6 +88,8 @@ Live DB coverage:
 | Exam blocks | Partial (protected) | 245 live blocks; 281 after rebuild; source vs joined count clarified |
 | THPTQG ranking | Partial (protected) | Errors shown; calculation semantics still wrong; warning added |
 | Major comparison | Partial (protected) | In Exam blocks; 2–5 items |
+| Admission statistics (P1) | Works (protected) | `/api/tinh-hinh-tuyen-sinh` + `/meta`; D3 panel in the CareerMap drawer; BKA pilot 192 rows 2024–2026; fixed labels, `available:false` when the table is missing |
+| Longitudinal snapshots (P2) | Works (protected) | `/api/snapshots` (+`/compare`), capture hooks, `/so-sanh-tien-trinh`, agent hand-off `?compare=`; auth DB v12 |
 | Production deploy | Not configured | Proxy/SPA fallback/TLS/CI missing; auth/admin need HTTPS, `APP_ORIGIN`, and production secrets |
 
 ## 6. Session history
@@ -171,6 +173,15 @@ Live DB coverage:
 - Real auth DB was found migrated from v1 to v2 outside the test suite (cause not established); backup `auth.db.v1-backup-20261023141514808`; it has 0 admins, so admin login requires the CLI.
 - No commit/push/PR.
 
+### Session 8 — 2026-12-01 (admission stats + longitudinal snapshots, `plans/nang-cap-tuyen-sinh-va-agent-lich-su.md`)
+
+- **F1 Schema/ETL**: shared DDL `backend/src/database/programStatsSchema.js`; auth DB **v11 → v12** (`assessment_snapshots`, `snapshot_major_fits`, backup `auth.db.v11-backup-20261130192959967`, 28 users intact); real admission DB migrated **additively** via `backend/scripts/import-program-stats.js --apply` (backup `learnpath-20261201-022849-*`, `quick_check=ok`, old tables unchanged 281/260/2617/1131975/307) → **192 rows**; parser `backend/scripts/parse-school-stats-pdf.js` (62×2024, 63×2025, 67×2026; IT1 2025 = 29.19/30).
+- **F2 Backend/API**: `backend/src/admission/{stats,store}.js`, `backend/src/snapshot/{store,hook}.js`, routes `tinhHinhTuyenSinh.js` + `snapshots.js` mounted behind `requireAuth, requirePasswordChanged`; capture hooks on interest submit and `PUT /api/career/scores|exam-scores` (non-fatal, surfaced as `snapshot` in the body).
+- **F3 Agent**: 3 read-only tools (`get_user_snapshots`, `compare_two_snapshots`, `get_program_admission_context`), `PAGE_LINKS` additions, system-prompt rules 12/13 (B never "độ hot", D never inferred, no invented progress).
+- **F4 Frontend**: `getAdmissionStats`/`getSnapshots`/`compareTwoSnapshots`… in `api.js`; pure `lib/admissionStats.js` + `lib/snapshotHelpers.js`; `AdmissionStatsPanel.jsx` (D3 bar Q + line N, indicator × year matrix, 3 disclaimers) under the F card in `CareerMap.jsx`; new lazy page `/so-sanh-tien-trinh` (list, 2-mark compare, overlaid RIASEC radar, diff tables, "Hỏi AI Agent" → `/tro-ly-ai?compare=a,b`); `TroLyAI` auto-sends that question **once** (ref guard + query cleared); nav item + link from the interest result page.
+- **F5 Verification**: backend `npm test` **315/315**, `npm run test:db` **14/14**, frontend `npm test` **40/40**, `npm run build` pass (3,064 modules); live smoke on a temp auth DB + real admission DB: 29 checks (401 anon, `available:true` 72 programs, every `nv1Status=NO_DATA`, `labels.fulfillmentRate="Tỷ lệ thực hiện chỉ tiêu"`, `major_name` standard/empty, 400/404 paths, snapshot create/dedupe/compare, interest-submit hook). Docs updated: `AGENTS.md`, `.agents/README|ARCHITECTURE|PROJECT_CONTEXT|TESTING|PLAYBOOKS|KNOWN_ISSUES` (new **KI-28**).
+- Not changed: no commit/push/PR; live admission DB tables other than the additive `program_admission_stats`; ranking/year/mapping semantics.
+
 ## 7. Priorities
 
 ### P1 — correctness/data
@@ -238,3 +249,4 @@ Live DB coverage:
 | 2026-11-08 | v1.5.1-university-curriculum | Bổ sung tab mới "Chương trình học" (`/chuong-trinh-hoc`) trên thanh điều hướng menu cho học sinh/người dùng tra cứu lộ trình đào tạo, môn học theo từng học kỳ của các trường và ngành; dữ liệu ban đầu để trống; tab quản trị "Chương trình học" (`/admin_curriculum`) cho admin thêm/sửa/xóa theo cấu trúc phân cấp: Trường -> Ngành -> Chương trình học của ngành (thông tin chung, các học kỳ & môn học, đề cương Markdown chi tiết có Preview); schema auth DB v9 (bảng `curriculums`); API `/api/chuong-trinh-hoc/*` và `/api/admin/curriculum/*` có audit trail; 245/245 backend tests pass, 22/22 frontend tests pass, frontend build hoàn tất. |
 | 2026-11-23 | v1.5.2-ai-provider-switch | Chuyển backend của Trợ lý AI từ Ollama Beam Cloud sang API tương thích OpenAI tại `https://motapis.com/v1`, model `deepseek-v4-flash`; khóa và cấu hình được cập nhật trong `backend/.env` (giữ tên biến `OLLAMA_*` để tương thích). `backend/src/agent/ollama.js` giữ tên module/function cũ nhưng gửi `POST /chat/completions`, map tool calls và `usage.total_tokens`, tool result dùng `tool_call_id`; `loop.js` bỏ field `tool_name` riêng của Ollama. Thêm 5 test đơn vị cho client (AI C1–C5) và cập nhật mock integration theo response OpenAI. Phát hiện AAAA của nhà cung cấp gây `ECONNRESET` với `fetch`, nên `config.js` đặt `dns.setDefaultResultOrder('ipv4first')`. 252/252 backend tests pass; smoke thật với khóa được cấu hình trả `OK` và hoàn thành vòng tool-call; SHA-256 `learnpath.db` không đổi; không thêm dependency, không commit/push. |
 | 2026-12-01 | v1.6.0-agent-detached-memory | Nâng cấp Trợ lý AI theo `plans/nang-cap-ai-agent.md`: (A) **chạy nền + nối lại** — `POST /api/agent/chat` khởi chạy run độc lập (`backend/src/agent/runs.js`), client ngắt kết nối không còn làm mất câu trả lời; run tự hoàn thành và lưu `chat_messages.status`; SSE mới `run`/`delta`, `GET /api/agent/chat/active` (tự dọn row `running` mồ côi sau khi restart), `GET /api/agent/chat/:runId/events` (replay + live, chỉ chủ sở hữu, 404 `RUN_NOT_FOUND`), `POST /api/agent/chat/:runId/cancel`; UI resume khi mở trang, render dần theo delta, nút Dừng, hiện trạng thái `running/error` của tin nhắn; (B) **tự học** — bảng `agent_user_facts` (schema auth DB v10→v11, có backup), `backend/src/agent/memory.js` trích xuất ≤6 sự kiện/lượt sau mỗi câu trả lời, chèn vào system prompt, API `GET/DELETE /api/agent/memory[/:id]`, panel "Bộ nhớ" cho phép xem/xoá; `ollama.js` hỗ trợ streaming SSE (`stream: true`) với fallback JSON và retry không stream; cờ `AGENT_UPSTREAM_STREAM`/`AGENT_MEMORY_ENABLED`. 266/266 backend tests, 22/22 frontend tests, build pass; E2E smoke thật 26/26 (ngắt client giữa chừng → câu trả lời lưu `done`, resume replay `done`, user khác 404, học được 2 facts, usage tính đúng); auth.db thật đã migrate v11 (28 users/22 conversations giữ nguyên, backup `auth.db.v10-backup-20261130173730810`); learnpath.db không đổi; ghi KI-27; không commit/push. |
+| 2026-12-01 | v1.7.0-admission-stats-snapshots | Triển khai trụ 1 + trụ 2 theo `plans/nang-cap-tuyen-sinh-va-agent-lich-su.md`: bảng additive `program_admission_stats` (auth/learnpath tách bạch; DDL dùng chung `programStatsSchema.js`; import thật 192 dòng BKA 2024–2026 với backup + `quick_check=ok`, các bảng cũ không đổi), parser PDF HUST (`parse-school-stats-pdf.js` → `import-script`), API `GET /api/tinh-hinh-tuyen-sinh` + `/meta` (nhãn cố định: **B = "Tỷ lệ thực hiện chỉ tiêu"**, D = "Chưa có dữ liệu" khi `nv1Status=NO_DATA`, không bao giờ suy ra từ Q/N; thiếu bảng → `available:false` HTTP 200); bảng `assessment_snapshots` + `snapshot_major_fits` (auth DB **v11→v12**, backup `auth.db.v11-backup-20261130192959967`), API `/api/snapshots` (+`/compare`, dedupe theo `content_hash` chỉ gồm input người dùng), capture hook trên interest submit và `PUT /api/career/scores|exam-scores`; 3 tool read-only cho Agent (`get_user_snapshots`, `compare_two_snapshots`, `get_program_admission_context`) + prompt rule 12/13; UI: panel D3 Q/N trong ngăn kéo CareerMap, trang mới `/so-sanh-tien-trinh` (radar RIASEC chồng lấn + bảng diff), bàn giao `/tro-ly-ai?compare=a,b` gửi **một lần**; 315/315 backend, 14/14 db, 40/40 frontend, build 3.064 modules pass; smoke live 29 checks; ghi KI-28; không commit/push. |

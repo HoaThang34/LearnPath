@@ -201,6 +201,20 @@ export default function InterestResult() {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+          <div className="rounded-md border border-teal-200 bg-teal-50/60 p-3 text-xs">
+            <p className="font-semibold">Tiến trình của bạn</p>
+            <p className="mt-1 text-muted-foreground">
+              Kết quả này đã được lưu làm một mốc thời gian. Các mốc sau (khi bạn nộp lại bài hoặc lưu điểm)
+              sẽ cho thấy Holland, tính cách và điểm số của bạn đã đổi gì.
+            </p>
+            <Link
+              to="/so-sanh-tien-trinh"
+              className="mt-2 inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
+            >
+              So sánh tiến trình qua các mốc
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </div>

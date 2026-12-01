@@ -1,0 +1,6058 @@
+{
+  "schoolCode": "BKA",
+  "schoolName": "Đại học Bách khoa Hà Nội",
+  "sourceType": "school_published",
+  "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+  "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+  "generatedAt": "2026-11-30T19:21:35.060Z",
+  "generator": "backend/scripts/parse-school-stats-pdf.js",
+  "sourceFile": "data/tinh_hinh_tuyen_sinh/source/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+  "rows": [
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF1",
+      "programName": "Kỹ thuật Sinh học",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 164,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 54.3,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.02,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF1",
+      "programName": "Kỹ thuật Sinh học",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 225,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 224,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 79.19,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF2",
+      "programName": "Kỹ thuật Thực phẩm",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 360,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 363,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 55.05,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.38,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF2",
+      "programName": "Kỹ thuật Thực phẩm",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 405,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 416,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.79,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.54,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE12",
+      "programName": "Kỹ thuật Thực phẩm (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 55,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 50.08,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE12",
+      "programName": "Kỹ thuật Thực phẩm (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 50,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 51,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 81.27,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.55,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE19",
+      "programName": "Kỹ thuật sinh học (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 44,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 47.99,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 20,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE19",
+      "programName": "Kỹ thuật sinh học (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 55,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 56,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 81.27,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH1",
+      "programName": "Kỹ thuật Hoá học",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 760,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 764,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 56.86,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.05,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH1",
+      "programName": "Kỹ thuật Hoá học",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 710,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 716,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.74,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 51.85,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.38,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH2",
+      "programName": "Hoá học",
+      "standardMajorCode": null,
+      "standardMajorName": "Hoá học",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 204,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 54.66,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.19,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH2",
+      "programName": "Hoá học",
+      "standardMajorCode": null,
+      "standardMajorName": "Hoá học",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 275,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 276,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.5,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.81,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CHE11",
+      "programName": "Kỹ thuật Hóa dược (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 98,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 50.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21.38,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": [
+        "Kỹ thuật Hóa dược (CT tiên tiến)"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CHE11",
+      "programName": "Kỹ thuật Hóa dược (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 70,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 72,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 91.23,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 54.02,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.34,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED2",
+      "programName": "Công nghệ giáo dục",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ giáo dục",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 123,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 57.22,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 61.66,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED2",
+      "programName": "Công nghệ giáo dục",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ giáo dục",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 115,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 119,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.07,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED3",
+      "programName": "Quản lý giáo dục",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý giáo dục",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 65,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 64,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 56.75,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 61.25,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.2,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED3",
+      "programName": "Quản lý giáo dục",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý giáo dục",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 59,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.78,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE1",
+      "programName": "Kỹ thuật Điện",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 300,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 300,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 66.57,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 69.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.55,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE1",
+      "programName": "Kỹ thuật Điện",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 245,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 244,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 80.03,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 65.25,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.81,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE2",
+      "programName": "Kỹ thuật Điều khiển - Tự động hoá",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 550,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 547,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 85.44,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 76.43,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.48,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE2",
+      "programName": "Kỹ thuật Điều khiển - Tự động hoá",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 500,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 519,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 86.7,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 73.77,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.16,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE18",
+      "programName": "Hệ thống điện và năng lượng tái tạo (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 60,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.93,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.8,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.56,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE18",
+      "programName": "Hệ thống điện và năng lượng tái tạo (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 75,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 70,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 85.14,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 58.18,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.8,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE8",
+      "programName": "Kỹ thuật Điều khiển",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 147,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.24,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 73.86,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.12,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE8",
+      "programName": "Kỹ thuật Điều khiển",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 130,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 86.15,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 69.13,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.54,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEEP",
+      "programName": "Tin học công nghiệp và Tự động hóa (Chương trình Việt - Pháp PFIEV)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 41,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 65.26,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 68.73,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.27,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEEP",
+      "programName": "Tin học công nghiệp và Tự động hóa (Chương trình Việt - Pháp PFIEV)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 47,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 74.67,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 62.48,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM1",
+      "programName": "Quản lý năng lượng",
+      "standardMajorCode": null,
+      "standardMajorName": "Kinh tế công nghiệp",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 85,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 87,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 59.11,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 63.32,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.7,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM1",
+      "programName": "Quản lý năng lượng",
+      "standardMajorCode": null,
+      "standardMajorName": "Kinh tế công nghiệp",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 50,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 52,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.35,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.4,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM2",
+      "programName": "Quản lý công nghiệp",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý công nghiệp",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 105,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 108,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 60.05,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 64.15,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.9,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM2",
+      "programName": "Quản lý công nghiệp",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý công nghiệp",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 130,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 137,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 79.7,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.6,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM3",
+      "programName": "Quản trị kinh doanh",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 114,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.94,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM3",
+      "programName": "Quản trị kinh doanh",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 130,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 131,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 80.18,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 55.65,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.77,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM5",
+      "programName": "Tài chính - Ngân hàng",
+      "standardMajorCode": null,
+      "standardMajorName": "Tài chính - Ngân hàng",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 97,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.94,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM5",
+      "programName": "Tài chính - Ngân hàng",
+      "standardMajorCode": null,
+      "standardMajorName": "Tài chính - Ngân hàng",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 75,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 78,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 82.57,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.17,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.91,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME13",
+      "programName": "Phân tích kinh doanh (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 130,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 129,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 56.09,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 60.66,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.06,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME13",
+      "programName": "Phân tích kinh doanh (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 144,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 91.1,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 53.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.5,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME14",
+      "programName": "Logistics và Quản lý chuỗi cung ứng (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Logistics và quản lý chuỗi cung ứng",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 180,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 177,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 59.16,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 63.36,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.71,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME14",
+      "programName": "Logistics và Quản lý chuỗi cung ứng (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Logistics và quản lý chuỗi cung ứng",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 110,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 109,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 91.46,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 55.92,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.06,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET1",
+      "programName": "Kỹ thuật Điện tử - Viễn thông",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 480,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 494,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 77.22,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 73.51,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.07,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET1",
+      "programName": "Kỹ thuật Điện tử - Viễn thông",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 515,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 529,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 86.01,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 68.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.41,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET2",
+      "programName": "Kỹ thuật Y sinh",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 103,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 60.81,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 64.82,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.32,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET2",
+      "programName": "Kỹ thuật Y sinh",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 135,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 138,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 91.55,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 59.98,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.8,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE16",
+      "programName": "Truyền thông số và Kỹ thuật đa phương tiện (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 86,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 62.21,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 66.05,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.62,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE16",
+      "programName": "Truyền thông số và Kỹ thuật đa phương tiện (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 65,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 83.16,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 64.98,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.61,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE4",
+      "programName": "Kỹ thuật Điện tử -",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 108,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 66.57,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 69.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.55,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE4",
+      "programName": "Kỹ thuật Điện tử -",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 125,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 144,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 85.19,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 65,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.03,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE5",
+      "programName": "Kỹ thuật Y sinh (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 42,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 57.34,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 61.77,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.58,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE5",
+      "programName": "Kỹ thuật Y sinh (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 55,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 58,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 91.19,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 53.67,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.08,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE9",
+      "programName": "Hệ thống nhúng thông minh và IoT (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 80,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 72.71,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 71.97,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.85,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE9",
+      "programName": "Hệ thống nhúng thông minh và IoT (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 83,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 84.11,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 69.07,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.21,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETLUH",
+      "programName": "Điện tử - Viễn thông - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 44,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.89,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.76,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.55,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETLUH",
+      "programName": "Điện tử - Viễn thông - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 90,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 93,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 74.67,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.65,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV1",
+      "programName": "Kỹ thuật Môi trường",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật môi trường",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 198,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 52.63,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22.22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV1",
+      "programName": "Kỹ thuật Môi trường",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật môi trường",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 180,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 179,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.72,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22.1,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV2",
+      "programName": "Quản lý Tài nguyên và Môi trường",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý tài nguyên và môi trường",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 155,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 154,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 51.19,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21.53,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV2",
+      "programName": "Quản lý Tài nguyên và Môi trường",
+      "standardMajorCode": null,
+      "standardMajorName": "Quản lý tài nguyên và môi trường",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 130,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 132,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.33,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21.78,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL1",
+      "programName": "Tiếng Anh KHKT và Công nghệ",
+      "standardMajorCode": null,
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 210,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 211,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.94,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL1",
+      "programName": "Tiếng Anh KHKT và Công nghệ",
+      "standardMajorCode": null,
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 350,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 366,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.31,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.01,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL2",
+      "programName": "Tiếng Anh chuyên nghiệp quốc tế",
+      "standardMajorCode": null,
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 90,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 81,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.94,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL2",
+      "programName": "Tiếng Anh chuyên nghiệp quốc tế",
+      "standardMajorCode": null,
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 53,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.31,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.81,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "HE1",
+      "programName": "Kỹ thuật Nhiệt",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật nhiệt",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 290,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 293,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 56.83,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 61.32,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.47,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "HE1",
+      "programName": "Kỹ thuật Nhiệt",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật nhiệt",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 225,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 218,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.67,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.2,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT1",
+      "programName": "CNTT: Khoa học Máy tính",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 300,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 299,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 93.92,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 83.39,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 29.19,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT1",
+      "programName": "CNTT: Khoa học Máy tính",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 320,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 330,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 103.89,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 83.82,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.53,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT2",
+      "programName": "CNTT: Kỹ thuật Máy tính",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật máy tính",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 210,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 89.62,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 79.86,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.83,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT2",
+      "programName": "CNTT: Kỹ thuật Máy tính",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật máy tính",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 230,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 235,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 98.3,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 82.08,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.48,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE10",
+      "programName": "Khoa học dữ liệu và Trí tuệ nhân tạo (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học dữ liệu",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 102,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 95.64,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 86.97,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 29.39,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE10",
+      "programName": "Khoa học dữ liệu và Trí tuệ nhân tạo (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học dữ liệu",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 135,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 133,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 104.58,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 81.6,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE15",
+      "programName": "An toàn không gian số - Cyber Security (CT Tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "An toàn thông tin",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 42,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 87.95,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 78.49,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.69,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE15",
+      "programName": "An toàn không gian số - Cyber Security (CT Tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "An toàn thông tin",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 64,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 102.6,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 74.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.9,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE6",
+      "programName": "Công nghệ thông tin (Việt - Nhật)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 255,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.17,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 72.81,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.97,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE6",
+      "programName": "Công nghệ thông tin (Việt - Nhật)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 250,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 88.07,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 71.05,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.35,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE7",
+      "programName": "Công nghệ thông tin (Global ICT)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 121,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 87.59,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 78.19,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.66,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE7",
+      "programName": "Công nghệ thông tin (Global ICT)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 125,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 125,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 102.67,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 74.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.01,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITEP",
+      "programName": "Công nghệ thông tin (Việt - Pháp)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 41,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 72.3,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 71.83,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.83,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITEP",
+      "programName": "Công nghệ thông tin (Việt - Pháp)",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 45,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 46,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 82.15,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 70.66,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.35,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME1",
+      "programName": "Kỹ thuật Cơ điện tử",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 340,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 340,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 73.74,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 72.32,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.9,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME1",
+      "programName": "Kỹ thuật Cơ điện tử",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 330,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 338,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.01,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 68.02,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.49,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME2",
+      "programName": "Kỹ thuật Cơ khí",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 600,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 616,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 62.21,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 66.05,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.62,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME2",
+      "programName": "Kỹ thuật Cơ khí",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 730,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 752,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 73.48,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 61.36,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.8,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEE1",
+      "programName": "Kỹ thuật Cơ điện tử (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 180,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 219,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 62.78,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 66.54,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.74,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEE1",
+      "programName": "Kỹ thuật Cơ điện tử (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 205,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 206,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.67,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 61.36,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.38,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEGU",
+      "programName": "Cơ khí - Chế tạo máy - hợp tác với ĐH Griffith (Úc)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 70,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 69,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 59.49,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEGU",
+      "programName": "Cơ khí - Chế tạo máy - hợp tác với ĐH Griffith (Úc)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 35,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 36,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.19,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.89,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MELUH",
+      "programName": "Cơ điện tử - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 50,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 51,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 60.2,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 64.28,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.19,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MELUH",
+      "programName": "Cơ điện tử - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 65,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 67,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.53,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.24,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MENUT",
+      "programName": "Cơ điện tử - hợp tác với ĐH Công nghệ Nagaoka (Nhật Bản)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 113,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 57.81,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 62.18,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.68,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MENUT",
+      "programName": "Cơ điện tử - hợp tác với ĐH Công nghệ Nagaoka (Nhật Bản)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 123,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.05,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.19,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.11,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI1",
+      "programName": "Toán - Tin",
+      "standardMajorCode": null,
+      "standardMajorName": "Toán tin",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 161,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 71.69,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 71.62,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.8,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI1",
+      "programName": "Toán - Tin",
+      "standardMajorCode": null,
+      "standardMajorName": "Toán tin",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 185,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 190,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.55,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 70.6,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.35,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI2",
+      "programName": "Hệ thống thông tin quản lý",
+      "standardMajorCode": null,
+      "standardMajorName": "Hệ thống thông tin quản lý",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 84,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 70.05,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 71.07,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.72,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI2",
+      "programName": "Hệ thống thông tin quản lý",
+      "standardMajorCode": null,
+      "standardMajorName": "Hệ thống thông tin quản lý",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 101,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.4,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 68.45,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.34,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS1",
+      "programName": "Kỹ thuật Vật liệu",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 300,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 307,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 56.45,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 60.99,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.39,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS1",
+      "programName": "Kỹ thuật Vật liệu",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 325,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 332,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.65,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.55,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.9,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS2",
+      "programName": "Kỹ thuật Vi điện tử và Công nghệ nano",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học vật liệu",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 241,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 80.9,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 74.76,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 28.25,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS2",
+      "programName": "Kỹ thuật Vi điện tử và Công nghệ nano",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học vật liệu",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 185,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 195,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 92.77,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 71.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.64,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS3",
+      "programName": "Công nghệ vật liệu Polyme và Compozit",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ vật liệu",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 89,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55.37,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 60.04,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.16,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS3",
+      "programName": "Công nghệ vật liệu Polyme và Compozit",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ vật liệu",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 120,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.65,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.55,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS5",
+      "programName": "Kỹ thuật in",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật In",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 65,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 56.88,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.06,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS5",
+      "programName": "Kỹ thuật in",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật In",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 128,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 70.89,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 53.42,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MSE3",
+      "programName": "Khoa học và kỹ thuật vật liệu (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 64,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 55.89,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 23.7,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MSE3",
+      "programName": "Khoa học và kỹ thuật vật liệu (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 45,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 49,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.65,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 52.53,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH1",
+      "programName": "Vật lý kỹ thuật",
+      "standardMajorCode": null,
+      "standardMajorName": "Vật lý kỹ thuật",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 212,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 61.23,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.19,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.41,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH1",
+      "programName": "Vật lý kỹ thuật",
+      "standardMajorCode": null,
+      "standardMajorName": "Vật lý kỹ thuật",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 370,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 397,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.82,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 56.66,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.87,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH2",
+      "programName": "Kỹ thuật hạt nhân",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 58,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 59.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.07,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH2",
+      "programName": "Kỹ thuật hạt nhân",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 30,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 70.89,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 53.28,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.64,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH3",
+      "programName": "Vật lý Y khoa",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 60,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55.56,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 60.2,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.2,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH3",
+      "programName": "Vật lý Y khoa",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 50,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 52,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.82,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 55.28,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.31,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE1",
+      "programName": "Kỹ thuật Ô tô",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 220,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 219,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 64.13,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 67.74,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 27.03,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE1",
+      "programName": "Kỹ thuật Ô tô",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 260,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 262,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 76.19,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 64.36,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.99,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE2",
+      "programName": "Kỹ thuật Cơ khí động lực",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí động lực",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 132,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 60.48,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 64.53,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.25,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE2",
+      "programName": "Kỹ thuật Cơ khí động lực",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật cơ khí động lực",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 146,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 75.38,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 59.89,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.12,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE3",
+      "programName": "Kỹ thuật Hàng không",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 78,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 62.12,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 65.97,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.6,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE3",
+      "programName": "Kỹ thuật Hàng không",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 108,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 81.01,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 62.36,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 26.22,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEE2",
+      "programName": "Kỹ thuật Ô tô (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 106,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55.47,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 60.12,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.18,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEE2",
+      "programName": "Kỹ thuật Ô tô (CT tiên tiến)",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 85,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 80,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 77.44,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 60.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.9,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEEP",
+      "programName": "Cơ khí hàng không",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 40,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 58.56,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 62.84,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 25.84,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEEP",
+      "programName": "Cơ khí hàng không",
+      "standardMajorCode": null,
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 45,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 81.01,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 54.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.86,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TROYIT",
+      "programName": "Khoa học máy tính - hợp tác với ĐH Troy (Hoa Kỳ)",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 92,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 54.07,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21.3,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TROYIT",
+      "programName": "Khoa học máy tính - hợp tác với ĐH Troy (Hoa Kỳ)",
+      "standardMajorCode": null,
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 110,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 110,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 78.4,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.29,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 21,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TX1",
+      "programName": "Công nghệ Dệt May",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ dệt, may",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 230,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 55,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 53.17,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22.48,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TX1",
+      "programName": "Công nghệ Dệt May",
+      "standardMajorCode": null,
+      "standardMajorName": "Công nghệ dệt, may",
+      "year": 2024,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 285,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 290,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 70.89,
+          "scale": 110
+        },
+        {
+          "method": "DGTD",
+          "score": 50.68,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 22.5,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL3",
+      "programName": "Tiếng Trung",
+      "standardMajorCode": null,
+      "standardMajorName": "Ngôn ngữ Trung Quốc",
+      "year": 2025,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": 99,
+      "nv1Count": null,
+      "cutoffScores": [
+        {
+          "method": "XTTN",
+          "score": 64.59,
+          "scale": 100
+        },
+        {
+          "method": "DGTD",
+          "score": 68.14,
+          "scale": 100
+        },
+        {
+          "method": "THPT",
+          "score": 24.86,
+          "scale": 30
+        }
+      ],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2025"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF1",
+      "programName": "Kỹ thuật Sinh học",
+      "standardMajorCode": "7420202",
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BF2",
+      "programName": "Kỹ thuật Thực phẩm",
+      "standardMajorCode": "7540102",
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 360,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE12",
+      "programName": "Kỹ thuật Thực phẩm (CT tiên tiến)",
+      "standardMajorCode": "7540102",
+      "standardMajorName": "Kỹ thuật thực phẩm",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "BFE19",
+      "programName": "Kỹ thuật sinh học (CT tiên tiến)",
+      "standardMajorCode": "7420202",
+      "standardMajorName": "Kỹ thuật sinh học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH1",
+      "programName": "Kỹ thuật Hoá học",
+      "standardMajorCode": "7520301",
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 680,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CH2",
+      "programName": "Hoá học",
+      "standardMajorCode": "7440112",
+      "standardMajorName": "Hoá học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CHE11",
+      "programName": "Kỹ thuật Hóa dược (CT tiên tiến)",
+      "standardMajorCode": "7520301",
+      "standardMajorName": "Kỹ thuật hóa học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "CHE20",
+      "programName": "Hóa học mỹ phẩm",
+      "standardMajorCode": "7440112",
+      "standardMajorName": "Hoá học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2026"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED2",
+      "programName": "Công nghệ giáo dục",
+      "standardMajorCode": "7140103",
+      "standardMajorName": "Công nghệ giáo dục",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED3",
+      "programName": "Quản lý giáo dục",
+      "standardMajorCode": "7140114",
+      "standardMajorName": "Quản lý giáo dục",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ED5",
+      "programName": "Tâm lý học công nghiệp và tổ chức",
+      "standardMajorCode": "7310401",
+      "standardMajorName": "Tâm lý học",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2026"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE1",
+      "programName": "Kỹ thuật Điện",
+      "standardMajorCode": "7520201",
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EE2",
+      "programName": "Kỹ thuật Điều khiển - Tự động hoá",
+      "standardMajorCode": "7520216",
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 500,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE18",
+      "programName": "Hệ thống điện và năng lượng tái tạo (CT tiên tiến)",
+      "standardMajorCode": "7520201",
+      "standardMajorName": "Kỹ thuật điện",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEE8",
+      "programName": "Kỹ thuật Điều khiển - Tự động hoá (CT tiên tiến)",
+      "standardMajorCode": "7520216",
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EEEP",
+      "programName": "Tin học công nghiệp và Tự động hóa (Chương trình Việt - Pháp PFIEV)",
+      "standardMajorCode": "7520216",
+      "standardMajorName": "Kỹ thuật điều khiển và tự động hoá",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM1",
+      "programName": "Quản lý năng lượng",
+      "standardMajorCode": "7510604",
+      "standardMajorName": "Kinh tế công nghiệp",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM2",
+      "programName": "Quản lý công nghiệp",
+      "standardMajorCode": "7510601",
+      "standardMajorName": "Quản lý công nghiệp",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM3",
+      "programName": "Quản trị kinh doanh",
+      "standardMajorCode": "7340101",
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EM5",
+      "programName": "Tài chính - Ngân hàng",
+      "standardMajorCode": "7340201",
+      "standardMajorName": "Tài chính - Ngân hàng",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME13",
+      "programName": "Phân tích kinh doanh (CT tiên tiến)",
+      "standardMajorCode": "7340101",
+      "standardMajorName": "Quản trị kinh doanh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME14",
+      "programName": "Logistics và Quản lý chuỗi cung ứng (CT tiên tiến)",
+      "standardMajorCode": "7510605",
+      "standardMajorName": "Logistics và quản lý chuỗi cung ứng",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 140,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EME17",
+      "programName": "Kế toán",
+      "standardMajorCode": "7340301",
+      "standardMajorName": "Kế toán",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2026"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET1",
+      "programName": "Kỹ thuật Điện tử - Viễn thông",
+      "standardMajorCode": "7520207",
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 480,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ET2",
+      "programName": "Kỹ thuật Y sinh",
+      "standardMajorCode": "7520212",
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE16",
+      "programName": "Truyền thông số và Kỹ thuật đa phương tiện (CT tiên tiến)",
+      "standardMajorCode": "7520207",
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE4",
+      "programName": "Kỹ thuật Điện tử - Viễn thông (CT tiên tiến)",
+      "standardMajorCode": "7520207",
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE5",
+      "programName": "Kỹ thuật Y sinh (CT tiên tiến)",
+      "standardMajorCode": "7520212",
+      "standardMajorName": "Kỹ thuật y sinh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETE9",
+      "programName": "Hệ thống nhúng thông minh và IoT (CT tiên tiến)",
+      "standardMajorCode": "7520207",
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ETLUH",
+      "programName": "Điện tử - Viễn thông - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": "7520207",
+      "standardMajorName": "Kỹ thuật điện tử - viễn thông",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV1",
+      "programName": "Kỹ thuật Môi trường",
+      "standardMajorCode": "7520320",
+      "standardMajorName": "Kỹ thuật môi trường",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "EV2",
+      "programName": "Quản lý Tài nguyên và Môi trường",
+      "standardMajorCode": "7850101",
+      "standardMajorName": "Quản lý tài nguyên và môi trường",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL1",
+      "programName": "Tiếng Anh KHKT và Công nghệ",
+      "standardMajorCode": "7220201",
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 210,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL2",
+      "programName": "Tiếng Anh chuyên nghiệp quốc tế",
+      "standardMajorCode": "7220201",
+      "standardMajorName": "Ngôn ngữ Anh",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 90,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL3",
+      "programName": "Tiếng Trung Khoa học và Công nghệ",
+      "standardMajorCode": "7220204",
+      "standardMajorName": "Ngôn ngữ Trung Quốc",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "FL4",
+      "programName": "Tiếng Hàn Khoa học và Công nghệ",
+      "standardMajorCode": "7220210",
+      "standardMajorName": "Ngôn ngữ Hàn Quốc",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2026"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "HE1",
+      "programName": "Kỹ thuật Nhiệt",
+      "standardMajorCode": "7520115",
+      "standardMajorName": "Kỹ thuật nhiệt",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 250,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT1",
+      "programName": "CNTT: Khoa học Máy tính",
+      "standardMajorCode": "7480101",
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 300,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "IT2",
+      "programName": "CNTT: Kỹ thuật Máy tính",
+      "standardMajorCode": "7480106",
+      "standardMajorName": "Kỹ thuật máy tính",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE10",
+      "programName": "Khoa học dữ liệu và Trí tuệ nhân tạo (CT tiên tiến)",
+      "standardMajorCode": "7460108",
+      "standardMajorName": "Khoa học dữ liệu",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE15",
+      "programName": "An toàn không gian số - Cyber Security (CT Tiên tiến)",
+      "standardMajorCode": "7480202",
+      "standardMajorName": "An toàn thông tin",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE6",
+      "programName": "Công nghệ thông tin (Việt - Nhật)",
+      "standardMajorCode": "7480201",
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 240,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITE7",
+      "programName": "Công nghệ thông tin (Global ICT)",
+      "standardMajorCode": "7480201",
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ITEP",
+      "programName": "Công nghệ thông tin (Việt - Pháp)",
+      "standardMajorCode": "7480201",
+      "standardMajorName": "Công nghệ thông tin",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME1",
+      "programName": "Kỹ thuật Cơ điện tử",
+      "standardMajorCode": "7520114",
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 300,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "ME2",
+      "programName": "Kỹ thuật Cơ khí",
+      "standardMajorCode": "7520103",
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 560,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEE1",
+      "programName": "Kỹ thuật Cơ điện tử (CT tiên tiến)",
+      "standardMajorCode": "7520114",
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 180,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MEGU",
+      "programName": "Cơ khí - Chế tạo máy - hợp tác với ĐH Griffith (Úc)",
+      "standardMajorCode": "7520103",
+      "standardMajorName": "Kỹ thuật cơ khí",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MELUH",
+      "programName": "Cơ điện tử - hợp tác với ĐH Leibniz Hannover (Đức)",
+      "standardMajorCode": "7520114",
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 50,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MENUT",
+      "programName": "Cơ điện tử - hợp tác với ĐH Công nghệ Nagaoka (Nhật Bản)",
+      "standardMajorCode": "7520114",
+      "standardMajorName": "Kỹ thuật cơ điện tử",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI1",
+      "programName": "Toán - Tin",
+      "standardMajorCode": "7460117",
+      "standardMajorName": "Toán tin",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 160,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MI2",
+      "programName": "Hệ thống thông tin quản lý",
+      "standardMajorCode": "7340405",
+      "standardMajorName": "Hệ thống thông tin quản lý",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MIE22",
+      "programName": "Khoa học tính toán cho các hệ thống thông minh",
+      "standardMajorCode": "7460107",
+      "standardMajorName": "Khoa học tính toán",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": true,
+      "notes": [
+        "Chương trình mới năm 2026"
+      ]
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS1",
+      "programName": "Kỹ thuật Vật liệu",
+      "standardMajorCode": "7520309",
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 280,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS2",
+      "programName": "Kỹ thuật Vi điện tử và Công nghệ nano",
+      "standardMajorCode": "7440122",
+      "standardMajorName": "Khoa học vật liệu",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 180,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS3",
+      "programName": "Công nghệ vật liệu Polyme và Compozit",
+      "standardMajorCode": "7510402",
+      "standardMajorName": "Công nghệ vật liệu",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MS5",
+      "programName": "Kỹ thuật in",
+      "standardMajorCode": "7520137",
+      "standardMajorName": "Kỹ thuật In",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "MSE3",
+      "programName": "Khoa học và kỹ thuật vật liệu (CT tiên tiến)",
+      "standardMajorCode": "7520309",
+      "standardMajorName": "Kỹ thuật vật liệu",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH1",
+      "programName": "Vật lý kỹ thuật",
+      "standardMajorCode": "7520401",
+      "standardMajorName": "Vật lý kỹ thuật",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH2",
+      "programName": "Kỹ thuật hạt nhân",
+      "standardMajorCode": "7520402",
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "PH3",
+      "programName": "Vật lý Y khoa",
+      "standardMajorCode": "7520402",
+      "standardMajorName": "Kỹ thuật hạt nhân",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 60,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE1",
+      "programName": "Kỹ thuật Ô tô",
+      "standardMajorCode": "7520130",
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 200,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE2",
+      "programName": "Kỹ thuật Cơ khí động lực",
+      "standardMajorCode": "7520116",
+      "standardMajorName": "Kỹ thuật cơ khí động lực",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TE3",
+      "programName": "Kỹ thuật Hàng không",
+      "standardMajorCode": "7520120",
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 80,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEE2",
+      "programName": "Kỹ thuật Ô tô (CT tiên tiến)",
+      "standardMajorCode": "7520130",
+      "standardMajorName": "Kỹ thuật ô tô",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 100,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TEEP",
+      "programName": "Cơ khí hàng không (Chương trình Việt - Pháp PFIEV)",
+      "standardMajorCode": "7520120",
+      "standardMajorName": "Kỹ thuật hàng không",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 40,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    },
+    {
+      "schoolCode": "BKA",
+      "schoolName": "Đại học Bách khoa Hà Nội",
+      "sourceType": "school_published",
+      "sourceName": "Thông tin tuyển sinh đại học chính quy năm 2026 — Đại học Bách khoa Hà Nội (Nghị quyết 40/NQ-ĐHBK)",
+      "sourceUrl": "https://hust.edu.vn/uploads/sys/tuyen-sinh/2023_06/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf",
+      "programCode": "TROYIT",
+      "programName": "Khoa học máy tính - hợp tác với ĐH Troy (Hoa Kỳ)",
+      "standardMajorCode": "7480101",
+      "standardMajorName": "Khoa học máy tính",
+      "year": 2026,
+      "admissionRound": "dai_hoc_chinh_quy",
+      "quota": 120,
+      "admittedCount": null,
+      "confirmedCount": null,
+      "enrolledCount": null,
+      "nv1Count": null,
+      "cutoffScores": [],
+      "isNewProgram": false,
+      "notes": []
+    }
+  ]
+}

@@ -35,7 +35,7 @@ Before reporting completion, read `.agents/TESTING.md`.
 - Frontend: React 18 + Vite 5 + Tailwind 3 + local shadcn-style components; runs at `http://localhost:5173`.
 - Backend: Express 4 + `sql.js` (SQLite WASM); runs at `http://localhost:3001`.
 - Admission DB: `backend/database/learnpath.db` (~109 MiB), **not committed**. `npm run db:init` rebuilds it.
-- Auth DB: `backend/database/auth.db` (separate, small, auto-created, **not committed**, schema v11). It holds users, sessions, admins, audit, profiles, structured academic scores (môn/kỳ/lớp/TB môn/điểm), career selections, admin-managed career rubrics, survey questions, the 7 interest tables, `career_match_config`, per-combination self-reported exam scores (`user_exam_scores`), and the AI agent's self-learned user facts (`agent_user_facts`). Override with `LEARNPATH_AUTH_DB_PATH`; never point it at `learnpath.db`.
+- Auth DB: `backend/database/auth.db` (separate, small, auto-created, **not committed**, schema v12). It holds users, sessions, admins, audit, profiles, structured academic scores (môn/kỳ/lớp/TB môn/điểm), career selections, admin-managed career rubrics, survey questions, the 7 interest tables, `career_match_config`, per-combination self-reported exam scores (`user_exam_scores`), the AI agent's self-learned user facts (`agent_user_facts`), and the longitudinal assessment snapshots (`assessment_snapshots` + `snapshot_major_fits`). Override with `LEARNPATH_AUTH_DB_PATH`; never point it at `learnpath.db`.
 - Authentication & User Profile: username/password with scrypt hashes and server-side sessions. `/api/auth/*` and `/api/health` are public; all admission data APIs, user profile (`/api/auth/profile`), and the protected feature pages require login. Locked/deleted users are rejected, and accounts with a temporary password must change it before using data APIs.
 - Admin area: hidden `/admin` with a **separate** admin login, cookie, CSRF token, and audit log. Admin APIs live under `/api/admin/*`; there is no public link. Bootstrap the first admin with `cd backend && npm run admin:create -- --username <name>`.
 - Admin admission management: Quản trị viên có toàn quyền:
@@ -44,10 +44,11 @@ Before reporting completion, read `.agents/TESTING.md`.
   3. **Thêm dữ liệu mới (thêm thủ công)** vào bất kỳ bảng nào trong 5 bảng tuyển sinh (`khoi_thi`, `truong`, `diem_chuan`, `diem_thi_thptqg`, `de_an_tuyen_sinh`).
   Mọi thao tác ghi dữ liệu tuyển sinh đều đi qua engine tuần tự hóa `admissionWrite.js` (giao dịch, `quick_check`, backup tự động, ghi atomic và reload RAM).
 - Admin career config: tab **“Trọng số 12 khối”** trong `/admin_career` sửa trực tiếp trọng số L/H/M của 12 khối (mỗi khối phải dương và tổng = 1 ± 0.002), mức ưu tiên môn r ∈ {1,2,3,4} của từng dòng, và cấu hình hồ sơ đối chiếu 4 trục MBTI (chỉ số $M_m$ và $F_m$). API: `GET/PUT /api/admin/career/group-config/groups`, `GET/PUT .../priorities`, `GET/PUT .../mbti`. Ghi qua `backend/src/career/configStore.js`: validate → backup JSON → ghi atomic → xóa cache; mọi thay đổi có audit log. JSON vẫn là nguồn dữ liệu, không đổi schema auth DB. `derive-career-weights.js --write` từ chối ghi đè tệp đã có `updatedAt` trừ khi thêm `--force`.
-- Current admission DB counts: **245 blocks**, 260 schools, 2,617 score rows, 307 proposals, 1,131,975 candidates.
+- Current admission DB counts: **245 blocks**, 260 schools, 2,617 score rows, 307 proposals, 1,131,975 candidates, plus **192 `program_admission_stats` rows** (pilot: ĐHBK Hà Nội, 2024–2026).
 - The importer now parses **281 blocks** from the source files. The live DB still has 245 until a rebuild is approved.
 - API uses the relative `/api` path; Vite proxies it to the backend. Production needs a reverse proxy, HTTPS, `APP_ORIGIN`, and SPA fallback.
-- UI has 10 protected feature pages, including `/phan-tich-nang-luc` and the 3 interest pages (`/kham-pha-so-thich`, `/kham-pha-so-thich/lam-bai`, `/kham-pha-so-thich/ket-qua`), plus public auth pages and the hidden `/admin` area.
+- UI has 11 protected feature pages, including `/phan-tich-nang-luc`, `/so-sanh-tien-trinh` (so sánh các mốc tiến trình) and the 3 interest pages (`/kham-pha-so-thich`, `/kham-pha-so-thich/lam-bai`, `/kham-pha-so-thich/ket-qua`), plus public auth pages and the hidden `/admin` area.
+- Admission-stats & snapshot layer: `GET /api/tinh-hinh-tuyen-sinh` (only Q/N/B/D/G indicators, fixed Vietnamese labels, `available:false` instead of 500 when the table is missing) and `/api/snapshots` (owner-scoped longitudinal marks, content-hash dedupe, `GET /compare`). Automatic capture hooks fire on interest submit and on `PUT /api/career/scores|exam-scores`. The AI Agent gets 3 read-only tools (`get_user_snapshots`, `compare_two_snapshots`, `get_program_admission_context`) — all take `ctx.userId`. **B is "Tỷ lệ thực hiện chỉ tiêu", never "độ hot"; D is "Chưa có dữ liệu" when `nv1Status=NO_DATA`, never inferred; ratios are never "% đỗ".**
 - Interest module: 108 items (60 RIASEC × thang 1–5; 48 bipolar × thang −2…+2) seeded from `backend/src/data/interest_instrument_v1.json`; scoring is a pure module in `backend/src/interest/scoring.js`. The pair contract stores `leftKey`/`rightKey` per item (odd items put the first letter on the left; even items on the right). `D = Σ(even) − Σ(odd)`; missing answers are **not** zero. Admin imports/edits the instrument in `/admin_survey` (tabs “Bộ câu hỏi sở thích”, “Thống kê sở thích”), not a separate admin route.
 - Career match layer: `backend/src/career/match.js` computes `pBench`, `percentile`, `tinhCachFit`, `hocLucFit` (percentile), `tongHopFit` and the 3×2 matrix. Three ratios are separate (`hocLucFit`, `tinhCachFit`, `tongHopFit`); a null component makes `tongHopFit` null with a reason. Never label any ratio as “% đỗ” or an admission probability. Weights/config live in `interest_group_weights` and `career_match_config`; admin edits them in `/admin_career`.
 - AI agent backend: OpenAI-compatible `/chat/completions` at `https://motapis.com/v1` with model `deepseek-v4-flash`. Credentials live in `backend/.env` under the legacy `OLLAMA_*` env names; the key is never returned by `/api/agent/status` or logged. The backend prefers IPv4 for outbound DNS because the provider's IPv6 path resets Node's `fetch`.
@@ -60,7 +61,7 @@ Before reporting completion, read `.agents/TESTING.md`.
 # Backend
 cd backend
 npm install
-npm test                    # 212 tests: unit + integration on temp DBs
+npm test                    # 315 tests: unit + integration on temp DBs
 npm run dev                 # http://localhost:3001
 
 # Rubric / interest tooling (read-only unless --apply/--write)
@@ -71,7 +72,7 @@ node scripts/normalize-rubrics.js         # dry-run by default
 # Frontend
 cd frontend
 npm install
-npm test                    # 7 tests: bipolar sign rule (B1–B7)
+npm test                    # 40 tests: bipolar sign rule (B1–B7) + admission/snapshot helpers
 npm run build               # must pass
 npm run dev                 # http://localhost:5173
 ```

@@ -10,7 +10,7 @@ const MAIN_DB_PATH = process.env.LEARNPATH_DB_PATH
   ? path.resolve(process.env.LEARNPATH_DB_PATH)
   : path.join(__dirname, '../../database/learnpath.db');
 
-const SCHEMA_VERSION = 11;
+const SCHEMA_VERSION = 12;
 
 const INTEREST_WEIGHTS = [
   {
@@ -468,6 +468,54 @@ function createAgentMemorySchema(database) {
   }
 }
 
+// v12: longitudinal assessment snapshots (AI agent comparison).
+// Stores one row per assessment event (interest test submit, profile update,
+// manual capture) plus the per-major fit values computed at that moment.
+function createSnapshotSchema(database) {
+  database.run(`
+    CREATE TABLE IF NOT EXISTS assessment_snapshots (
+      id                    INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id               INTEGER NOT NULL,
+      created_at            INTEGER NOT NULL,
+      source                TEXT NOT NULL DEFAULT 'manual'
+                            CHECK (source IN ('interest_submit', 'profile_update', 'manual')),
+      attempt_id            INTEGER,
+      mbti_type             TEXT,
+      mbti_scores_json      TEXT,
+      holland_code          TEXT,
+      holland_scores_json   TEXT,
+      academic_profile_json TEXT,
+      target_majors_json    TEXT,
+      cutoff_reference_year INTEGER,
+      content_hash          TEXT,
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_assessment_snapshots_user
+      ON assessment_snapshots(user_id, created_at);
+    CREATE TABLE IF NOT EXISTS snapshot_major_fits (
+      id                   INTEGER PRIMARY KEY AUTOINCREMENT,
+      snapshot_id          INTEGER NOT NULL,
+      program_key          TEXT NOT NULL,
+      school_code          TEXT,
+      school_name          TEXT,
+      major_name           TEXT,
+      admission_block      TEXT,
+      method               TEXT,
+      year                 INTEGER,
+      fit_score            REAL,
+      academic_fit         REAL,
+      holland_fit          REAL,
+      mbti_fit             REAL,
+      cutoff_score_snapshot REAL,
+      score_delta          REAL,
+      no_fit_reason        TEXT,
+      FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_snapshot_major_fits_snapshot
+      ON snapshot_major_fits(snapshot_id);
+  `);
+}
+
 // v9: university & major academic curriculum.
 function createCurriculumSchema(database) {
   database.run(`
@@ -702,6 +750,7 @@ function createSchema(database) {
   seedInterestDefaults(database);
   createAgentSchema(database);
   createAgentMemorySchema(database);
+  createSnapshotSchema(database);
   createCurriculumSchema(database);
   createCareerSimulationSchema(database);
   seedCareerSimulationDefaults(database);
@@ -736,6 +785,8 @@ function verifySchema(database) {
     'agent_usage',
     'agent_consents',
     'agent_user_facts',
+    'assessment_snapshots',
+    'snapshot_major_fits',
     'curriculums',
     'career_simulations',
     'user_simulation_logs',
@@ -859,7 +910,7 @@ function backupBeforeMigration(version) {
 }
 
 function migrateSchema(database, version) {
-  if (version >= 1 && version <= 10) {
+  if (version >= 1 && version <= 11) {
     backupBeforeMigration(version);
 
     database.run('BEGIN');
@@ -1016,6 +1067,11 @@ function migrateSchema(database, version) {
       // v10 → v11: agent memory facts and chat message run status (additive only).
       if (version <= 10) {
         createAgentMemorySchema(database);
+      }
+
+      // v11 → v12: longitudinal assessment snapshots (additive only).
+      if (version <= 11) {
+        createSnapshotSchema(database);
       }
 
       database.run(`PRAGMA user_version = ${SCHEMA_VERSION};`);

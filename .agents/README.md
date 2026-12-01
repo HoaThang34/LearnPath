@@ -13,6 +13,7 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 | Auth, session, or security change | `ARCHITECTURE.md` (Auth + Admin) → `plans/user-auth.md` / `plans/admin-panel.md` → `TESTING.md` (auth/admin) |
 | Admin panel change | `plans/admin-panel.md` → `ARCHITECTURE.md` (Admin) → `TESTING.md` (admin smoke) |
 | Data, import, school mapping | `PROJECT_CONTEXT.md` (Data) → `KNOWN_ISSUES.md` → `PLAYBOOKS.md` sections 5–6 |
+| Admission statistics (Q/N/B/D/G) or snapshots/history | `ARCHITECTURE.md` (API + DB) → `PLAYBOOKS.md` section 13 → `TESTING.md` §2.9 → the store/route/lib |
 | Schema/DB change | `ARCHITECTURE.md` (DB) → `PLAYBOOKS.md` section 4 → `TESTING.md` |
 | Bug investigation | `KNOWN_ISSUES.md` → relevant files → `TESTING.md` |
 | Subagent work | `AI_RULES.md` (workflow + subagent protocol) |
@@ -22,16 +23,17 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 
 - **Product**: LearnPath, a career/education guidance website for Vietnamese high-school students and parents.
 - **Scope**: admission data is read-only for users and editable by admins through a hidden `/admin` area (sửa đề án tuyển sinh, sửa điểm chuẩn, thêm dữ liệu mới thủ công); home and auth pages are public.
-- **Frontend**: React 18 + Vite 5 + Tailwind 3; 10 protected feature pages plus home, login, register, change password, and a lazy admin area.
-- **Backend**: Express 4 + `sql.js`; the admission DB is loaded into RAM and admin writes go through a guarded engine; auth uses a separate small writable auth DB (schema v11).
-- **Data**: 307 proposal Markdown files; 2,617 score rows; 1,131,975 candidates; 260 schools; 245 blocks in the current DB.
-- **Current risk area**: admin/auth operational limits, the unexpected real auth DB migration, data mapping/coverage, and ranking semantics. See `KNOWN_ISSUES.md`.
+- **Frontend**: React 18 + Vite 5 + Tailwind 3; 11 protected feature pages plus home, login, register, change password, and a lazy admin area.
+- **Backend**: Express 4 + `sql.js`; the admission DB is loaded into RAM and admin writes go through a guarded engine; auth uses a separate small writable auth DB (schema v12).
+- **Data**: 307 proposal Markdown files; 2,617 score rows; 1,131,975 candidates; 260 schools; 245 blocks in the current DB; 192 `program_admission_stats` rows (BKA pilot 2024–2026).
+- **Longitudinal layer**: `/api/tinh-hinh-tuyen-sinh` (Q/N/B/D/G) + `/api/snapshots` (frozen marks, `GET /compare`) + a `/so-sanh-tien-trinh` page + 3 read-only agent tools. Fixed labels: B = "Tỷ lệ thực hiện chỉ tiêu" (never "độ hot"), D = "Chưa có dữ liệu" when `nv1Status = NO_DATA` (never inferred), fit ratios are never "% đỗ".
+- **Current risk area**: admin/auth operational limits, the unexpected real auth DB migration, data mapping/coverage, ranking semantics, and rubric↔program name ambiguity (KI-28). See `KNOWN_ISSUES.md`.
 
 ## Verified facts (2026-10-23)
 
 | Item | Result | Evidence |
 |---|---|---|
-| Frontend build | Pass | `npm run build`: 2,662 modules; `AdminPage` 64.78 kB (gzip 17.07 kB); main JS 1,036.02 kB (gzip 312.15 kB); CSS 35.18 kB (gzip 6.58 kB); Vite still warns about the main chunk > 500 kB |
+| Frontend build | Pass | `npm run build`: 3,064 modules; `SoSanhTienTrinh` 17.49 kB (gzip 4.88 kB), `TroLyAI` 47.18 kB, `snapshotHelpers` shared chunk 2.75 kB, `vendor-d3` 88.90 kB (gzip 30.21 kB); main JS 439.37 kB (gzip 115.19 kB); CSS 94.05 kB (gzip 15.19 kB); Vite still warns about the main chunk > 500 kB |
 | Backend start | Pass | `Database connected`; `Auth database ready`; `Server running on http://localhost:3001` |
 | `/api/health` | 200 public | `{ status: "ok" }` |
 | Data APIs without a session | 401 | `/api/de-an`, `/api/diem-chuan`, `/api/khoi-thi`, `/api/diem-thi` |
@@ -53,19 +55,20 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 | `/api/diem-chuan` invalid pagination | 400 authenticated | `limit=abc`, `offset=-1` |
 | `/api/khoi-thi/A00` | 200 authenticated | `so_truong=232`; 25 joined schools; BKA `so_nganh=82`; HVN `so_nganh=22` |
 | `/api/diem-thi/ranking?toan=8&van=8&ly=8` | 200 authenticated | rank 420,859 of 1,131,975; 7 distribution bins |
-| Current DB | Loaded | 245 blocks, 260 schools, 2,617 score rows, 307 proposals, 1,131,975 candidates |
+| Current DB | Loaded | 245 blocks, 260 schools, 2,617 score rows, 307 proposals, 1,131,975 candidates, **192 `program_admission_stats` rows** (BKA pilot 2024–2026, added additively 2026-12-01) |
 | Import source parser | Pass in temp DB | 260 block files → 281 unique codes; 1 file skipped; 12 zero score cells preserved; 5 all-null candidate rows |
 | Browser E2E | Pass (temporary scripts) | 16 auth/route/UI checks; 19 admin checks on temp DBs |
-| Unit/integration tests | Pass 266/266 | Backend `node:test` suite (shared profile scores, career score/rubric validation, onboarding, target sync, custom questions admin CRUD, schema v11 migration, interest scoring/API/admin, rubric invariants, career match M1–M23, three-component group fit W1–W14 + G1, career config writes U1–U10 + admin API, agent tools/loop/api/detached-run/resume/cancel/memory); temp auth/admission DBs and temp JSON copies; real admission DB untouched |
+| Unit/integration tests | Pass 315/315 | Backend `node:test` suite (shared profile scores, career score/rubric validation, onboarding, target sync, custom questions admin CRUD, schema v12 migration, interest scoring/API/admin, rubric invariants, career match M1–M23, three-component group fit W1–W14 + G1, career config writes U1–U10 + admin API, agent tools/loop/api/detached-run/resume/cancel/memory/prompt, admission-stats store + API, snapshot store/API/hooks); temp auth/admission DBs and temp JSON copies; real admission DB untouched |
 | Admin career config | Pass | `GET /api/admin/career/group-config/priorities` lists 143 rows with unique keys; `PUT .../groups` and `PUT .../priorities` validate, back up, write atomically, clear the cache, and audit; no-op saves write nothing; MBTI `c/t` remain null so M stays null |
 | Interest instrument | Pass | 60 RIASEC + 48 pairs; 6 groups × 10, 4 pairs × 12 (6 even + 6 odd); per-item `leftKey`/`rightKey`; T1–T14 scoring tests |
 | Rubric normalization (M-0) | Pass | 145 rubrics → 143 valid, 2 excluded (`entryScore > 30`); 0 valid L2/L3/L5 errors; `RUBRIC_CHANGELOG.md` |
 | Career match M18 | Pass | 143 computable rubrics; median `hocLucFit` 77.6 at 7.0/subject; 33/143 ≥ 95 % |
 | CI | Workflow added | `.github/workflows/ci.yml`: backend tests, frontend build, non-blocking audit; not run on GitHub until push |
-| Admission DB integrity | Pass | SHA-256 unchanged after API/UI/admin tests (`C06329AD8FBB3B8FCC87FAEEB16D5B9ECEA9E8DCB2A19E660B24824ED0ED0F05`) |
-| Real auth DB | v11 (migrated 2026-12-01) | 28 users, 1 admin, 108 interest items, 8 weight rows, 7 config keys; v11 added `agent_user_facts` + `chat_messages.status` with backup `auth.db.v10-backup-20261130173730810`; historical backups `auth.db.v6-backup-20261031130214132`, `auth.db.v7-backup-20261107113941850`, `auth.db.v8-backup-20261107165802902`, `auth.db.v9-backup-20261107175949592` (KI-24 covers the v1 backup) |
+| Admission DB integrity | Pass | SHA-256 unchanged after API/UI/admin tests (`C06329AD8FBB3B8FCC87FAEEB16D5B9ECEA9E8DCB2A19E660B24824ED0ED0F05`). The **only** deliberate write ever made to the live DB outside admin CRUD is the additive `program_admission_stats` table (192 rows, 2026-12-01, backup `learnpath-20261201-022849-*`, `quick_check=ok`); the 5 pre-existing tables kept their row counts |
+| Real auth DB | v12 (migrated 2026-12-01) | 28 users, 1 admin, 108 interest items, 8 weight rows, 7 config keys; v11 added `agent_user_facts` + `chat_messages.status` with backup `auth.db.v10-backup-20261130173730810`; v12 added `assessment_snapshots` + `snapshot_major_fits` with backup `auth.db.v11-backup-20261130192959967` (28 users intact after); historical backups `auth.db.v6-backup-20261031130214132`, `auth.db.v7-backup-20261107113941850`, `auth.db.v8-backup-20261107165802902`, `auth.db.v9-backup-20261107175949592` (KI-24 covers the v1 backup) |
 | AI provider | Switched 2026-11-23 | `backend/.env` → `https://motapis.com/v1`, `deepseek-v4-flash`; real `/chat/completions` tool round-trip OK |
 | AI agent upgrade | Pass 2026-12-01 | Detached runs + resume + self-learning: backend `npm test` 266/266, frontend `npm test` 22/22, `npm run build` pass; live E2E smoke 26/26 (client disconnected mid-run → answer saved `done`, resume stream replayed `done`, foreign attach 404, 2 facts learned, usage counted); real auth DB migrated v10→v11 with backup |
+| Admission stats + snapshots (P1/P2) | Pass 2026-12-01 | backend `npm test` **315/315**, `npm run test:db` **14/14**, frontend `npm test` **40/40**, `npm run build` pass. New tests: `admissionStats` unit 8, `snapshots` integration 18, `admissionStats` integration 14, `agentPrompt` 4, `agentTools` 12, frontend `admissionStats` 9 + `snapshotHelpers` 9. Live smoke (temp auth DB + real admission DB): `GET /api/tinh-hinh-tuyen-sinh?ma_truong=BKA` → 200 `available:true`, 72 programs × 2024/2025/2026, every `nv1Status=NO_DATA`, `labels.fulfillmentRate="Tỷ lệ thực hiện chỉ tiêu"`; `major_name=Khoa học máy tính` → `confidence=standard`, unknown name → `programs=[]`; `POST /api/snapshots` → 201 then 200 `unchanged`; `PUT /api/career/scores` → `snapshot.created=true`, identical re-save → `unchanged`, compare → `scoreChanges=1 status=added`; 401 anonymous, 400 bad `year`/`limit`/`source`/duplicate ids, 404 unknown/foreign mark. Real admission DB: only the additive `program_admission_stats` table added (192 rows), old tables unchanged, backup `learnpath-20261201-022849-*`; temp auth DB used for smoke and deleted |
 
 Important: the 281-block result is from a **temporary** database. The live DB still has 245 blocks until the user approves a rebuild and a backup is made.
 
@@ -92,7 +95,13 @@ Important: the 281-block result is from a **temporary** database. The live DB st
 | `backend/src/admin/` | `dataSchema`, `dataValidation`, `admissionWrite`, `userAdmin`, `routeUtils`, `errors` |
 | `backend/src/database/db.js` | Runtime admission DB loader; no schema creation; exports `DB_PATH`/`reloadDb` |
 | `backend/src/database/init.js` | Admission schema source of truth and importer |
-| `backend/src/routes/` | `auth`, `admin`, `adminAuth`, `adminUsers`, `adminData`, `adminOverview`, `adminAudit`, `adminSurvey`, `adminCareer`, `adminInterest`, `deAn`, `diemChuan`, `khoiThi`, `diemThi`, `career`, `interest`, `queryParams` |
+| `backend/src/routes/` | `auth`, `admin`, `adminAuth`, `adminUsers`, `adminData`, `adminOverview`, `adminAudit`, `adminSurvey`, `adminCareer`, `adminInterest`, `deAn`, `diemChuan`, `khoiThi`, `diemThi`, `career`, `interest`, `tinhHinhTuyenSinh`, `snapshots`, `queryParams` |
+| `backend/src/admission/` | `stats.js` (pure B/D/G/score-delta formulas), `store.js` (read-only `program_admission_stats` access + fixed `LABELS`) |
+| `backend/src/snapshot/` | `store.js` (capture/list/get/compare + content-hash dedupe), `hook.js` (`captureAfter` non-fatal capture used by routes) |
+| `backend/src/database/programStatsSchema.js` | Shared DDL for `program_admission_stats` (init + importer + tests) |
+| `backend/scripts/parse-school-stats-pdf.js` | HUST PDF → `data/tinh_hinh_tuyen_sinh/hust_tuyen_sinh_2024_2026.json` (192 rows) |
+| `backend/scripts/import-program-stats.js` | Import program stats; dry-run by default, `--apply` writes with backup + `quick_check` |
+| `plans/nang-cap-tuyen-sinh-va-agent-lich-su.md` | The approved upgrade plan (decisions D1–D12, phases F1–F6, progress log §6) |
 | `backend/src/interest/` | `content`, `scoring` (pure T1–T14), `interpretation`, `store`, `admin` |
 | `backend/src/career/` | `subjects` (block map), `examScores`, `match` (percentile/benchmark/fit/matrix/config), `recommendations` |
 | `backend/src/data/interest_instrument_v1.json` | 108-item instrument seed (60 RIASEC + 48 pairs) |

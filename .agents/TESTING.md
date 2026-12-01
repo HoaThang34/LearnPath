@@ -24,15 +24,15 @@ cd backend
 npm test
 ```
 
-Expected: **266/266 tests pass** with no leftover temp DB. The suite uses a temporary auth DB via `LEARNPATH_AUTH_DB_PATH` and a temporary admission fixture via `LEARNPATH_DB_PATH`; it does not open or write `backend/database/auth.db` or `backend/database/learnpath.db`. `M18` reads the real admission DB read-only when it is present and skips when it is absent. `careerGroupFit.test.js` (W1–W14 unit + G1 integration) covers the 12 group weights, the CNTT worked example, the explicit MBTI-profile gap, and the subject-priority L index. `careerConfigWrite.test.js` (U1–U10) and `careerGroupConfig.test.js` cover the admin write path against temporary JSON copies (`LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`); they never touch the real data files or `learnpath.db`.
+Expected: **315/315 tests pass** with no leftover temp DB. The suite uses a temporary auth DB via `LEARNPATH_AUTH_DB_PATH` and a temporary admission fixture via `LEARNPATH_DB_PATH`; it does not open or write `backend/database/auth.db` or `backend/database/learnpath.db`. `M18` reads the real admission DB read-only when it is present and skips when it is absent. `careerGroupFit.test.js` (W1–W14 unit + G1 integration) covers the 12 group weights, the CNTT worked example, the explicit MBTI-profile gap, and the subject-priority L index. `careerConfigWrite.test.js` (U1–U10) and `careerGroupConfig.test.js` cover the admin write path against temporary JSON copies (`LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`); they never touch the real data files or `learnpath.db`. The 2026-12-01 upgrade added `admissionStats` unit (8), `admissionStats` integration (14), `snapshots` integration (18), `agentPrompt` unit (4) and 4 snapshot-hook asserts inside `interest`.
 
 Test files:
 
 | Group | Files | Covers |
 |---|---|---|
-| Unit | `origin`, `password`, `rateLimit`, `session`, `validation`, `interestScoring`, `interestInstrument`, `rubricInvariants`, `careerMatch`, `careerGroupFit`, `careerConfigWrite`, `agentChatClient`, `agentLoop`, `agentMemory` | Origin checks, scrypt, rate-limit buckets, cookie parsing, username/password rules, T1–T14, 108-item contract, M-0 invariants, M1–M23, W1–W14, U1–U10 config validation/atomic writes/backups, agent client (AI C1–C9: JSON + SSE streaming + retry), agent loop, memory parsing (M1–M7) |
-| Integration | `auth`, `admin`, `adminData`, `adminCli`, `interest`, `adminInterest`, `careerRecommendations`, `careerGroupFit`, `careerGroupConfig`, `agentApi` | Register/login/forced change, admin auth/CSRF/session, user CRUD, admission CRUD, interest draft/submit/idempotency, admin import/activate/weights/stats/CSV, recommendation null reasons and per-user isolation, G1, admin group/priority writes + audit, agent status/consent/chat SSE + detached run after disconnect + resume replay + cancel + memory CRUD + user isolation |
-| DB | `authDb` | Schema v11 creation, persistence, migration v1/v2/v3/v6→v7/v7→v8/v8→v9/v9→v10/v10→v11, unsafe-path rejection, newer/incomplete schema rejection, instrument seed 60/48, `agent_user_facts` + `chat_messages.status` |
+| Unit | `origin`, `password`, `rateLimit`, `session`, `validation`, `interestScoring`, `interestInstrument`, `rubricInvariants`, `careerMatch`, `careerGroupFit`, `careerConfigWrite`, `agentChatClient`, `agentLoop`, `agentMemory`, `agentPrompt`, `agentTools`, `admissionStats` | Origin checks, scrypt, rate-limit buckets, cookie parsing, username/password rules, T1–T14, 108-item contract, M-0 invariants, M1–M23, W1–W14, U1–U10 config validation/atomic writes/backups, agent client (AI C1–C9: JSON + SSE streaming + retry), agent loop, memory parsing (M1–M7), agent system-prompt rules 1–13, agent tool registry (RBAC via `ctx.userId`, over-quota, `NO_DATA`), pure Q/N/B/D/G formulas + fixed labels |
+| Integration | `auth`, `admin`, `adminData`, `adminCli`, `interest`, `adminInterest`, `careerRecommendations`, `careerGroupFit`, `careerGroupConfig`, `agentApi`, `admissionStats`, `snapshots` | Register/login/forced change, admin auth/CSRF/session, user CRUD, admission CRUD, interest draft/submit/idempotency + snapshot capture hook, admin import/activate/weights/stats/CSV, recommendation null reasons and per-user isolation, G1, admin group/priority writes + audit, agent status/consent/chat SSE + detached run after disconnect + resume replay + cancel + memory CRUD + user isolation, `GET /api/tinh-hinh-tuyen-sinh` (`available:false`, 400s, `major_name` confidence, fixed labels), snapshot list/detail/compare/dedupe/404-owner + capture hooks |
+| DB | `authDb` | Schema v12 creation, persistence, migration v1/v2/v3/v6→v7/v7→v8/v8→v9/v9→v10/v10→v11/v11→v12, unsafe-path rejection, newer/incomplete schema rejection, instrument seed 60/48, `agent_user_facts` + `chat_messages.status`, `assessment_snapshots` + `snapshot_major_fits` |
 
 Individual groups:
 
@@ -330,6 +330,31 @@ Then, as a registered user with consent, verify:
 
 Current result: **26 checks passed** on 2026-12-01 with the real provider (2 facts learned: "Muốn học ở Hà Nội", "Thích máy tính"). Automated coverage lives in `backend/test/integration/agentApi.test.js` (detached/resume/cancel/memory) and `backend/test/unit/{agentChatClient,agentMemory}.test.js`.
 
+### 2.9 Admission stats + snapshot smoke (temporary auth DB, real admission DB read-only)
+
+Run with a **temporary** auth DB so the real `auth.db` is never written; the admission DB is only read:
+
+```powershell
+$env:LEARNPATH_AUTH_DB_PATH="$env:TEMP\learnpath-stats-smoke-auth.db"
+Remove-Item $env:LEARNPATH_AUTH_DB_PATH -Force -ErrorAction SilentlyContinue
+cd backend
+npm run dev          # http://localhost:3001
+```
+
+Then register a fresh user and verify (UTF-8 bodies need `charset=utf-8` or Vietnamese subjects are rejected):
+
+1. Anonymous `GET /api/tinh-hinh-tuyen-sinh?ma_truong=BKA` → `401`; anonymous `GET /api/snapshots` → `401`.
+2. Authenticated `GET /api/tinh-hinh-tuyen-sinh?ma_truong=BKA` → `200 { available: true }` with 72 programs, years `2024,2025,2026`, every `nv1Status = "NO_DATA"`, and `labels.fulfillmentRate = "Tỷ lệ thực hiện chỉ tiêu"` (never "độ hot").
+3. `GET /api/tinh-hinh-tuyen-sinh/meta` → 3 disclaimers (B ≠ "độ hot"; D thiếu → "Chưa có dữ liệu"; fit ratios ≠ "% đỗ").
+4. `major_name=Khoa học máy tính` → `match.confidence = "standard"`, 1 program; an unknown name → `programs: []` (never a 500).
+5. Invalid `year=abc` / `limit=0` → `400`.
+6. `POST /api/snapshots { source: "manual" }` → `201 { created: true }`; an immediate repeat → `200 { created: false, reason: "unchanged" }`; `source: "hacked"` → `400`.
+7. `PUT /api/career/scores` with a new score → `snapshot.created = true`; saving the same payload again → `reason: "unchanged"`; changing the score → a new mark.
+8. `GET /api/snapshots?limit=10` → newest-first `{ snapshots, total }`; `GET /api/snapshots/:id` → content + `majors`; `GET /api/snapshots/compare?first=&second=` → `summary.identical`/`scoreChanges` and `academic.scores[].status = added|changed|removed`; same id twice → `400`; a foreign/unknown id → `404`.
+9. `POST /api/interest/attempt/:id/submit` → response contains `snapshot: { created: true, reason: "captured" }` and a `source = interest_submit` row; re-submitting → `created: false, reason: "unchanged"` with no duplicate row.
+
+Current result: **29 checks passed** on 2026-12-01 (temp auth DB, real admission DB, real `PUT /api/career/scores` + interest submit). The temp auth DB and the dev server were removed afterwards. Automated coverage: `backend/test/integration/{admissionStats,snapshots,interest}.test.js` + `backend/test/unit/admissionStats.test.js`.
+
 ## 3. Frontend
 
 ### Career analysis MVP
@@ -345,7 +370,7 @@ Current result: **26 checks passed** on 2026-12-01 with the real provider (2 fac
 
 ```bash
 cd frontend
-npm test        # 7 tests: B1–B7
+npm test        # 40 tests: B1–B7 + admissionStats A1–A9 + snapshotHelpers S1–S9
 ```
 
 Expected:
@@ -354,6 +379,25 @@ Expected:
 - Incomplete pair (`D = null`) renders no marker and the text “Chưa đủ dữ liệu”.
 
 The backend sign is unchanged: `D = Σ(even items) − Σ(odd items)`, `D > 0` → first letter. Changing the frontend geometry must never be “fixed” by flipping the backend formula.
+
+### Admission stats + snapshot helpers (2026-12-01)
+
+`frontend/src/lib/admissionStats.js` and `frontend/src/lib/snapshotHelpers.js` are pure modules; components must not re-implement their rules.
+
+```bash
+cd frontend
+npm test        # A1–A9 (admissionStats), S1–S9 (snapshotHelpers)
+```
+
+Pinned invariants (do not "fix" them by relaxing a test):
+- **A1/A2**: `INDICATOR_LABELS.fulfillmentRate` is `Tỷ lệ thực hiện chỉ tiêu (B)`; no label contains "hot"; `formatPercent(null)`/`formatSigned(null)` → `Chưa có dữ liệu`, never `0`.
+- **A3**: `nv1Value` returns `null` whenever `nv1Status = 'NO_DATA'` even if a stray number is stored — D is never inferred.
+- **A4**: `fulfillmentRate = 103.13` stays `103.1 %` and is flagged `Vượt chỉ tiêu`.
+- **A5**: `yoyValue` keeps `reason` (`thieu_nam_truoc` / `thieu_nam_hien_tai`) so the UI can explain a null G.
+- **A7/A8**: `buildYearSeries` keeps every year ascending with `null` intact; `chartMax` never divides by zero on an all-null series.
+- **S4/S5**: `parseCompareParam` rejects non-distinct/non-positive ids; `buildCompareMessage` names both marks and says "không có thay đổi".
+- **S6**: `hollandAxes` reorders to the fixed RIASEC order and keeps missing sums `null`.
+- **S7/S8**: `mbtiPairRows` labels the 4 axes and marks `Đổi chiều`; `summaryChips` reports only what changed and `identical` → `Không có gì thay đổi`.
 
 ```bash
 cd frontend
@@ -364,16 +408,15 @@ npm run build
 Expected on the current working tree:
 
 ```text
-3,037 modules transformed
-dist/assets/InterestRunner-*.js    16.87 kB | gzip   6.01 kB
-dist/assets/InterestResult-*.js    36.01 kB | gzip  10.03 kB
-dist/assets/AdminPage-*.js        122.41 kB | gzip  30.96 kB
-dist/assets/index-*.js          1,249.10 kB | gzip 369.14 kB
-dist/assets/index-*.css            55.24 kB | gzip   9.50 kB
-built in ~5 s
+3,064 modules transformed
+dist/assets/SoSanhTienTrinh-*.js   17.49 kB | gzip   4.88 kB
+dist/assets/snapshotHelpers-*.js    2.75 kB | gzip   1.50 kB
+dist/assets/index-*.js            439.37 kB | gzip 115.19 kB
+dist/assets/index-*.css            94.05 kB | gzip  15.19 kB
+built in ~6 s
 ```
 
-Vite may still warn that the main JS chunk is > 500 kB. That warning is KI-11, not a build failure. `/admin` must stay in its own lazy chunk; if `AdminPage` is merged into the main chunk, the admin route was imported eagerly.
+Vite may still warn that the main JS chunk is > 500 kB. That warning is KI-11, not a build failure. `/admin` must stay in its own lazy chunk; if `AdminPage` is merged into the main chunk, the admin route was imported eagerly. `SoSanhTienTrinh` must stay lazy (it is imported with `React.lazy` in `App.jsx`).
 
 ### Manual UI checklist
 
@@ -412,6 +455,12 @@ A temporary headless Chrome E2E passed 16 checks in this session, but it is not 
 - [ ] Career analysis: search filters and pagination update results/count; admission methods are ordered/grouped without implying scores from different scales are comparable.
 - [ ] Career analysis: pin/target limits and removal work; admin rubric create/edit/delete and invalid weight validation work.
 - [ ] Intro video: autoplay with sound, muted fallback, skip, and unmute controls work.
+- [ ] Career drawer: opening a school/major shows the new “Tình hình tuyển sinh” panel under the fit card; the D3 chart draws bars (Q) + line (N) for 2024/2025/2026; a missing year value renders “Chưa có dữ liệu”, never a 0 bar.
+- [ ] Career drawer: the panel’s three disclaimers are visible (B ≠ “độ hot”, D thiếu → “Chưa có dữ liệu”, fit ≠ “% đỗ”); `match.confidence = partial` shows “Khớp tương ứng”.
+- [ ] `/so-sanh-tien-trinh`: with < 2 marks the empty state offers “Tạo mốc đầu tiên”; with ≥ 2 the two selects default to oldest/newest and Compare renders the diff tables + overlaid radar.
+- [ ] `/so-sanh-tien-trinh`: “Hỏi AI Agent” navigates to `/tro-ly-ai?compare=a,b`; the chat sends the prepared question **once** and the query string is cleared (a reload must not send it again).
+- [ ] Result page: the “Tiến trình của bạn” card links to `/so-sanh-tien-trinh`.
+- [ ] Re-saving identical career scores shows no new mark (reason `unchanged`); changing a score creates one.
 
 ### Admin UI checklist
 

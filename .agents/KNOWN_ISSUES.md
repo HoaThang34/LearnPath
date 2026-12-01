@@ -427,6 +427,33 @@ map, re-attaching when the user returns to that conversation (`GET /api/agent/ch
 supports it), and showing a "đang trả lời" badge in the sidebar. Needs a product decision on what the composer
 should accept while another run is active.
 
+## KI-28 — Rubric major name can match a different program than the drawer's score (Open)
+
+Observed 2026-12-01 while wiring `AdmissionStatsPanel` into the CareerMap drawer. Two independent name lookups
+serve the same card:
+
+- the fit/`entryScore` card resolves the rubric major name against `diem_chuan` / `edumind_rubrics.json`;
+- the new stats panel resolves the same name against `program_admission_stats` via
+  `findProgramByMajorName()` in `backend/src/admission/store.js`, which reports `confidence`
+  (`exact` → `standard` → `partial` → `null`).
+
+The pilot data proves the two can disagree: `major_name=Khoa học máy tính` returns `confidence = "standard"`
+(not `exact`), i.e. only the normalised `standard_major_name` matched, and the selected program's campus/round
+may differ from the `diem_chuan` row shown next to it. `partial` widens the gap further (substring match).
+
+**Impact**: the user may read a cutoff/N/Q for one program while the fit card quotes another program's
+`entryScore`. No number is invented — every value comes from its own table — but they can describe different
+programs on the same card.
+
+**Mitigation (already in place)**: the API reports `match.confidence` instead of pretending the match is
+exact, and the UI shows "Khớp tương ứng (tên gần đúng)" for `standard`/`partial`. B/D/G labels and
+`Chưa có dữ liệu` are unaffected.
+
+**Remediation (deferred)**: give both lookups one shared resolver keyed on a canonical major code
+(`standard_major_code`), or show the matched program name + campus explicitly in the panel header so the user
+can see which program each number belongs to. Needs a product decision on whether `diem_chuan` and
+`program_admission_stats` must be joined on `program_key`.
+
 ## Out of scope / not changed
 
 - The live admission DB was not rebuilt.

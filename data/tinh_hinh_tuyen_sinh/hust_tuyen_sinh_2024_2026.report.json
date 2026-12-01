@@ -1,0 +1,502 @@
+{
+  "flags": [
+    {
+      "type": "HEADER_REPEAT",
+      "line": 1499,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 1622,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 1755,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 1877,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2013,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2139,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2268,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2397,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2514,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2651,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2791,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2904,
+      "tokens": 37
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2986,
+      "tokens": 11
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 2999,
+      "tokens": 10
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3058,
+      "tokens": 11
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3071,
+      "tokens": 10
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3184,
+      "tokens": 11
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3197,
+      "tokens": 10
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3336,
+      "tokens": 11
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3354,
+      "tokens": 6
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3442,
+      "tokens": 39
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3517,
+      "tokens": 39
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3603,
+      "tokens": 39
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3686,
+      "tokens": 39
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3764,
+      "tokens": 39
+    },
+    {
+      "type": "HEADER_REPEAT",
+      "line": 3847,
+      "tokens": 39
+    },
+    {
+      "type": "MISSING_PROGRAM_NAME",
+      "code": "CHE11",
+      "line": 1578
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "CHE20",
+      "method": "XTTN",
+      "line": 2435
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "CHE20",
+      "method": "DGTD",
+      "line": 2435
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "CHE20",
+      "method": "THPT",
+      "line": 2435
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "ED5",
+      "method": "XTTN",
+      "line": 2445
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "ED5",
+      "method": "DGTD",
+      "line": 2445
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "ED5",
+      "method": "THPT",
+      "line": 2445
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "EME17",
+      "method": "XTTN",
+      "line": 2455
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "EME17",
+      "method": "DGTD",
+      "line": 2455
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "EME17",
+      "method": "THPT",
+      "line": 2455
+    },
+    {
+      "type": "SINGLE_CUTOFF",
+      "code": "FL3",
+      "method": "XTTN",
+      "count": 1,
+      "expected": 2,
+      "line": 2461
+    },
+    {
+      "type": "SINGLE_CUTOFF",
+      "code": "FL3",
+      "method": "DGTD",
+      "count": 1,
+      "expected": 2,
+      "line": 2461
+    },
+    {
+      "type": "SINGLE_CUTOFF",
+      "code": "FL3",
+      "method": "THPT",
+      "count": 1,
+      "expected": 2,
+      "line": 2461
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "FL4",
+      "method": "XTTN",
+      "line": 2479
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "FL4",
+      "method": "DGTD",
+      "line": 2479
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "FL4",
+      "method": "THPT",
+      "line": 2479
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "MIE22",
+      "method": "XTTN",
+      "line": 2489
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "MIE22",
+      "method": "DGTD",
+      "line": 2489
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "MIE22",
+      "year": null,
+      "method": "THPT",
+      "values": [
+        39
+      ],
+      "line": 2489
+    },
+    {
+      "type": "NO_CUTOFF_FOR_METHOD",
+      "code": "MIE22",
+      "method": "THPT",
+      "line": 2489
+    },
+    {
+      "type": "SECTION_SKIPPED",
+      "section": "10-ĐTTX",
+      "reason": "format_khac_khong_phu_hop_pilot_dai_hoc_chinh_quy"
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "BFE19",
+      "year": 2026,
+      "values": [
+        5
+      ],
+      "line": 189
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "EE1",
+      "year": 2026,
+      "values": [
+        6
+      ],
+      "line": 260
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "EM3",
+      "year": 2026,
+      "values": [
+        7
+      ],
+      "line": 340
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "ETE16",
+      "year": 2026,
+      "values": [
+        8
+      ],
+      "line": 413
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "FL1",
+      "year": 2026,
+      "values": [
+        9
+      ],
+      "line": 504
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "ITE15",
+      "year": 2026,
+      "values": [
+        10
+      ],
+      "line": 582
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "MEGU",
+      "year": 2026,
+      "values": [
+        11
+      ],
+      "line": 655
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "MS2",
+      "year": 2026,
+      "values": [
+        12
+      ],
+      "line": 730
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "TE1",
+      "year": 2026,
+      "values": [
+        13
+      ],
+      "line": 795
+    },
+    {
+      "type": "QUOTA_IN_METHOD_ROW",
+      "code": "TROYIT",
+      "year": 2026,
+      "values": [
+        68,
+        240,
+        14,
+        1,
+        4,
+        15,
+        2026,
+        16
+      ],
+      "line": 851
+    },
+    {
+      "type": "PROGRAM_NAME_RECOVERED",
+      "code": "CHE11",
+      "year": 2025
+    },
+    {
+      "type": "PROGRAM_NAME_RECOVERED",
+      "code": "CHE11",
+      "year": 2024
+    },
+    {
+      "type": "PROGRAM_NAME_RECOVERED",
+      "code": "ITE15",
+      "year": 2026
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "CHE20",
+      "year": 2025,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "CHE20",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "ED5",
+      "year": 2025,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "ED5",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "EME17",
+      "year": 2025,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "EME17",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "FL3",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "FL4",
+      "year": 2025,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "FL4",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "MIE22",
+      "year": 2025,
+      "round": "dai_hoc_chinh_quy"
+    },
+    {
+      "type": "EMPTY_ROW_DROPPED",
+      "code": "MIE22",
+      "year": 2024,
+      "round": "dai_hoc_chinh_quy"
+    }
+  ],
+  "sections": {
+    "sec13": {
+      "start": 1497,
+      "end": 2503,
+      "yearOrder": [
+        2025,
+        2024
+      ]
+    },
+    "sec10": {
+      "start": 2881,
+      "skipped": true
+    },
+    "bang1": {
+      "start": 156,
+      "end": 929,
+      "rows": 67
+    }
+  },
+  "totals": {
+    "dai_hoc_chinh_quy|2025": {
+      "programs": 63,
+      "quota": 10240,
+      "enrolled": 10395,
+      "withCutoff": 63
+    },
+    "dai_hoc_chinh_quy|2024": {
+      "programs": 62,
+      "quota": 10785,
+      "enrolled": 11048,
+      "withCutoff": 62
+    },
+    "dai_hoc_chinh_quy|2026": {
+      "programs": 67,
+      "quota": 9640,
+      "enrolled": 0,
+      "withCutoff": 0
+    }
+  },
+  "newProgramYears": {
+    "CHE20": 2026,
+    "ED5": 2026,
+    "EME17": 2026,
+    "FL4": 2026,
+    "MIE22": 2026
+  },
+  "flagCounts": {
+    "HEADER_REPEAT": 26,
+    "MISSING_PROGRAM_NAME": 1,
+    "NO_CUTOFF_FOR_METHOD": 15,
+    "SINGLE_CUTOFF": 3,
+    "QUOTA_IN_METHOD_ROW": 11,
+    "SECTION_SKIPPED": 1,
+    "PROGRAM_NAME_RECOVERED": 3,
+    "EMPTY_ROW_DROPPED": 11
+  }
+}

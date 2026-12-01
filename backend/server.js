@@ -13,6 +13,8 @@ const interestRoutes = require('./src/routes/interest');
 const agentRoutes = require('./src/routes/agent');
 const curriculumRoutes = require('./src/routes/curriculum');
 const careerSimulationRoutes = require('./src/routes/careerSimulation');
+const tinhHinhTuyenSinhRoutes = require('./src/routes/tinhHinhTuyenSinh');
+const snapshotRoutes = require('./src/routes/snapshots');
 const { getDb } = require('./src/database/db');
 const { getAuthDb, queryOne } = require('./src/auth/authDb');
 const { requireAuth, requirePasswordChanged } = require('./src/auth/session');
@@ -72,6 +74,8 @@ app.use('/api/interest', interestRoutes);
 app.use('/api/agent', agentRoutes);
 app.use('/api/chuong-trinh-hoc', requireAuth, requirePasswordChanged, curriculumRoutes);
 app.use('/api/mo-phong-nghe-nghiep', requireAuth, requirePasswordChanged, careerSimulationRoutes);
+app.use('/api/tinh-hinh-tuyen-sinh', requireAuth, requirePasswordChanged, tinhHinhTuyenSinhRoutes);
+app.use('/api/snapshots', requireAuth, requirePasswordChanged, snapshotRoutes);
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Không tìm thấy API.' });

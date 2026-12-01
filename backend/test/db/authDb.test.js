@@ -34,17 +34,17 @@ function cleanupPath(filePath) {
   fs.rmSync(filePath, { force: true });
 }
 
-test('initializes schema v11 in a new auth database', async () => {
+test('initializes schema v12 in a new auth database', async () => {
   await getAuthDb();
 
   assert.equal(fs.existsSync(AUTH_DB_PATH), true);
-  assert.equal(SCHEMA_VERSION, 11);
+  assert.equal(SCHEMA_VERSION, 12);
   assert.equal(queryOne('PRAGMA user_version').user_version, SCHEMA_VERSION);
 
   const tables = queryOne(
     "SELECT group_concat(name, ',') AS names FROM sqlite_master WHERE type = 'table'"
   ).names.split(',');
-  for (const table of ['users', 'sessions', 'admins', 'admin_sessions', 'admin_audit', 'user_profiles', 'survey_questions', 'academic_scores', 'career_selections', 'career_rubrics', 'career_rubric_subjects', 'interest_instruments', 'interest_items', 'interest_attempts', 'interest_responses', 'interest_results', 'interest_group_weights', 'interest_group_pairs', 'career_match_config', 'user_exam_scores', 'chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents', 'agent_user_facts', 'curriculums', 'career_simulations', 'user_simulation_logs']) {
+  for (const table of ['users', 'sessions', 'admins', 'admin_sessions', 'admin_audit', 'user_profiles', 'survey_questions', 'academic_scores', 'career_selections', 'career_rubrics', 'career_rubric_subjects', 'interest_instruments', 'interest_items', 'interest_attempts', 'interest_responses', 'interest_results', 'interest_group_weights', 'interest_group_pairs', 'career_match_config', 'user_exam_scores', 'chat_conversations', 'chat_messages', 'agent_usage', 'agent_consents', 'agent_user_facts', 'assessment_snapshots', 'snapshot_major_fits', 'curriculums', 'career_simulations', 'user_simulation_logs']) {
     assert.ok(tables.includes(table), `expected table ${table}`);
   }
 
@@ -958,6 +958,62 @@ test('migrates a v9 auth database to v10 with career simulation tables and keeps
     if (name.startsWith(`${prefix}.v9-backup-`)) EXTRA_FILES.push(path.join(directory, name));
   }
   assert.ok(EXTRA_FILES.some((file) => path.basename(file).startsWith(`${prefix}.v9-backup-`)));
+});
+
+test('migrates a v11 auth database to v12 with snapshot tables and keeps users', async () => {
+  const migrationPath = path.join(
+    os.tmpdir(),
+    `learnpath-auth-v11-${process.pid}-${Date.now()}.db`
+  );
+  EXTRA_FILES.push(migrationPath);
+
+  const createScript = `
+    process.env.LEARNPATH_AUTH_DB_PATH = ${JSON.stringify(migrationPath)};
+    require(${JSON.stringify(MODULE_PATH)}).getAuthDb()
+      .then(() => process.exit(0))
+      .catch((error) => { console.error(error.message); process.exit(3); });
+  `;
+  const created = spawnSync(process.execPath, ['-e', createScript], { encoding: 'utf8' });
+  assert.equal(created.status, 0, created.stderr);
+
+  const SQL = await initSqlJs();
+  const db = new SQL.Database(fs.readFileSync(migrationPath));
+  db.run(`
+    DROP TABLE snapshot_major_fits;
+    DROP TABLE assessment_snapshots;
+    PRAGMA user_version = 11;
+  `);
+  db.run(
+    `INSERT INTO users (username, username_lower, password_hash, created_at, status, updated_at)
+     VALUES ('KeepV11', 'keepv11', 'scrypt$test$hash', ?, 'active', ?)`,
+    [Date.now(), Date.now()]
+  );
+  fs.writeFileSync(migrationPath, Buffer.from(db.export()));
+  db.close();
+
+  const result = spawnSync(process.execPath, ['-e', createScript], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /backup created/i);
+
+  const migrated = new SQL.Database(fs.readFileSync(migrationPath));
+  try {
+    assert.equal(migrated.exec('PRAGMA user_version')[0].values[0][0], SCHEMA_VERSION);
+    const tables = migrated
+      .exec("SELECT name FROM sqlite_master WHERE type = 'table'")
+      .flatMap((r) => r.values.map((row) => row[0]));
+    assert.ok(tables.includes('assessment_snapshots'), 'expected migrated table assessment_snapshots');
+    assert.ok(tables.includes('snapshot_major_fits'), 'expected migrated table snapshot_major_fits');
+    assert.equal(migrated.exec("SELECT username FROM users WHERE username = 'KeepV11'").length, 1);
+  } finally {
+    migrated.close();
+  }
+
+  const directory = path.dirname(migrationPath);
+  const prefix = path.basename(migrationPath);
+  for (const name of fs.readdirSync(directory)) {
+    if (name.startsWith(`${prefix}.v11-backup-`)) EXTRA_FILES.push(path.join(directory, name));
+  }
+  assert.ok(EXTRA_FILES.some((file) => path.basename(file).startsWith(`${prefix}.v11-backup-`)));
 });
 
 after(() => {

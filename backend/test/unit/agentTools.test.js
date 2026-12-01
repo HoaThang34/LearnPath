@@ -30,6 +30,7 @@ const {
   executeTool,
   ToolInputError,
 } = require('../../src/agent/tools');
+const { captureSnapshot } = require('../../src/snapshot/store');
 
 const AUTH_DB = process.env.LEARNPATH_AUTH_DB_PATH;
 const MAIN_DB = process.env.LEARNPATH_DB_PATH;
@@ -72,6 +73,11 @@ async function setupMainDb() {
       toan REAL, van REAL, ly REAL, hoa REAL, sinh REAL, su REAL, dia REAL, tin_hoc REAL, ngoai_ngu REAL
     );
   `);
+  // The admission-stats table is additive; agentTools must see it too.
+  const { ensureProgramStatsSchema } = require('../../src/database/programStatsSchema');
+  ensureProgramStatsSchema(db);
+  const { resetTableCheckCache } = require('../../src/admission/store');
+  resetTableCheckCache();
 
   db.run("INSERT INTO khoi_thi (ma_khoi, mon_thi, so_truong) VALUES ('A00', 'Toán, Vật lí, Hóa học', 232)");
   db.run("INSERT INTO truong (ma_truong, ten_truong) VALUES ('BKA', 'Đại học Bách Khoa Hà Nội')");
@@ -82,6 +88,24 @@ async function setupMainDb() {
   db.run(
     `INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung)
      VALUES ('BKA', 'Đại học Bách Khoa Hà Nội', '# Đề án tuyển sinh BKA 2026\nChỉ tiêu tuyển sinh 8000 sinh viên.')`
+  );
+
+  // Admission-stats pilot rows for get_program_admission_context.
+  db.run(
+    `INSERT INTO program_admission_stats
+       (ma_truong, program_name, program_key, program_code, year, admission_round,
+        quota, enrolled_count, nv1_count, cutoff_score, cutoff_scale, cutoff_method,
+        fulfillment_rate, nv1_interest_ratio, yoy_enrollment_growth, yoy_growth_reason,
+        over_quota, is_new_program, data_status, source_type, source_name, imported_at)
+     VALUES
+       ('BKA', 'CNTT: Khoa học Máy tính', 'BKA|CNTT: Khoa học Máy tính', 'IT1', 2025,
+        'dai_hoc_chinh_quy', 300, 299, NULL, 29.19, 30, 'THPT',
+        99.67, NULL, -9.39, NULL, 0, 0, 'no_nv1_data',
+        'school_published', 'Thông tin tuyển sinh ĐH chính quy 2026 – ĐHBK Hà Nội', 1),
+       ('BKA', 'CNTT: Khoa học Máy tính', 'BKA|CNTT: Khoa học Máy tính', 'IT1', 2024,
+        'dai_hoc_chinh_quy', 320, 330, NULL, 28.53, 30, 'THPT',
+        103.13, NULL, NULL, 'thieu_nam_truoc', 1, 0, 'no_nv1_data',
+        'school_published', 'Thông tin tuyển sinh ĐH chính quy 2026 – ĐHBK Hà Nội', 1)`
   );
 
   // 5 candidate rows for ranking
@@ -224,6 +248,134 @@ test('get_de_an_excerpt safely retrieves text without evaluating instructions', 
   assert.equal(res.ok, true);
   assert.equal(res.data.maTruong, 'BKA');
   assert.ok(res.data.trichDoan.includes('DU_LIEU_DE_AN'));
+});
+
+test('get_program_admission_context reports B/D/G without inventing values', async () => {
+  const userId = createUser('test_adm_stats_user');
+
+  const res = await executeTool(
+    'get_program_admission_context',
+    { schoolCode: 'BKA', majorName: 'CNTT: Khoa học Máy tính' },
+    { userId }
+  );
+  assert.equal(res.ok, true, JSON.stringify(res.data));
+  assert.equal(res.data.coDuLieu, true);
+  assert.equal(res.data.doKhop, 'exact');
+  assert.equal(res.data.cacNam.length, 2);
+
+  const y2025 = res.data.cacNam.find((row) => row.nam === 2025);
+  assert.equal(y2025.tyLeThucHienChiTieuB, 99.67);
+  assert.equal(y2025.nv1_status, 'NO_DATA');
+  assert.equal(y2025.nv1InterestRatioD, null, 'D must never be derived from N or Q');
+  assert.equal(y2025.xuHuongNhapHocG, -9.39);
+
+  const y2024 = res.data.cacNam.find((row) => row.nam === 2024);
+  assert.equal(y2024.tyLeThucHienChiTieuB, 103.13, 'over-quota B stays visible');
+  assert.equal(y2024.vuotChiTieu, true);
+  assert.equal(y2024.xuHuongNhapHocG, null);
+  assert.equal(y2024.lyDoGNull, 'thieu_nam_truoc');
+
+  assert.ok(res.data.nhanChiTieu.includes('Tỷ lệ thực hiện chỉ tiêu'));
+  assert.ok(res.data.ghiChu.some((line) => line.includes('không phải độ hot')));
+  const table = res.artifacts.find((a) => a.type === 'table');
+  assert.ok(table, 'table artifact for the UI');
+  const dRow = table.rows.find((row) => row.nam === 2025);
+  assert.equal(dRow.nv1InterestRatioD, 'Chưa có dữ liệu');
+});
+
+test('get_program_admission_context handles unknown major and missing table', async () => {
+  const userId = createUser('test_adm_stats_missing');
+
+  const unknown = await executeTool(
+    'get_program_admission_context',
+    { schoolCode: 'BKA', majorName: 'Ngành Không Tồn Tại' },
+    { userId }
+  );
+  assert.equal(unknown.ok, true);
+  assert.equal(unknown.data.coDuLieu, false);
+  assert.equal(unknown.data.nv1_status, 'NO_DATA');
+
+  const noArgs = await executeTool('get_program_admission_context', {}, { userId });
+  assert.equal(noArgs.ok, false);
+  assert.match(noArgs.data.error, /schoolCode/);
+});
+
+test('get_user_snapshots lists and details marks for the owner only', async () => {
+  const userId = createUser('test_snap_user_a');
+  const otherId = createUser('test_snap_user_b');
+
+  const empty = await executeTool('get_user_snapshots', {}, { userId });
+  assert.equal(empty.ok, true);
+  assert.equal(empty.data.coDuLieu, false);
+  assert.ok(empty.artifacts.length > 0);
+
+  const first = await captureSnapshot(userId, 'manual');
+  assert.equal(first.created, true);
+  await saveAcademicScores(userId, [
+    { subject: 'Toán', term: 'Kỳ 1', classLevel: '12', scoreType: 'average', score: 8.5 },
+  ]);
+  const second = await captureSnapshot(userId, 'profile_update');
+  assert.equal(second.created, true);
+
+  const list = await executeTool('get_user_snapshots', {}, { userId });
+  assert.equal(list.ok, true);
+  assert.equal(list.data.coDuLieu, true);
+  assert.equal(list.data.tongSoMoc, 2);
+  assert.equal(list.data.danhSach.length, 2);
+  assert.ok(list.data.danhSach[0].maMoc > 0);
+
+  const detail = await executeTool('get_user_snapshots', { snapshotId: second.snapshotId }, { userId });
+  assert.equal(detail.ok, true);
+  assert.equal(detail.data.maMoc, second.snapshotId);
+  assert.ok(detail.data.diemHocBa.length > 0);
+
+  // Another user's mark must be invisible.
+  const foreign = await executeTool('get_user_snapshots', { snapshotId: first.snapshotId }, { userId: otherId });
+  assert.equal(foreign.ok, true);
+  assert.equal(foreign.data.coDuLieu, false);
+  const foreignList = await executeTool('get_user_snapshots', {}, { userId: otherId });
+  assert.equal(foreignList.data.coDuLieu, false);
+});
+
+test('compare_two_snapshots reports only real changes', async () => {
+  const userId = createUser('test_snap_cmp_user');
+  const otherId = createUser('test_snap_cmp_other');
+
+  await saveAcademicScores(userId, [
+    { subject: 'Toán', term: 'Kỳ 1', classLevel: '12', scoreType: 'average', score: 8 },
+  ]);
+  const a = await captureSnapshot(userId, 'manual');
+  await saveAcademicScores(userId, [
+    { subject: 'Toán', term: 'Kỳ 1', classLevel: '12', scoreType: 'average', score: 9 },
+  ]);
+  const b = await captureSnapshot(userId, 'profile_update');
+  assert.equal(a.created, true);
+  assert.equal(b.created, true);
+
+  const res = await executeTool('compare_two_snapshots', { first: a.snapshotId, second: b.snapshotId }, { userId });
+  assert.equal(res.ok, true, JSON.stringify(res.data));
+  assert.equal(res.data.coDuLieu, true);
+  assert.equal(res.data.tongKet.identical, false);
+  assert.equal(res.data.tongKet.scoreChanges, 1);
+  const change = res.data.diem.find((row) => row.subject === 'Toán');
+  assert.equal(change.before, 8);
+  assert.equal(change.after, 9);
+  assert.equal(change.delta, 1);
+  assert.ok(res.data.cacThayDoi.some((line) => line.includes('thay đổi điểm')));
+
+  // Same mark twice is rejected; foreign marks are invisible.
+  const same = await executeTool('compare_two_snapshots', { first: a.snapshotId, second: a.snapshotId }, { userId });
+  assert.equal(same.ok, false);
+  assert.match(same.data.error, /khác nhau/);
+  const foreign = await executeTool(
+    'compare_two_snapshots',
+    { first: a.snapshotId, second: b.snapshotId },
+    { userId: otherId }
+  );
+  assert.equal(foreign.ok, true);
+  assert.equal(foreign.data.coDuLieu, false);
+  const missingArg = await executeTool('compare_two_snapshots', { first: a.snapshotId }, { userId });
+  assert.equal(missingArg.ok, false);
 });
 
 test('tool input validation and error handling', async () => {

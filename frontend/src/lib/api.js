@@ -227,4 +227,15 @@ export const getCareerSimulationDetail = (majorCode) => api.get(`/mo-phong-nghe-
 export const submitSimulationRound = (majorCode, payload) => api.post(`/mo-phong-nghe-nghiep/${encodeURIComponent(majorCode)}/submit-round`, payload);
 export const saveSimulationLog = (majorCode, payload) => api.post(`/mo-phong-nghe-nghiep/${encodeURIComponent(majorCode)}/save-log`, payload);
 
+// Tinh hinh tuyen sinh (admission statistics: Q / N / B / D / G)
+export const getAdmissionStats = (params) => api.get('/tinh-hinh-tuyen-sinh', { params });
+export const getAdmissionStatsMeta = () => api.get('/tinh-hinh-tuyen-sinh/meta');
+
+// Snapshot lich su tien trinh (longitudinal marks)
+export const getSnapshots = (params) => api.get('/snapshots', params ? { params } : undefined);
+export const getSnapshotDetail = (snapshotId) => api.get(`/snapshots/${snapshotId}`);
+export const compareTwoSnapshots = (first, second) =>
+  api.get('/snapshots/compare', { params: { first, second } });
+export const createSnapshot = (payload) => api.post('/snapshots', payload || {});
+
 export default api;

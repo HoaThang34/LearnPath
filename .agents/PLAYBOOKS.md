@@ -238,4 +238,26 @@ Admin changes are L3 when they touch auth/session/CSRF, the auth DB schema, the 
 3. The JSON files stay the source of truth: `backend/src/data/career_group_weights.json` and `backend/src/data/career_subject_priorities.json`. Do not hand-edit them while the backend is running.
 4. Regenerating from `edumind_rubrics.json`: `node backend/scripts/derive-career-weights.js` is a dry run; `--write` applies. After an admin edit the file has `updatedAt`, so `--write` refuses until `--force` is passed. Prefer the admin UI, and re-check the 12 published triples after a regeneration.
 5. The MBTI comparison profile (`career_mbti_profile.json`) is active (`status: "xac_dinh"`, $c_k = 1.0, t_k = 1$ across 4 axes EI, SN, TF, JP) and editable in `/admin_career` → tab “Trọng số 12 khối” → Card “Hồ sơ đối chiếu 4 trục MBTI”. $M_m$ and $F_m$ evaluate to concrete values on a [0, 100] scale. Saves create backups, write atomically, invalidate cache, and log audit `admin.career.mbti_profile.update`.
-6. Verify: `cd backend && npm test` (212 tests; config-write tests use temp JSON copies via `LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_MBTI_PROFILE_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`), `cd frontend && npm test` (7 tests), `npm run build` (main chunk < 500 kB), then check `/admin_career` and `/phan-tich-nang-luc`. Never point write tests at the real data files or `learnpath.db`.
+6. Verify: `cd backend && npm test` (315 tests; config-write tests use temp JSON copies via `LEARNPATH_GROUP_WEIGHTS_PATH`, `LEARNPATH_SUBJECT_PRIORITIES_PATH`, `LEARNPATH_MBTI_PROFILE_PATH`, `LEARNPATH_CONFIG_BACKUP_DIR`), `cd frontend && npm test` (40 tests), `npm run build`, then check `/admin_career` and `/phan-tich-nang-luc`. Never point write tests at the real data files or `learnpath.db`.
+
+## 13. Extend admission statistics or longitudinal snapshots
+
+The 2026-12-01 upgrade added two read-only layers. Change them through every layer; never patch only one end.
+
+### Admission statistics (`program_admission_stats`)
+
+1. **Schema/ETL**: the DDL lives in `backend/src/database/programStatsSchema.js` (shared by `init.js`, `ensureProgramStatsSchema()` and the tests). Adding a column means updating that file, `backend/scripts/parse-school-stats-pdf.js`, `backend/scripts/import-program-stats.js`, the store `SELECT`s, and re-running the importer with `--apply` (backup → transaction → `quick_check` → atomic write → RAM reload). **Never** `npm run db:init` on the real DB.
+2. **Store**: `backend/src/admission/store.js` owns `getAdmissionStats`, `findProgramByMajorName`, `hasStatsTable`. A missing table must answer `available: false` (HTTP 200), never a 500.
+3. **Labels are fixed server-side** in `LABELS`: `fulfillmentRate = "Tỷ lệ thực hiện chỉ tiêu"` (never "độ hot"), `nv1InterestRatio = "Mức quan tâm NV1"`, `noData = "Chưa có dữ liệu"`. A null indicator stays `null`; `nv1Status = NO_DATA` is never derived from Q or N; fit ratios are never "% đỗ". Add/extend unit tests in `backend/test/unit/admissionStats.test.js` (A1–A9 live in `frontend/test/admissionStats.test.js` for the UI rules).
+4. **API/UI**: route `backend/src/routes/tinhHinhTuyenSinh.js`; client `getAdmissionStats`/`getAdmissionStatsMeta` in `frontend/src/lib/api.js`; pure formatting in `frontend/src/lib/admissionStats.js`; the D3 panel is `frontend/src/components/career/AdmissionStatsPanel.jsx` inside the CareerMap drawer. Formatting never lives in the component.
+5. **Agent**: `get_program_admission_context` in `backend/src/agent/tools.js` + rules 12/13 in `backend/src/agent/prompt.js`. Any new indicator needs a label there too, or the model will invent one.
+6. **Verify**: `cd backend && npm test`, `cd frontend && npm test`, `npm run build`, then the smoke in `TESTING.md` §2.9.
+
+### Longitudinal snapshots (`assessment_snapshots`, auth DB v12)
+
+1. **Capture** is `backend/src/snapshot/store.js`; hooks are `backend/src/snapshot/hook.js` (`captureAfter`) and are called from **routes**, not stores, so a failure never breaks the user's save (non-fatal, logged, surfaced as `snapshot: { created, reason }` in the response body).
+2. **`content_hash` covers user inputs only** (holland + mbti + academic + targets). Derived `snapshot_major_fits` are excluded on purpose — a rubric/config change must not duplicate history. If you add an input field, add it to the hash input *and* to `compareSnapshots`, plus a test proving an unchanged re-save returns `reason: 'unchanged'`.
+3. **New source**: extend the `source` allow-list in the route *and* in `SOURCE_LABELS` (`frontend/src/lib/snapshotHelpers.js`), or the UI shows the raw code.
+4. **Compare UI**: `frontend/src/pages/SoSanhTienTrinh.jsx` + `frontend/src/lib/snapshotHelpers.js` (tests S1–S9). The "Hỏi AI Agent" hand-off must stay one-shot: `parseValidate` rejects bad pairs, `TroLyAI.jsx` sends `buildCompareMessage(...)` once behind a ref guard and clears the query string.
+5. **Migrations are additive only** and auto-backup via `authDb.js`. Bumping the auth schema means updating `createSnapshotSchema`/the migration list, `backend/test/db/authDb.test.js`, `AGENTS.md`, `ARCHITECTURE.md` §5 and `PROJECT_CONTEXT.md`.
+6. **Verify**: `cd backend && npm test`, `npm run test:db`, `cd frontend && npm test`, `npm run build`, then `TESTING.md` §2.9.

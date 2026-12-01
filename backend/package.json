@@ -13,13 +13,18 @@
     "test:integration": "node --test \"test/integration/*.test.js\"",
     "test:db": "node --test \"test/db/*.test.js\""
   },
-  "keywords": ["education", "career-guidance", "university"],
+  "keywords": [
+    "education",
+    "career-guidance",
+    "university"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
+    "csv-parse": "^5.5.3",
     "express": "^4.18.2",
-    "sql.js": "^1.10.3",
-    "csv-parse": "^5.5.3"
+    "pdf-parse": "^1.1.1",
+    "sql.js": "^1.10.3"
   }
 }
