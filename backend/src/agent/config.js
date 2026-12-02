@@ -4,8 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const dns = require('node:dns');
 
-// The configured provider publishes AAAA records whose IPv6 path resets
-// Node's global fetch. Prefer IPv4 for outbound DNS lookups in this process.
+// The provider's IPv6 (AAAA) route previously reset Node's global fetch;
+// preferring IPv4 for outbound DNS lookups in this process is safe and kept.
 if (typeof dns.setDefaultResultOrder === 'function') {
   dns.setDefaultResultOrder('ipv4first');
 }
@@ -44,8 +44,8 @@ function intFromEnv(name, fallback, { min = 1, max = Number.MAX_SAFE_INTEGER } =
 
 function getAgentConfig() {
   const apiKey = (process.env.OLLAMA_API_KEY || '').trim();
-  const baseUrl = (process.env.OLLAMA_BASE_URL || 'https://motapis.com/v1').trim().replace(/\/+$/, '');
-  const model = (process.env.OLLAMA_MODEL || 'deepseek-v4-flash').trim();
+  const baseUrl = (process.env.OLLAMA_BASE_URL || 'https://api.taphoaai.info.vn/v1').trim().replace(/\/+$/, '');
+  const model = (process.env.OLLAMA_MODEL || 'claude-fable-5').trim();
   return {
     enabled: process.env.AGENT_ENABLED !== '0',
     configured: Boolean(apiKey && baseUrl && model),

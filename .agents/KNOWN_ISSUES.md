@@ -44,6 +44,7 @@ All fixes below are in the working tree only. Nothing has been committed or push
 | KI-28 | P2 | Career map | Rubric major name can resolve to a different program than the drawer's score | Open |
 | KI-29 | P2 | Simulation data | Simulation benchmarks quote `diem_chuan` rows that differ from the official HUST PDF for ME1/EM-E14/ET2 | Mitigated |
 | KI-30 | P1 | Simulation game | EE-E1 PID round: shipped `optimalPID` never stabilises, so the mentor hint loses | Fixed |
+| KI-31 | P2 | AI provider | New gateway (`api.taphoaai.info.vn`) returns malformed non-stream `tool_calls.arguments` (leading `{}`); the default streaming path is valid | Open |
 
 ## Data snapshot
 
@@ -519,6 +520,32 @@ its own win condition.
   preset from the seed JSON instead of hardcoding it.
 
 **Evidence**: backend suite 319/319 passing after the change.
+
+## KI-31 — New AI gateway returns malformed tool arguments in non-stream mode (Open)
+
+Observed 2026-12-02 while switching the agent provider to `https://api.taphoaai.info.vn/v1`
+(model `claude-fable-5`). Direct Node smoke tests against the real gateway (temporary scripts, not committed):
+
+| Request | HTTP | `tool_calls.arguments` |
+|---|---|---|
+| `stream: false` + `tools` (2 runs) | 200, `finish_reason=tool_calls` | `{}{"city": "Ha Noi"}` — `JSON.parse` fails ("Unexpected non-whitespace character after JSON at position 2") |
+| `stream: true` + `tools` (backend default) | 200, `text/event-stream`, `finish_reason=tool_calls` | `{"city":"Ha Noi"}` — parses OK |
+
+Also note: the model id `claude-fable-5.1` is listed by `GET /v1/models` but every `/v1/chat/completions`
+call answers `404 {"error":{"message":"Model \"claude-fable-5.1\" is not supported by any configured account in this group"}}`;
+`claude-fable-5` works.
+
+**Impact**: the default path (`AGENT_UPSTREAM_STREAM` unset → `stream: true`) is unaffected. The legacy
+single-shot request (`AGENT_UPSTREAM_STREAM=0`) and the "retry once without streaming" fallback after a 4xx
+would send the malformed string to `parseArguments` in `backend/src/agent/tools.js`, which raises
+`ToolInputError`; `executeTool` converts it into an `{ error }` tool result for the model, so the turn
+degrades (the model answers without the tool or retries) instead of crashing.
+
+**Mitigation (in place)**: streaming is the default; tool-argument parse failures are surfaced to the model
+as a Vietnamese error message and logged — never swallowed.
+
+**Remediation (deferred)**: either harden `parseArguments` (tolerate the gateway's `{}` prefix) or drop the
+non-stream fallback for this gateway. Needs user agreement because it changes agent behaviour.
 
 ## Out of scope / not changed
 
