@@ -133,12 +133,20 @@ test('career simulation API: list, detail, submit rounds and save log', async (t
   assert.equal(r2RightBody.isSuccess, true);
   assert.equal(r2RightBody.badge?.id, 'badge_logic_master');
 
-  // 5. Submit round 3 (PID Tuning)
+  // 5. Submit round 3 (PID Tuning) with the preset shipped in the seed, so a
+  //    seed change (e.g. the KI-30 EE-E1 fix) can never desync this test.
+  const eeSeed = JSON.parse(
+    fs.readFileSync(
+      path.join(__dirname, '../../src/data/simulations/tu_dong_hoa.json'),
+      'utf8'
+    )
+  );
+  const eePid = eeSeed.gameRounds.find((round) => round.type === 'pid_tuning');
   const round3Right = await request('/api/mo-phong-nghe-nghiep/EE-E1/submit-round', {
     method: 'POST',
     json: {
       roundId: 3,
-      submission: { kp: 60, ki: 30, kd: 45 },
+      submission: { ...eePid.optimalPID },
     },
   });
   assert.equal(round3Right.status, 200);

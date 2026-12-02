@@ -17,6 +17,16 @@ import { Card, CardContent } from '@/components/ui/card'
 import { factoryAudio } from './FactoryAudio'
 
 export default function CabinetTroubleshooter({ roundData, onComplete, onDowntimeTick }) {
+  // Optional per-major copy block. Every value falls back to the original
+  // automation wording so an existing script keeps rendering exactly as before.
+  const ui = roundData?.ui || {}
+  const inputNames =
+    Array.isArray(ui.inputs) && ui.inputs.length > 0
+      ? ui.inputs
+      : ['I0.0', 'I0.1', 'I0.2', 'I0.3', 'I0.4', 'I0.5', 'I0.6', 'I0.7']
+  const targetInput = ui.targetInput || 'I0.3'
+  const targetIndex = inputNames.indexOf(targetInput)
+
   const [doorOpen, setDoorOpen] = useState(false)
   const [activeTool, setActiveTool] = useState(null) // 'vom' | 'inspect' | null
   const [vomMeasured, setVomMeasured] = useState(false)
@@ -93,6 +103,12 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
         downtimeSaved: Math.max(0, 15000000 - downtimeCost),
         badge: roundData.badgeAwarded,
         linkedCourse: roundData.linkedCourse,
+        submission: {
+          stepId: (roundData.interactiveSteps || []).find(
+            (step) => Array.isArray(step.options) && step.options.some((item) => item.id === opt.id)
+          )?.stepId,
+          selectedOptionId: opt.id,
+        },
       })
     } else {
       factoryAudio.playError()
@@ -130,8 +146,8 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
             <div>
               <h4 className="font-bold text-base">
                 {isResolved
-                  ? 'SỰ CỐ ĐÃ KHẮC PHỤC THÀNH CÔNG!'
-                  : 'BÁO ĐỘNG ĐỎ: DÂY CHUYỀN ĐÓNG NẮP DỪNG ĐỘT NGỘT!'}
+                  ? ui.bannerResolved || 'SỰ CỐ ĐÃ KHẮC PHỤC THÀNH CÔNG!'
+                  : ui.bannerUnresolved || 'BÁO ĐỘNG ĐỎ: DÂY CHUYỀN ĐÓNG NẮP DỪNG ĐỘT NGỘT!'}
               </h4>
               <p className="text-xs text-slate-300">{roundData?.faultStory}</p>
             </div>
@@ -162,11 +178,13 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
           <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping" />
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-                Tủ Điều Khiển Trung Tâm PLC-CP01
-              </span>
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                  {ui.cabinetTitle || 'Tủ Điều Khiển Trung Tâm PLC-CP01'}
+                </span>
             </div>
-            <span className="text-[10px] font-mono text-slate-500">24VDC / 3-PHASE 380V</span>
+            <span className="text-[10px] font-mono text-slate-500">
+              {ui.cabinetMeta || '24VDC / 3-PHASE 380V'}
+            </span>
           </div>
 
           {!doorOpen ? (
@@ -176,16 +194,19 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
                 <Wrench className="h-8 w-8 text-amber-400" />
               </div>
               <div className="text-center space-y-1">
-                <h5 className="text-sm font-semibold text-slate-200">Cửa tủ điện đang đóng khóa an toàn</h5>
+                <h5 className="text-sm font-semibold text-slate-200">
+                  {ui.doorTitle || 'Cửa tủ điện đang đóng khóa an toàn'}
+                </h5>
                 <p className="text-xs text-slate-400 max-w-sm">
-                  Là kỹ sư trực ca, bước đầu tiên hãy mở khóa tủ để tiếp cận bộ não điều khiển PLC.
+                  {ui.doorHint ||
+                    'Là kỹ sư trực ca, bước đầu tiên hãy mở khóa tủ để tiếp cận bộ não điều khiển PLC.'}
                 </p>
               </div>
               <Button
                 onClick={handleOpenDoor}
                 className="bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs shadow-lg gap-2"
               >
-                <Wrench className="h-4 w-4" /> Mở khóa cánh tủ điện
+                <Wrench className="h-4 w-4" /> {ui.doorButton || 'Mở khóa cánh tủ điện'}
               </Button>
             </div>
           ) : (
@@ -202,21 +223,27 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px] font-bold text-slate-200 mb-1">
-                    <span>Nguồn SITOP 24V</span>
+                    <span>{ui.powerLabel || 'Nguồn SITOP 24V'}</span>
                     <Zap className="h-3.5 w-3.5 text-yellow-400" />
                   </div>
-                  <div className="text-[10px] text-slate-400">Bấm để dùng que đo VOM</div>
+                  <div className="text-[10px] text-slate-400">
+                    {ui.powerHint || 'Bấm để dùng que đo VOM'}
+                  </div>
                   {vomMeasured && (
                     <div className="mt-2 rounded bg-black px-2 py-1 font-mono text-xs font-bold text-emerald-400 border border-emerald-900">
-                      VOM: 24.2 VDC (OK)
+                      {ui.powerResult || 'VOM: 24.2 VDC (OK)'}
                     </div>
                   )}
                 </div>
 
                 <div className="col-span-7 p-2.5 rounded border border-slate-700 bg-slate-800/80 flex items-center justify-between">
                   <div>
-                    <span className="block text-[11px] font-bold text-slate-200">Dãy Rơ le OMRON</span>
-                    <span className="text-[10px] text-slate-400">Cuộn hút 24VDC đóng cắt</span>
+                    <span className="block text-[11px] font-bold text-slate-200">
+                      {ui.relayLabel || 'Dãy Rơ le OMRON'}
+                    </span>
+                    <span className="text-[10px] text-slate-400">
+                      {ui.relaySub || 'Cuộn hút 24VDC đóng cắt'}
+                    </span>
                   </div>
                   <div className="flex gap-1">
                     {[1, 2, 3, 4].map((i) => (
@@ -243,9 +270,11 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-bold text-white bg-indigo-700 px-2 py-0.5 rounded">
-                      SIEMENS
+                      {ui.controllerBrand || 'SIEMENS'}
                     </span>
-                    <span className="text-xs font-bold text-slate-200">SIMATIC S7-1200 (CPU 1214C)</span>
+                    <span className="text-xs font-bold text-slate-200">
+                      {ui.controllerModel || 'SIMATIC S7-1200 (CPU 1214C)'}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span
@@ -254,7 +283,9 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
                       }`}
                     />
                     <span className="text-[10px] font-mono font-bold text-slate-300">
-                      {isResolved ? 'RUN' : 'FAULT / ERROR'}
+                      {isResolved
+                        ? ui.statusRun || 'RUN'
+                        : ui.statusFault || 'FAULT / ERROR'}
                     </span>
                   </div>
                 </div>
@@ -262,33 +293,35 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
                 {/* Digital Inputs LED Indicators */}
                 <div className="space-y-1.5">
                   <span className="block text-[10px] font-mono text-slate-400">
-                    Trạng thái ngõ vào số (Digital Inputs %I0.0 - %I0.7):
+                    {ui.inputsTitle || 'Trạng thái ngõ vào số (Digital Inputs %I0.0 - %I0.7):'}
                   </span>
-                  <div className="grid grid-cols-8 gap-1.5">
-                    {['I0.0', 'I0.1', 'I0.2', 'I0.3', 'I0.4', 'I0.5', 'I0.6', 'I0.7'].map(
-                      (name, idx) => {
-                        const isTarget = name === 'I0.3'
-                        const isLit = isResolved ? true : idx !== 3
-                        return (
-                          <div
-                            key={name}
-                            className={`rounded p-1.5 text-center border font-mono text-[9px] ${
-                              isTarget && !isResolved
-                                ? 'border-red-500/80 bg-red-950/60 text-red-300 ring-2 ring-red-500/50'
-                                : isLit
-                                ? 'border-emerald-600 bg-emerald-950/40 text-emerald-300'
-                                : 'border-slate-800 bg-slate-950 text-slate-600'
-                            }`}
-                          >
-                            <span className="block font-bold">{name}</span>
-                            <span className="text-[8px]">{isLit ? 'ON' : 'OFF'}</span>
-                          </div>
-                        )
-                      }
-                    )}
+                  <div
+                    className="grid gap-1.5"
+                    style={{ gridTemplateColumns: `repeat(${inputNames.length}, minmax(0, 1fr))` }}
+                  >
+                    {inputNames.map((name, idx) => {
+                      const isTarget = name === targetInput
+                      const isLit = isResolved ? true : idx !== targetIndex
+                      return (
+                        <div
+                          key={name}
+                          className={`rounded p-1.5 text-center border font-mono text-[9px] ${
+                            isTarget && !isResolved
+                              ? 'border-red-500/80 bg-red-950/60 text-red-300 ring-2 ring-red-500/50'
+                              : isLit
+                              ? 'border-emerald-600 bg-emerald-950/40 text-emerald-300'
+                              : 'border-slate-800 bg-slate-950 text-slate-600'
+                          }`}
+                        >
+                          <span className="block font-bold">{name}</span>
+                          <span className="text-[8px]">{isLit ? 'ON' : 'OFF'}</span>
+                        </div>
+                      )
+                    })}
                   </div>
                   <div className="text-[10px] text-slate-400 mt-1">
-                    👉 <strong className="text-amber-300">%I0.3</strong>: Tín hiệu Cảm biến quang định vị chai
+                    👉 <strong className="text-amber-300">{ui.inputPrefix ?? '%'}{targetInput}</strong>{' '}
+                    {ui.targetInputNote || ': Tín hiệu Cảm biến quang định vị chai'}
                   </div>
                 </div>
               </div>
@@ -296,8 +329,15 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
               {/* Status diagnosis prompt */}
               {plcInspected && (
                 <div className="p-3 rounded-lg bg-indigo-950/50 border border-indigo-700/50 text-xs text-indigo-200">
-                  💡 <strong>Kết quả chẩn đoán:</strong> Đèn ngõ vào <code>%I0.3</code> TẮT ngúm dù chai nước
-                  đang nằm ngay trạm đóng nắp! Cảm biến quang đang không gửi tín hiệu về cho PLC.
+                  {ui.diagnosis ? (
+                    ui.diagnosis
+                  ) : (
+                    <>
+                      💡 <strong>Kết quả chẩn đoán:</strong> Đèn ngõ vào <code>%I0.3</code> TẮT ngúm dù
+                      chai nước đang nằm ngay trạm đóng nắp! Cảm biến quang đang không gửi tín hiệu về cho
+                      PLC.
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -310,21 +350,27 @@ export default function CabinetTroubleshooter({ roundData, onComplete, onDowntim
             <CardContent className="p-5 space-y-4">
               <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
                 <Wrench className="h-4 w-4 text-amber-400" />
-                <h4 className="font-bold text-sm text-slate-200">Quyết định khắc phục của Kỹ sư</h4>
+                <h4 className="font-bold text-sm text-slate-200">
+                  {ui.panelTitle || 'Quyết định khắc phục của Kỹ sư'}
+                </h4>
               </div>
 
               {!doorOpen ? (
                 <p className="text-xs text-slate-400 italic">
-                  Vui lòng bấm nút mở cửa tủ điện bên cạnh để bắt đầu thao tác chẩn đoán.
+                  {ui.panelLocked ||
+                    'Vui lòng bấm nút mở cửa tủ điện bên cạnh để bắt đầu thao tác chẩn đoán.'}
                 </p>
               ) : (
                 <div className="space-y-3">
                   <p className="text-xs text-slate-300">
-                    Sau khi soi đèn và đo kiểm, bạn đưa ra phương án xử lý nào để dây chuyền chạy lại an toàn?
+                    {ui.panelPrompt ||
+                      'Sau khi soi đèn và đo kiểm, bạn đưa ra phương án xử lý nào để dây chuyền chạy lại an toàn?'}
                   </p>
 
                   <div className="space-y-2">
-                    {roundData?.interactiveSteps?.[2]?.options?.map((opt) => (
+                    {(roundData?.interactiveSteps || [])
+                      .find((step) => Array.isArray(step.options) && step.options.length > 0)
+                      ?.options?.map((opt) => (
                       <button
                         key={opt.id}
                         disabled={isResolved}

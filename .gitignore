@@ -44,5 +44,7 @@ backend/database/*.db
 # Auth DB migration backups contain real password hashes; never commit them
 backend/database/*.db.v*-backup-*
 backend/database/*.pre-m0-*
+# seed-career-simulations.js --apply backups (same content as above)
+backend/database/*.db.seed-backup-*
 backend/database/backups/
 backend/src/data/*.before-m0-*

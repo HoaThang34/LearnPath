@@ -447,6 +447,21 @@ Scoring lives in `backend/src/interest/scoring.js` (pure): `scoreAttempt({ instr
 
 `POST /attempt/:id/submit` also runs the **snapshot capture hook** (`backend/src/snapshot/hook.js` → `captureSnapshot(user, 'interest_submit')`) and appends `{ snapshot: { created, reason, snapshotId? } }` to the response. The hook is non-fatal: a capture failure is logged and returned as `reason:'error'` without failing the already-committed submit. The same hook runs on `PUT /api/career/scores` and `PUT /api/career/exam-scores` with `source='profile_update'`; re-saving identical input returns `created:false, reason:'unchanged'`.
 
+### Career simulation API (`/api/mo-phong-nghe-nghiep/*`)
+
+Gamified "ngày làm việc thật" simulations. Mounted in `server.js` behind `requireAuth` + `requirePasswordChanged`. Data source: `career_simulations` rows seeded from `backend/src/data/simulations/*.json` (see `backend/scripts/seed-career-simulations.js`); five majors are playable (EE-E1, IT-SE, ME-ROBOT, LOG-01, BME-01), and majors without a seed row are returned as `UPCOMING_SIMULATIONS_PLACEHOLDERS` ("Sắp ra mắt") filtered by `majorCode` so a seeded major is never also a placeholder.
+
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/` | Playable cards + progress: `{ simulations[], placeholders[], userProgress }` |
+| GET | `/:majorCode` | Full brief (`overview`, `dayInLife`, `gameRounds`, `realityCheck`, `riasec`, `admissionReference`) |
+| POST | `/:majorCode/submit-round` | `{ roundId, submission }` → `evaluateRound()`; `400` when the round `type` is not one of the three engines, `400` for an unknown major/round |
+| POST | `/:majorCode/save-log` | Persist the user's play log |
+
+Three engines only — `troubleshooting` (CabinetTroubleshooter), `logic_sequencer` (LogicRunner), `pid_tuning` (PidTuningLab) — selected by `gameRounds[].type`; copy/theming comes from the round's `ui` block, never hardcoded per major. PID stability tolerance defaults to **35** when `ui.tolerance` is absent. `overview.showFactory3d` renders `Factory3DCanvas` (currently EE-E1 only). `admissionReference.note` (source disclosure) is rendered by `CareerRadarReport` in both the brief and the report.
+
+Evaluation: `backend/src/routes/careerSimulation.js` (`evaluateRound`); store: `backend/src/careerSimulation/simulationStore.js`. Guard test: `backend/test/integration/careerSimulationSeeds.test.js` — structure, real admission numbers, real `linkedCourse` rows for BME-01, and a PID physics harness proving each shipped preset wins (clean + disturbed) while the untouched default sliders lose.
+
 ### Tinh hinh tuyen sinh API (`GET /api/tinh-hinh-tuyen-sinh`)
 
 Read-only statistics over `program_admission_stats` (see §5). Requires `requireAuth` + `requirePasswordChanged`; `401` otherwise.

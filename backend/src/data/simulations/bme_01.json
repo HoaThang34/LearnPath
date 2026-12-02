@@ -1,0 +1,317 @@
+{
+  "majorCode": "BME-01",
+  "majorName": "Kỹ thuật Y sinh & Thiết bị Y tế",
+  "industryCluster": "Y Dược & Kỹ thuật",
+  "badgeTitle": "Kỹ sư Thiết bị Cứu Sinh",
+  "overview": {
+    "title": "Kỹ thuật Y sinh & Thiết bị Y tế là gì?",
+    "description": "Ngành dùng kiến thức điện - điện tử, xử lý tín hiệu và công nghệ sinh học để tạo ra và vận hành thiết bị y tế: máy thở, máymonitoring bệnh nhân, máy chụp cộng hưởng từ, thiết bị xét nghiệm. Kỹ sư y sinh là cầu nối giữa bác sĩ và cỗ máy: thiết bị phải chạy chính xác, an toàn và luôn sẵn sàng cứu người.",
+    "roles": [
+      {
+        "title": "Kỹ sư Bảo trì & Vận hành Thiết bị Y tế (Clinical Engineer)",
+        "description": "Bảo trì định kỳ, sửa chữa và hiệu chuẩn thiết bị y tế tại bệnh viện; đảm bảo máy thở, monitor, máy xét nghiệm luôn hoạt động chính xác.",
+        "skills": ["Hiệu chuẩn thiết bị", "An toàn điện y tế", "Sửa chữa bo mạch", "Quy trình bảo trì ISO"]
+      },
+      {
+        "title": "Kỹ sư Phát triển Thiết bị Y tế (R&D)",
+        "description": "Thiết kế bo mạch và firmware cho thiết bị y tế, viết phần mềm thu nhận tín hiệu sinh lý và đưa sản phẩm qua các vòng thử nghiệm lâm sàng.",
+        "skills": ["Vi điều khiển & C nhúng", "Xử lý tín hiệu sinh lý", "Tiêu chuẩn IEC 62304", "Thiết kế điện tử y tế"]
+      },
+      {
+        "title": "Kỹ sư Ứng dụng Chẩn đoán Hình ảnh",
+        "description": "Cài đặt, hiệu chỉnh và đào tạo bác sĩ sử dụng máy chụp X-quang, CT, MRI; xử lý sự cố kỹ thuật ngay tại khoa khám bệnh.",
+        "skills": ["Vật lý y học hình ảnh", "Xử lý ảnh y tế", "Đào tạo người sử dụng", "Tiếng Anh chuyên ngành"]
+      },
+      {
+        "title": "Kỹ sư Chất lượng & Đăng ký thiết bị y tế",
+        "description": "Xây dựng hệ thống quản lý chất lượng theo ISO 13485, chuẩn bị hồ sơ kỹ thuật và làm việc với cơ quan quản lý khi đăng ký sản phẩm.",
+        "skills": ["ISO 13485", "Hồ sơ kỹ thuật thiết bị", "Kiểm soát thay đổi", "Đánh giá nhà cung cấp"]
+      }
+    ],
+    "salaryLadder": [
+      { "level": "Kỹ sư mới tốt nghiệp (0 - 1 năm)", "range": "11 - 16 triệu/tháng", "note": "Thực tập sinh hoặc kỹ sư bảo trì tại bệnh viện, công ty thiết bị" },
+      { "level": "Kỹ sư có kinh nghiệm (2 - 4 năm)", "range": "18 - 32 triệu/tháng", "note": "Phụ trách độc lập một khoa thiết bị hoặc tham gia dự án phát triển sản phẩm mới" },
+      { "level": "Trưởng bộ phận / Kỹ sư Giải pháp (5+ năm)", "range": "38 - 70+ triệu/tháng", "note": "Quản lý hệ thống thiết bị toàn viện hoặc chủ trì dự án R&D thiết bị y tế" }
+    ],
+    "topEmployers": [
+      "Công ty CP Thiết bị Y tế Vimedimex",
+      "Siemens Healthineers",
+      "Philips Việt Nam",
+      "DKSH Việt Nam (thiết bị y tế)",
+      "Olympus Việt Nam",
+      "Bệnh viện Bạch Mai (Khoa Kỹ thuật Y học)",
+      "Bệnh viện Chợ Rẫy (Khoa Chẩn đoán Hình ảnh)"
+    ],
+    "estimatedMinutes": 7,
+    "radarAxes": [
+      { "key": "precision", "label": "Tính Chính xác", "value": 93 },
+      { "key": "electronics", "label": "Tư duy Điện tử", "value": 88 },
+      { "key": "responsibility", "label": "Trách nhiệm Cứu người", "value": 95 },
+      { "key": "biomedical", "label": "Hiểu Biomedical", "value": 85 },
+      { "key": "calm", "label": "Bình tĩnh Khi Báo động", "value": 87 }
+    ],
+    "reportHeadline": "Chúc mừng bạn đã hoàn thành ca trực Kỹ thuật Y sinh!",
+    "reportSummary": "Ba tình huống bạn vừa qua chính là công việc của kỹ sư thiết bị y tế: xử lý báo động của máy thở, tuân thủ quy trình nghiệm thu an toàn và giữ ổn định nguồn điện dự phòng cho phòng mổ."
+  },
+  "dayInLife": [
+    {
+      "time": "07:30 - 08:00",
+      "title": "Nhận ca trực & kiểm tra nhật ký báo động đêm",
+      "detail": "Đọc nhật ký của máy thở, monitor và máy xét nghiệm trong đêm; lọc ra các cảnh báo lặp lại cần xử lý trong ngày.",
+      "tools": ["Phần mềm theo dõi thiết bị", "Sổ bàn giao ca", "Trà sáng ☕"],
+      "stressLevel": 25
+    },
+    {
+      "time": "08:00 - 09:30",
+      "title": "Bảo trì định kỳ máy thở khu hồi sức",
+      "detail": "Kiểm tra lưu lượng khí, hiệu chuẩn cảm biến áp suất và thay màng lọc theo lịch bảo trì, ký phiếu nghiệm thu cho từng máy.",
+      "tools": ["Máy phân tích dòng khí", "Bộ hiệu chuẩn áp suất", "Phiếu bảo trì"],
+      "stressLevel": 40
+    },
+    {
+      "time": "09:30 - 11:00",
+      "title": "Họp với bác sĩ về tính năng mới của monitor",
+      "detail": "Bác sĩ đề nghị ngưỡng cảnh báo riêng cho khoa nhi, cùng nhau thử nghiệm trên máy mẫu và ghi lại phản hồi để gửi về hãng.",
+      "tools": ["Máy monitor mẫu", "Bảng ngưỡng cảnh báo", "Biên bản họp"],
+      "stressLevel": 30
+    },
+    {
+      "time": "13:30 - 15:00",
+      "title": "BÁO ĐỘNG: Máy thở báo lỗi cảm biến lưu lượng",
+      "detail": "Chuông báo động vang trong khu hồi sức. Vào kiểm tra tủ điều khiển, đo nguồn, đọc đèn cảm biến và xử lý đầu dò bị bám bụi đúng quy trình vô trùng.",
+      "tools": ["Đồng hồ vạn năng", "Bộ dụng cụ vô trùng", "Sơ đồ điện máy thở"],
+      "stressLevel": 95
+    },
+    {
+      "time": "15:00 - 16:30",
+      "title": "Nghiệm thu thiết bị mới nhận về kho",
+      "detail": "Chạy quy trình tự kiểm tra an toàn điện, đo điện trở vỏ về đất, dán tem nghiệm thu và cập nhật tài sản vào sổ thiết bị.",
+      "tools": ["Máy đo điện trở cách điện", "Phiếu nghiệm thu", "Tem kiểm định"],
+      "stressLevel": 45
+    },
+    {
+      "time": "16:30 - 17:30",
+      "title": "Bàn giao ca & lưu hồ sơ hiệu chuẩn",
+      "detail": "Sao lưu toàn bộ phiếu bảo trì, ghi rõ máy nào đang chờ linh kiện thay thế và bàn giao cho kỹ sư trực đêm.",
+      "tools": ["Hồ sơ kỹ thuật số", "Nhật ký ca trực"],
+      "stressLevel": 15
+    }
+  ],
+  "gameRounds": [
+    {
+      "roundId": 1,
+      "type": "troubleshooting",
+      "title": "Vòng 1: Báo động máy thở - Bắt bệnh cảm biến lưu lượng khí",
+      "description": "Máy thở tại khu hồi sức phát cảnh báo luồng khí bất thường, bác sĩ đang cần chuyển bệnh nhân sang máy dự phòng. Mỗi phút chậm trễ đều đe dọa sức khỏe bệnh nhân. Hãy mở tủ điều khiển, kiểm tra nguồn và đọc đèn cảm biến, rồi chọn cách xử lý an toàn và nhanh nhất!",
+      "downtimeCostPerSecond": 0,
+      "timeLimitSeconds": 90,
+      "faultStory": "Màn hình máy thở báo: 'LOW FLOW ALARM - CẢM BIẾN LƯU LƯỢNG KHÔNG CÓ TÍN HIỆU'. Chuông báo động kêu liên tục tại giường bệnh.",
+      "ui": {
+        "bannerUnresolved": "BÁO ĐỘNG: MÁY THỞ BÁO LỖI CẢM BIẾN LƯU LƯỢNG!",
+        "bannerResolved": "MÁY THỞ ĐÃ PHỤC HỒI - LUỒNG KHÍ ỔN ĐỊNH!",
+        "cabinetTitle": "Tủ Điều Khiển Máy Thở Intensive Care VC-12",
+        "cabinetMeta": "220V + Pin dự phòng / Khí y tế trung tâm",
+        "doorTitle": "Cửa tủ máy thở đang khóa an toàn",
+        "doorHint": "Bấm mở để kiểm tra nguồn cấp và dàn đèn cảm biến của máy.",
+        "doorButton": "Mở khóa cửa tủ",
+        "powerLabel": "Nguồn chính 220V",
+        "powerHint": "Bấm để dùng que đo VOM",
+        "powerResult": "VOM: 221.0 VAC (OK)",
+        "relayLabel": "Rơ le van khí O2 / N2O",
+        "relaySub": "Khớp điện từ 24VDC",
+        "controllerBrand": "DRÄGER",
+        "controllerModel": "Evita V500 (VC-12)",
+        "statusRun": "VENT",
+        "statusFault": "ALARM / SENSOR",
+        "inputsTitle": "Trạng thái đèn LED cảm biến (S1 - S8):",
+        "inputs": ["PWR", "O2", "FLOW", "PRESS", "SENSE", "NET", "FAN", "BAT"],
+        "inputPrefix": "",
+        "targetInput": "FLOW",
+        "targetInputNote": ": Cảm biến lưu lượng khí (flow sensor) không có tín hiệu",
+        "diagnosis": "💡 Kết quả chẩn đoán: Đèn FLOW tắt dù luồng khí vẫn thoát ra ngoài — đầu dò cảm biến lưu lượng bị bám bụi mịn nên máy đang dùng giá trị đo sai, báo động thấp lưu lượng.",
+        "panelTitle": "Quyết định khắc phục của Kỹ sư Y sinh",
+        "panelLocked": "Hãy mở tủ máy thở, kiểm tra nguồn và đọc đèn cảm biến trước khi quyết định.",
+        "panelPrompt": "Bạn đã thấy đèn FLOW tắt. Cách xử lý nào vừa an toàn cho bệnh nhân vừa xử lý đúng bệnh của máy?"
+      },
+      "interactiveSteps": [
+        {
+          "stepId": "power_check",
+          "action": "Đo nguồn chính cấp cho máy thở",
+          "correctTool": "vom",
+          "resultGood": "VOM chỉ 221.0 VAC. Nguồn chính ổn định, pin dự phòng vẫn còn sạc, loại trừ lỗi mất nguồn.",
+          "hint": "Nguồn tốt, hãy kiểm tra dàn đèn cảm biến trên tủ."
+        },
+        {
+          "stepId": "led_check",
+          "action": "Soi dàn đèn LED cảm biến của máy thở",
+          "correctTool": "inspect_plc",
+          "resultGood": "Đèn FLOW tắt trong khi O2, PRESS, SENSE vẫn sáng — cảm biến lưu lượng mất tín hiệu.",
+          "hint": "Cảm biến lưu lượng không có tín hiệu. Hãy chọn phương án xử lý đúng quy trình."
+        },
+        {
+          "stepId": "fix_action",
+          "action": "Quyết định cách xử lý sự cố máy thở",
+          "options": [
+            {
+              "id": "opt1",
+              "text": "Tắt báo động và cho máy chạy tiếp bằng giá trị đo thủ công",
+              "isCorrect": false,
+              "penalty": 25,
+              "feedback": "NGUY HIỂM! Tắt báo động khi cảm biến lỗi khiến bác sĩ mất dữ liệu theo dõi thật của bệnh nhân — tuyệt đối không được làm vậy."
+            },
+            {
+              "id": "opt2",
+              "text": "Đổi toàn bộ máy thở mới cho bệnh nhân (chi phí hàng trăm triệu, mất nhiều giờ)",
+              "isCorrect": false,
+              "penalty": 15,
+              "feedback": "Không cần thiết! Nguyên nhân chỉ là đầu dò cảm biến bị bám bụi, đổi máy gây lãng phí lớn và gián đoạn điều trị."
+            },
+            {
+              "id": "opt3",
+              "text": "Rút đầu dò cảm biến lưu lượng, làm sạch màng lọc bụi theo quy trình vô trùng và hiệu chuẩn lại",
+              "isCorrect": true,
+              "penalty": 0,
+              "feedback": "CHÍNH XÁC! Đầu dò sạch sẽ, đèn FLOW sáng lại, giá trị lưu lượng chính xác và máy thở hoạt động ổn định trở lại."
+            }
+          ]
+        }
+      ],
+      "expReward": 350,
+      "badgeAwarded": {
+        "id": "badge_device_doctor",
+        "name": "Bác Sĩ Bệnh Máy",
+        "icon": "Wrench",
+        "description": "Bắt đúng bệnh cảm biến máy thở nhanh chóng, an toàn cho bệnh nhân."
+      },
+      "linkedCourse": {
+        "code": "ET4111",
+        "name": "Kỹ thuật đo lường y sinh",
+        "credits": 3,
+        "school": "Đại học Bách khoa Hà Nội"
+      }
+    },
+    {
+      "roundId": 2,
+      "type": "logic_sequencer",
+      "title": "Vòng 2: The Logic Runner - Quy trình nghiệm thu thiết bị y tế",
+      "description": "Một lô thiết bị y tế mới vừa về kho cần được nghiệm thu trước khi đưa vào sử dụng. Hãy sắp xếp các khối điều kiện và hành động thành đúng trình tự an toàn: ngắt nguồn, đo điện trở vỏ, chạy tự kiểm tra, dán tem, rồi mới bàn giao. Sai trình tự là thiết bị lỗi có thể lọt tới tay bác sĩ!",
+      "downtimeCostPerSecond": 0,
+      "timeLimitSeconds": 120,
+      "targetProducts": 5,
+      "ui": {
+        "stationTitle": "Mô Phỏng Trạm Nghiệm Thu Thiết Bị Y Tế 2D",
+        "counterLabel": "Thiết bị đạt chuẩn:",
+        "targetCount": 5,
+        "legendGood": "Đạt chuẩn (cho xuất xưởng)",
+        "legendDefect": "Lỗi an toàn (phải loại)",
+        "legendSensor": "Vùng kiểm tra an toàn điện",
+        "panelTitle": "Sắp xếp Thứ tự Khối Quy Trình Nghiệm Thu",
+        "panelHint": "Xếp đúng trình tự: ngắt nguồn & pin → đo điện trở vỏ về đất → chạy tự kiểm tra → dán tem nghiệm thu → bàn giao kho.",
+        "runButton": "Chạy quy trình nghiệm thu",
+        "blockPrefix": "Bước",
+        "cameraLabel": "QC",
+        "binLabel": "KHAY LỖI"
+      },
+      "availableBlocks": [
+        { "id": "B1", "name": "Ngắt nguồn chính & ngắt pin dự phòng của thiết bị", "category": "safety", "icon": "RotateCcw" },
+        { "id": "B2", "name": "Điều kiện: Điện trở vỏ về đất ≤ 0.1 Ω (an toàn)", "category": "condition", "icon": "Scan" },
+        { "id": "B3", "name": "Chạy trình tự tự kiểm tra (POST) trong 3 phút", "category": "timing", "icon": "Clock" },
+        { "id": "B4", "name": "In phiếu nghiệm thu & dán tem kiểm định", "category": "action", "icon": "Zap" },
+        { "id": "B5", "name": "Bàn giao kho thiết bị & ghi nhật ký vào sổ tài sản", "category": "action", "icon": "ArrowRight" }
+      ],
+      "correctSequence": ["B1", "B2", "B3", "B4", "B5"],
+      "successFeedback": "CHÍNH XÁC 100%! Toàn bộ thiết bị được nghiệm thu đúng quy trình an toàn, tem kiểm định được dán và hồ sơ bàn giao đầy đủ!",
+      "failFeedback": "THIẾT BỊ LỖI CÓ THỂ LỌT SANG! Thứ tự sai khiến tem bị dán trước khi đo an toàn hoặc giao thiết bị chưa qua tự kiểm tra. Hãy rà lại trình tự an toàn!",
+      "expReward": 450,
+      "badgeAwarded": {
+        "id": "badge_quality_guard",
+        "name": "Thủ Môn Chất Lượng",
+        "icon": "Cpu",
+        "description": "Nghiệm thu thiết bị y tế đúng quy trình, không để lọt thiết bị không an toàn."
+      },
+      "linkedCourse": {
+        "code": "ET3303",
+        "name": "Điện tử số và kỹ thuật vi xử lý",
+        "credits": 3,
+        "school": "Đại học Bách khoa Hà Nội"
+      }
+    },
+    {
+      "roundId": 3,
+      "type": "pid_tuning",
+      "title": "Vòng 3: Ổn định mức sạc pin dự phòng khi mất điện lưới",
+      "description": "Hệ thống pin dự phòng của phòng mổ phải luôn giữ mức sạc 90% để sẵn sàng gánh toàn bộ tải khi mất điện lưới. Bất ngờ sự cố mất điện làm mức sụt nhanh. Hãy tinh chỉnh P, I và D để đưa mức sạc về đúng 90% (±2%) — thiết bị y tế không được phép gián đoạn!",
+      "targetValue": 90,
+      "acceptableTolerance": 2,
+      "initialDisturbance": -30,
+      "optimalPID": { "kp": 55, "ki": 70, "kd": 55 },
+      "ui": {
+        "unit": "%",
+        "axisMin": 0,
+        "axisMax": 100,
+        "ambientValue": 0,
+        "safeBand": 2,
+        "disturbanceAmount": 30,
+        "initialValue": 60,
+        "graphTitle": "Đồ Thị Mức Sạc Pin Dự Phòng (%) Thời Gian Thực",
+        "currentLabel": "Mức sạc pin hiện tại:",
+        "targetLabel": "MỤC TIÊU 90%",
+        "safeBandLabel": "Dải màu xanh: mức sạc an toàn (88% - 92%)",
+        "disturbanceLabel": "Thử thách: Mất điện lưới đột ngột (-30%)",
+        "disturbanceFeedback": "BÁO ĐỘNG: Mất điện lưới, pin dự phòng phải gánh toàn bộ tải bệnh viện! Mức sạc sụt 30% — hãy quan sát bộ điều khiển sạc bù lại!",
+        "pLabel": "Kp (Tỉ lệ - Phản ứng nhanh với sụt pin)",
+        "pCaption": "Tăng Kp giúp mức sạc bật lại nhanh sau cú sụt, nhưng để quá cao sẽ gây dao động sạc - xả liên tục.",
+        "iLabel": "Ki (Tích phân - Khử sai số sạc tồn đọng)",
+        "iCaption": "Khử dần phần sạc còn hụt so với mốc, đưa pin về đúng 90% mà không bị sạc non.",
+        "dLabel": "Kd (Vi phân - Giảm xóc khi tải thay đổi)",
+        "dCaption": "Dự đoán xu hướng tiêu thụ tải và ghìm dao động của dòng sạc."
+      },
+      "successFeedback": "ỔN ĐỊNH! Pin dự phòng giữ đúng mức sạc 90%, hệ thống thiết bị y tế không bị gián đoạn dù lưới điện có sự cố!",
+      "failFeedback": "Bộ tham số đã ổn định nhưng còn lệch nhiều so với tham chiếu. Hãy bấm nút ⚡ Gợi ý Mentor để xem bộ tham số mẫu, rồi tinh chỉnh gần lại.",
+      "expReward": 500,
+      "badgeAwarded": {
+        "id": "badge_power_guardian",
+        "name": "Người Gác Đèn Cuộc Sống",
+        "icon": "Activity",
+        "description": "Giữ nguồn điện dự phòng ổn định, thiết bị y tế luôn sẵn sàng khi cần."
+      },
+      "linkedCourse": {
+        "code": "ET2061",
+        "name": "Tín hiệu và hệ thống y sinh",
+        "credits": 3,
+        "school": "Đại học Bách khoa Hà Nội"
+      }
+    }
+  ],
+  "realityCheck": {
+    "advantages": [
+      "Nghề có ý nghĩa trực tiếp tới sức khỏe và tính mạng con người, được xã hội trân trọng.",
+      "Nhu cầu ổn định: bệnh viện, phòng khám và công ty thiết bị y tế luôn cần kỹ sư vận hành, bảo trì.",
+      "Kết hợp giữa điện tử, sinh học và y học nên công việc giàu thử thách, ít nhàm chán.",
+      "Thiết bị y tế ngày càng thông minh (AI, IoT) nên người giỏi công nghệ có nhiều cơ hội nổi bật."
+    ],
+    "challenges": [
+      "Áp lực cao: thiết bị lỗi có thể ảnh hưởng trực tiếp đến sức khỏe bệnh nhân nên không được phép sai sót.",
+      "Phải trực theo ca và đến hiện trường ngay khi có báo động, kể cả ngoài giờ hành chính.",
+      "Cần tuân thủ chặt chẽ quy trình vô trùng, an toàn điện và hồ sơ chất lượng.",
+      "Phải học liên tục về tiêu chuẩn, công nghệ và quy định mới của thiết bị y tế."
+    ]
+  },
+  "riasecMapping": {
+    "primary": "I",
+    "primaryName": "Investigative (Nghiên cứu / Khám phá)",
+    "secondary": "R",
+    "secondaryName": "Realistic (Thực tế / Kỹ thuật)",
+    "description": "Ngành phù hợp người thích mổ xẻ thiết bị, đo đạc tín hiệu và tự tay sửa chữa, nhưng luôn đặt tính mạng người bệnh lên hàng đầu trong mọi quyết định kỹ thuật."
+  },
+  "admissionReference": {
+    "schoolName": "Đại học Bách khoa Hà Nội",
+    "schoolCode": "BKA",
+    "majorName": "Kỹ thuật Y sinh",
+    "majorCode": "BME-01",
+    "targetBlocks": ["A00", "A01", "B00", "B03", "C01", "C02", "X02"],
+    "benchmarkHistory": [{ "year": 2025, "score": 27.15 }],
+    "totalCredits": 132,
+    "note": "Số liệu lấy từ bảng điểm chuẩn của trường, phương thức thi THPT năm 2025 cho ngành Kỹ thuật Y sinh — mã ET2. Khung đào tạo gồm 132 tín chỉ."
+  }
+}

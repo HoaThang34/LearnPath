@@ -579,41 +579,73 @@ function createCareerSimulationSchema(database) {
   `);
 }
 
+// Seeds every JSON file found in `src/data/simulations` (one file per major).
+// Idempotent: a major_code that already exists in the table is never touched,
+// so re-running the seed only adds the simulations that are still missing.
+function listSimulationSeedFiles() {
+  const dir = path.join(__dirname, '../data/simulations');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()
+    .map((name) => path.join(dir, name));
+}
+
 function seedCareerSimulationDefaults(database) {
+  let seedFiles;
   try {
-    const simFile = path.join(__dirname, '../data/simulations/tu_dong_hoa.json');
-    if (!fs.existsSync(simFile)) return;
-    const simData = JSON.parse(fs.readFileSync(simFile, 'utf8'));
-
-    const existingId = execScalar(
-      database,
-      'SELECT id FROM career_simulations WHERE major_code = ?',
-      [simData.majorCode]
-    );
-    if (existingId) return;
-
-    const now = Date.now();
-    database.run(
-      `INSERT INTO career_simulations
-         (major_code, major_name, industry_cluster, badge_title, overview_json, day_in_life_json, game_rounds_json, reality_json, riasec_json, admission_json, status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'published', ?, ?)`,
-      [
-        simData.majorCode,
-        simData.majorName,
-        simData.industryCluster,
-        simData.badgeTitle,
-        JSON.stringify(simData.overview),
-        JSON.stringify(simData.dayInLife),
-        JSON.stringify(simData.gameRounds),
-        JSON.stringify(simData.realityCheck),
-        JSON.stringify(simData.riasecMapping),
-        JSON.stringify(simData.admissionReference),
-        now,
-        now,
-      ]
-    );
+    seedFiles = listSimulationSeedFiles();
   } catch (err) {
-    console.error('[authDb] Error seeding career simulation defaults:', err.message);
+    console.error('[authDb] Cannot read the career simulation seed directory:', err.message);
+    return;
+  }
+
+  for (const simFile of seedFiles) {
+    try {
+      const simData = JSON.parse(fs.readFileSync(simFile, 'utf8'));
+      if (!simData || !simData.majorCode || !simData.majorName || !simData.industryCluster) {
+        console.error(
+          `[authDb] Career simulation seed ${path.basename(simFile)} is missing ` +
+            'majorCode/majorName/industryCluster; skipped.'
+        );
+        continue;
+      }
+
+      const existingId = execScalar(
+        database,
+        'SELECT id FROM career_simulations WHERE major_code = ?',
+        [simData.majorCode]
+      );
+      if (existingId) continue;
+
+      const now = Date.now();
+      database.run(
+        `INSERT INTO career_simulations
+           (major_code, major_name, industry_cluster, badge_title, overview_json, day_in_life_json, game_rounds_json, reality_json, riasec_json, admission_json, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          simData.majorCode,
+          simData.majorName,
+          simData.industryCluster,
+          simData.badgeTitle || '',
+          JSON.stringify(simData.overview || {}),
+          JSON.stringify(simData.dayInLife || []),
+          JSON.stringify(simData.gameRounds || []),
+          JSON.stringify(simData.realityCheck || {}),
+          JSON.stringify(simData.riasecMapping || {}),
+          JSON.stringify(simData.admissionReference || {}),
+          simData.status || 'published',
+          now,
+          now,
+        ]
+      );
+    } catch (err) {
+      console.error(
+        `[authDb] Error seeding career simulation from ${path.basename(simFile)}:`,
+        err.message
+      );
+    }
   }
 }
 
@@ -1335,4 +1367,6 @@ module.exports = {
   runSql,
   getRowsModified,
   lastInsertId,
+  listSimulationSeedFiles,
+  seedCareerSimulationDefaults,
 };

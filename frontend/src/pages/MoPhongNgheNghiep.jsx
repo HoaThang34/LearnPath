@@ -29,7 +29,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { getCareerSimulations, getCareerSimulationDetail } from '@/lib/api'
-import CasualAutomationGame from '@/components/simulation/CasualAutomationGame'
+import SimulationExperience from '@/components/simulation/SimulationExperience'
 import RotateDevicePrompt from '@/components/simulation/RotateDevicePrompt'
 
 export default function MoPhongNgheNghiep() {
@@ -45,6 +45,7 @@ export default function MoPhongNgheNghiep() {
 
   // Active game data when a major is chosen
   const [activeSimData, setActiveSimData] = useState(null)
+  const [userProgress, setUserProgress] = useState(null)
   const [loadingDetail, setLoadingDetail] = useState(false)
   const [error, setError] = useState('')
 
@@ -85,6 +86,7 @@ export default function MoPhongNgheNghiep() {
   useEffect(() => {
     if (!selectedMajor) {
       setActiveSimData(null)
+      setUserProgress(null)
       return
     }
 
@@ -96,6 +98,7 @@ export default function MoPhongNgheNghiep() {
       .then((res) => {
         if (!active) return
         setActiveSimData(res.data.data)
+        setUserProgress(res.data.userProgress || null)
       })
       .catch((err) => {
         if (!active) return
@@ -172,7 +175,11 @@ export default function MoPhongNgheNghiep() {
     return (
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <RotateDevicePrompt />
-        <CasualAutomationGame simData={activeSimData} onBackToHub={handleBackToHub} />
+        <SimulationExperience
+          simData={activeSimData}
+          onBackToHub={handleBackToHub}
+          userProgress={userProgress}
+        />
       </div>
     )
   }
@@ -330,7 +337,8 @@ export default function MoPhongNgheNghiep() {
                       onClick={() => handleSelectMajor(item.majorCode)}
                       className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs shadow-md gap-2"
                     >
-                      <Play className="h-3.5 w-3.5" /> Bắt đầu thử việc (5 phút) <ChevronRight className="h-3.5 w-3.5" />
+                      <Play className="h-3.5 w-3.5" /> Bắt đầu thử việc ({item.estimatedMinutes || 5}{' '}
+                      phút) <ChevronRight className="h-3.5 w-3.5" />
                     </Button>
                   ) : (
                     <Button

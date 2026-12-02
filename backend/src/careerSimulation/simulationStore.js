@@ -33,7 +33,10 @@ function normalizeSimulationRow(row) {
   };
 }
 
-const UPCOMING_SIMULATIONS = [
+// Placeholder cards shown in the hub while a simulation script is still
+// missing from the database. They are dropped automatically as soon as the
+// matching major_code exists, so they can never duplicate a playable card.
+const UPCOMING_SIMULATIONS_PLACEHOLDERS = [
   {
     id: 101,
     majorCode: 'IT-SE',
@@ -98,6 +101,10 @@ function listSimulations() {
 
   const published = rows.map((r) => {
     const overview = safeJsonParse(r.overview_json, {});
+    const estimatedMinutes =
+      Number.isFinite(overview.estimatedMinutes) && overview.estimatedMinutes > 0
+        ? Math.round(overview.estimatedMinutes)
+        : 5;
     return {
       id: r.id,
       majorCode: r.major_code,
@@ -109,12 +116,18 @@ function listSimulations() {
       salaryStart: overview.salaryLadder && overview.salaryLadder[0] ? overview.salaryLadder[0].range : '',
       status: 'published',
       isPlayable: true,
-      estimatedMinutes: 5,
-      tag: 'Chơi ngay (5-7 phút)',
+      estimatedMinutes,
+      tag: `Chơi ngay (${estimatedMinutes} phút)`,
     };
   });
 
-  return [...published, ...UPCOMING_SIMULATIONS];
+  // Placeholders disappear automatically once their script is seeded.
+  const seededCodes = new Set(published.map((item) => item.majorCode.toLowerCase()));
+  const upcoming = UPCOMING_SIMULATIONS_PLACEHOLDERS.filter(
+    (item) => !seededCodes.has(String(item.majorCode).toLowerCase())
+  );
+
+  return [...published, ...upcoming];
 }
 
 function getSimulationByCode(majorCode) {

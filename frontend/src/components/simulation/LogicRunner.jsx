@@ -21,6 +21,10 @@ export default function LogicRunner({ roundData, onComplete }) {
   const availableBlocks = roundData?.availableBlocks || []
   const correctSequence = roundData?.correctSequence || []
 
+  // Optional per-major copy block; every value falls back to the original
+  // automation wording so EE-E1 keeps rendering exactly as before.
+  const ui = roundData?.ui || {}
+
   // Current order of blocks that the student is assembling
   const [sequence, setSequence] = useState(() => {
     // Shuffle initial blocks to create a puzzle
@@ -117,20 +121,25 @@ export default function LogicRunner({ roundData, onComplete }) {
             setIsSuccess(true)
             setFeedback({
               type: 'success',
-              text: 'CHÍNH XÁC 100%! Băng chuyền phân loại trơn tru, piston kích hoạt đúng thời điểm không làm kẹt hàng.',
+              text:
+                roundData?.successFeedback ||
+                'CHÍNH XÁC 100%! Băng chuyền phân loại trơn tru, piston kích hoạt đúng thời điểm không làm kẹt hàng.',
             })
             onComplete?.({
               roundId: roundData.roundId,
               score: roundData.expReward || 450,
               badge: roundData.badgeAwarded,
               linkedCourse: roundData.linkedCourse,
+              submission: { sequence },
             })
           } else {
             factoryAudio.playError()
             setIsRunning(false)
             setFeedback({
               type: 'error',
-              text: 'SỰ CỐ KẸT HÀNG! Thứ tự logic chưa đúng khiến lon nước bị va chạm hoặc gạt trượt. Hãy rà soát lại khối điều kiện & hành động!',
+              text:
+                roundData?.failFeedback ||
+                'SỰ CỐ KẸT HÀNG! Thứ tự logic chưa đúng khiến lon nước bị va chạm hoặc gạt trượt. Hãy rà soát lại khối điều kiện & hành động!',
             })
           }
         }, 4000)
@@ -184,7 +193,7 @@ export default function LogicRunner({ roundData, onComplete }) {
       ctx.fillRect(185, 55, 30, 20)
       ctx.fillStyle = '#ffffff'
       ctx.font = '10px monospace'
-      ctx.fillText('CAM', 188, 69)
+      ctx.fillText(ui.cameraLabel || 'CAM', 188, 69)
 
       // Draw Pneumatic Piston at X = 360, Y = 60
       const pistonExtension = simState.current.pistonPos * 45
@@ -205,7 +214,7 @@ export default function LogicRunner({ roundData, onComplete }) {
       ctx.strokeRect(330, 185, 65, 45)
       ctx.fillStyle = '#fca5a5'
       ctx.font = '9px sans-serif'
-      ctx.fillText('THÙNG PHẾ', 335, 210)
+      ctx.fillText(ui.binLabel || 'THÙNG PHẾ', 335, 210)
 
       // Update & Draw Cans
       const items = simState.current.items
@@ -274,12 +283,14 @@ export default function LogicRunner({ roundData, onComplete }) {
           <div className="flex items-center gap-2">
             <Cpu className="h-4 w-4 text-cyan-400" />
             <span className="text-xs font-mono font-bold uppercase text-slate-300">
-              Mô Phỏng Trạm Băng Tải Phân Loại 2D (Visual Simulation)
+              {ui.stationTitle || 'Mô Phỏng Trạm Băng Tải Phân Loại 2D (Visual Simulation)'}
             </span>
           </div>
           <div className="flex items-center gap-2 font-mono text-xs">
-            <span className="text-slate-400">Sản phẩm phân loại:</span>
-            <span className="font-bold text-cyan-400">{productsSorted}/2</span>
+            <span className="text-slate-400">{ui.counterLabel || 'Sản phẩm phân loại:'}</span>
+            <span className="font-bold text-cyan-400">
+              {productsSorted}/{ui.targetCount ?? 2}
+            </span>
           </div>
         </div>
 
@@ -294,15 +305,15 @@ export default function LogicRunner({ roundData, onComplete }) {
         <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] text-slate-400 px-1">
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-xs bg-cyan-400" />
-            <span>Lon đạt chuẩn (Cho qua)</span>
+            <span>{ui.legendGood || 'Lon đạt chuẩn (Cho qua)'}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-xs bg-red-500" />
-            <span>Lon móp méo (Piston phải gạt)</span>
+            <span>{ui.legendDefect || 'Lon móp méo (Piston phải gạt)'}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-xs bg-cyan-600 border border-dashed border-cyan-300" />
-            <span>Vùng Camera AI nhận diện</span>
+            <span>{ui.legendSensor || 'Vùng Camera AI nhận diện'}</span>
           </div>
         </div>
       </div>
@@ -313,10 +324,11 @@ export default function LogicRunner({ roundData, onComplete }) {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
             <div>
               <h4 className="font-bold text-sm text-slate-200">
-                Sắp xếp Thứ tự Khối Lệnh PLC (State Machine Pipeline)
+                {ui.panelTitle || 'Sắp xếp Thứ tự Khối Lệnh PLC (State Machine Pipeline)'}
               </h4>
               <p className="text-xs text-slate-400">
-                Dùng các mũi tên ⬆️ ⬇️ để di chuyển các khối lệnh theo đúng trình tự logic điều khiển.
+                {ui.panelHint ||
+                  'Dùng các mũi tên ⬆️ ⬇️ để di chuyển các khối lệnh theo đúng trình tự logic điều khiển.'}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -334,7 +346,7 @@ export default function LogicRunner({ roundData, onComplete }) {
                 disabled={isRunning || isSuccess}
                 className="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs shadow-lg gap-1.5"
               >
-                <Play className="h-3.5 w-3.5" /> Nạp code & Chạy thử
+                <Play className="h-3.5 w-3.5" /> {ui.runButton || 'Nạp code & Chạy thử'}
               </Button>
             </div>
           </div>
@@ -360,7 +372,7 @@ export default function LogicRunner({ roundData, onComplete }) {
                     <div>
                       <span className="font-semibold text-slate-200 block">{block.name}</span>
                       <span className="text-[10px] text-slate-400 uppercase font-mono">
-                        Khối {block.category}
+                        {ui.blockPrefix || 'Khối'} {block.category}
                       </span>
                     </div>
                   </div>

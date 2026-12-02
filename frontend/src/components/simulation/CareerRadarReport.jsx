@@ -16,13 +16,38 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 
 export default function CareerRadarReport({ simData, userResults, onReplay }) {
-  const radarAxes = [
-    { key: 'logic', label: 'Tư duy Logic', value: 92 },
-    { key: 'troubleshooting', label: 'Bắt bệnh sự cố', value: 88 },
-    { key: 'stress', label: 'Chịu áp lực ca kíp', value: 85 },
-    { key: 'precision', label: 'Tính chuẩn xác', value: 90 },
-    { key: 'speed', label: 'Tốc độ phản xạ', value: 82 },
-  ]
+  const overview = simData?.overview || {}
+  const riasec = simData?.riasecMapping || {}
+  const admission = simData?.admissionReference || {}
+  const majorName = simData?.majorName || 'ngành nghề'
+  const rounds = Array.isArray(simData?.gameRounds) ? simData.gameRounds : []
+
+  // Axes come from the simulation script; the fallback matches the original
+  // automation report so an older script still renders a full chart.
+  const radarAxes =
+    Array.isArray(overview.radarAxes) && overview.radarAxes.length > 0
+      ? overview.radarAxes.map((axis, idx) => ({
+          key: axis.key || `axis-${idx}`,
+          label: axis.label || '',
+          value: Number.isFinite(Number(axis.value)) ? Number(axis.value) : 0,
+        }))
+      : [
+          { key: 'logic', label: 'Tư duy Logic', value: 92 },
+          { key: 'troubleshooting', label: 'Bắt bệnh sự cố', value: 88 },
+          { key: 'stress', label: 'Chịu áp lực ca kíp', value: 85 },
+          { key: 'precision', label: 'Tính chuẩn xác', value: 90 },
+          { key: 'speed', label: 'Tốc độ phản xạ', value: 82 },
+        ]
+
+  const fitIndex = Math.round(
+    radarAxes.reduce((sum, axis) => sum + axis.value, 0) / Math.max(1, radarAxes.length)
+  )
+
+  const headline =
+    overview.reportHeadline || `Chúc mừng bạn đã hoàn thành ca trực ${majorName}!`
+  const summary =
+    overview.reportSummary ||
+    `Bạn đã vượt qua ${rounds.length} tình huống thực tế nhất của ${majorName} ngay trên mô phỏng.`
 
   // Calculate SVG polygon points for radar chart (center = 120, 120; radius = 80)
   const radarPoints = useMemo(() => {
@@ -42,11 +67,9 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
       .join(' ')
   }, [radarAxes])
 
-  const unlockedBadges = userResults?.badges || [
-    { id: 'b1', name: 'Bàn Tay Vàng Xử Lý Sự Cố', icon: 'Wrench' },
-    { id: 'b2', name: 'Chúa Tể Băng Chuyền', icon: 'Cpu' },
-    { id: 'b3', name: 'Bậc Thầy Cân Bằng PID', icon: 'Activity' },
-  ]
+  const unlockedBadges =
+    userResults?.badges ||
+    rounds.map((round) => round.badgeAwarded).filter(Boolean)
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
@@ -56,13 +79,8 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
           <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-200 border border-indigo-400/30">
             <Trophy className="h-4 w-4 text-amber-400" /> Báo Cáo Tố Chất Nghề Nghiệp Sau Ca Trực
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Chúc mừng bạn đã hoàn thành ca trực Kỹ sư Tự động hóa!
-          </h2>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Bạn đã xuất sắc vượt qua các tình huống thực tế của sàn sản xuất: xử lý lỗi tủ điện PLC,
-            thiết lập logic tuần tự băng chuyền và cân bằng nhiệt độ lò luyện vòng kín.
-          </p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{headline}</h2>
+          <p className="text-sm text-slate-300 leading-relaxed">{summary}</p>
         </div>
         <div className="absolute -right-12 -bottom-12 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
       </div>
@@ -77,9 +95,18 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
                   <Sparkles className="h-4 w-4 text-amber-400" /> Biểu Đồ Radar Tố Chất
                 </h4>
                 <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">
-                  Fit Index: 91%
+                  Chỉ số gợi ý: {fitIndex}%
                 </span>
               </div>
+
+              {userResults?.score !== undefined && userResults?.maxScore !== undefined && (
+                <div className="flex items-center justify-between rounded-lg bg-slate-800/70 border border-slate-700 px-3 py-2 text-xs">
+                  <span className="text-slate-300">Điểm ca trực thực tế của bạn</span>
+                  <span className="font-mono font-bold text-emerald-400">
+                    {userResults.score} / {userResults.maxScore} EXP
+                  </span>
+                </div>
+              )}
 
               {/* Pure SVG Radar Chart */}
               <div className="flex justify-center py-2">
@@ -158,27 +185,29 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
               </div>
 
               {/* Unlocked Badges */}
-              <div className="space-y-2 pt-2 border-t border-slate-800">
-                <span className="text-xs font-semibold text-slate-300 block">
-                  Huy hiệu thành tựu đã mở khóa:
-                </span>
-                <div className="grid grid-cols-1 gap-2">
-                  {unlockedBadges.map((badge, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-800/80 border border-amber-500/30 text-xs"
-                    >
-                      <Award className="h-4 w-4 text-amber-400 shrink-0" />
-                      <div>
-                        <span className="font-bold text-slate-200 block">{badge.name}</span>
-                        <span className="text-[10px] text-slate-400">
-                          {badge.description || 'Đạt thành tích xuất sắc trong ca trực.'}
-                        </span>
+              {unlockedBadges.length > 0 && (
+                <div className="space-y-2 pt-2 border-t border-slate-800">
+                  <span className="text-xs font-semibold text-slate-300 block">
+                    Huy hiệu thành tựu đã mở khóa:
+                  </span>
+                  <div className="grid grid-cols-1 gap-2">
+                    {unlockedBadges.map((badge, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-800/80 border border-amber-500/30 text-xs"
+                      >
+                        <Award className="h-4 w-4 text-amber-400 shrink-0" />
+                        <div>
+                          <span className="font-bold text-slate-200 block">{badge.name}</span>
+                          <span className="text-[10px] text-slate-400">
+                            {badge.description || 'Đạt thành tích xuất sắc trong ca trực.'}
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -190,13 +219,20 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
             <CardContent className="p-6 space-y-3">
               <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
                 <Compass className="h-4 w-4 text-indigo-400" />
-                <span>Liên kết Sở thích Nghề nghiệp (Holland RIASEC: R-I)</span>
+                <span>
+                  Liên kết Sở thích Nghề nghiệp (Holland RIASEC: {riasec.primary || 'R'}-
+                  {riasec.secondary || 'I'})
+                </span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Ngành Tự động hóa thuộc nhóm đặc trưng <strong>Realistic (Kỹ thuật/Thực tế)</strong> kết hợp{' '}
-                <strong>Investigative (Nghiên cứu)</strong>. Bạn là mẫu người thích làm việc trực tiếp với máy
-                móc, thiết bị và công nghệ phần cứng, thỏa mãn cảm giác khi biến những dòng code trừu tượng thành
-                chuyển động nhịp nhàng ngoài đời thực.
+                {riasec.description || (
+                  <>
+                    Ngành {majorName} thuộc nhóm đặc trưng{' '}
+                    <strong>{riasec.primaryName || 'Realistic (Thực tế / Kỹ thuật)'}</strong> kết hợp{' '}
+                    <strong>{riasec.secondaryName || 'Investigative (Nghiên cứu / Khám phá)'}</strong>.
+                    Bạn là mẫu người thích làm việc trực tiếp với công việc thực tế của ngành.
+                  </>
+                )}
               </p>
             </CardContent>
           </Card>
@@ -226,25 +262,34 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
                       </div>
                     ))}
                   </div>
+                  {admission.note && (
+                    <p className="text-[10px] text-slate-500 leading-relaxed">📌 {admission.note}</p>
+                  )}
                   <span className="text-[10px] text-slate-400 block pt-1">
-                    Tổ hợp xét tuyển: A00 (Toán-Lý-Hóa), A01 (Toán-Lý-Anh)
+                    {Array.isArray(admission.targetBlocks) && admission.targetBlocks.length > 0
+                      ? `Tổ hợp xét tuyển: ${admission.targetBlocks.join(', ')}`
+                      : 'Chưa cập nhật tổ hợp xét tuyển.'}
                   </span>
                 </div>
 
                 {/* Practical Subject Mapping */}
                 <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700 space-y-2 text-xs">
-                  <span className="font-bold text-slate-200 block">3 Môn học cốt lõi đã áp dụng:</span>
+                  <span className="font-bold text-slate-200 block">
+                    Môn học cốt lõi đã áp dụng trong ca trực:
+                  </span>
                   <ul className="space-y-1 text-slate-300 list-disc list-inside text-[11px]">
-                    <li>
-                      <code>EE3110</code> Kỹ thuật đo lường & Cảm biến
-                    </li>
-                    <li>
-                      <code>EE4220</code> Điều khiển logic và PLC
-                    </li>
-                    <li>
-                      <code>EE3288</code> Lý thuyết điều khiển tuyến tính
-                    </li>
+                    {rounds.map((round) => round.linkedCourse).filter(Boolean).map((course) => (
+                      <li key={course.code}>
+                        <code>{course.code}</code> {course.name}
+                      </li>
+                    ))}
                   </ul>
+                  {rounds.every((round) => !round.linkedCourse) && (
+                    <p className="text-[11px] text-slate-400 italic">
+                      Khung môn học chi tiết của ngành này đang được nhà trường công bố — xem thêm
+                      tại chương trình đào tạo.
+                    </p>
+                  )}
                   <div className="pt-2">
                     <Link to="/chuong-trinh-hoc">
                       <Button
@@ -252,7 +297,10 @@ export default function CareerRadarReport({ simData, userResults, onReplay }) {
                         variant="link"
                         className="text-xs text-cyan-400 hover:text-cyan-300 p-0 h-auto gap-1"
                       >
-                        <BookOpen className="h-3.5 w-3.5" /> Xem toàn bộ 145 tín chỉ khung đào tạo
+                        <BookOpen className="h-3.5 w-3.5" />
+                        {admission.totalCredits
+                          ? `Xem toàn bộ ${admission.totalCredits} tín chỉ khung đào tạo`
+                          : 'Xem toàn bộ khung đào tạo'}
                       </Button>
                     </Link>
                   </div>

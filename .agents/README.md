@@ -95,7 +95,7 @@ Important: the 281-block result is from a **temporary** database. The live DB st
 | `backend/src/admin/` | `dataSchema`, `dataValidation`, `admissionWrite`, `userAdmin`, `routeUtils`, `errors` |
 | `backend/src/database/db.js` | Runtime admission DB loader; no schema creation; exports `DB_PATH`/`reloadDb` |
 | `backend/src/database/init.js` | Admission schema source of truth and importer |
-| `backend/src/routes/` | `auth`, `admin`, `adminAuth`, `adminUsers`, `adminData`, `adminOverview`, `adminAudit`, `adminSurvey`, `adminCareer`, `adminInterest`, `deAn`, `diemChuan`, `khoiThi`, `diemThi`, `career`, `interest`, `tinhHinhTuyenSinh`, `snapshots`, `queryParams` |
+| `backend/src/routes/` | `auth`, `admin`, `adminAuth`, `adminUsers`, `adminData`, `adminOverview`, `adminAudit`, `adminSurvey`, `adminCareer`, `adminInterest`, `deAn`, `diemChuan`, `khoiThi`, `diemThi`, `career`, `careerSimulation`, `interest`, `tinhHinhTuyenSinh`, `snapshots`, `queryParams` |
 | `backend/src/admission/` | `stats.js` (pure B/D/G/score-delta formulas), `store.js` (read-only `program_admission_stats` access + fixed `LABELS`) |
 | `backend/src/snapshot/` | `store.js` (capture/list/get/compare + content-hash dedupe), `hook.js` (`captureAfter` non-fatal capture used by routes) |
 | `backend/src/database/programStatsSchema.js` | Shared DDL for `program_admission_stats` (init + importer + tests) |
@@ -111,6 +111,12 @@ Important: the 281-block result is from a **temporary** database. The live DB st
 | `backend/src/curriculum/curriculumStore.js` | Curriculum CRUD store; unique key `LOWER(school_name)+LOWER(major_name)`; validates before any write |
 | `backend/src/data/curriculum_bka.json` | 67 ĐHBK Hà Nội (BKA) curriculum programs from official sources (`ts.hust.edu.vn`, catalog PDF); 10 include per-semester courses (621 courses), 57 are `semesters: null` |
 | `backend/scripts/seed-curriculum-bka.js` | Validates then upserts `curriculum_bka.json` into auth DB `curriculums` (`node scripts/seed-curriculum-bka.js`); back up `auth.db` first |
+| `backend/src/data/simulations/*.json` | Career simulation seeds, one file per major (5 total). Each: `overview` (roles/salary/radars/`estimatedMinutes`), `dayInLife`, 3 `gameRounds` in engine order `troubleshooting` → `logic_sequencer` → `pid_tuning`, `realityCheck`, RIASEC, `admissionReference` (DB `diem_chuan` values + `note` source). `tu_dong_hoa.json` (EE-E1) also sets `overview.showFactory3d` |
+| `backend/scripts/seed-career-simulations.js` | Validates then syncs `simulations/*.json` into auth DB `career_simulations`; dry-run by default. `--apply` creates a `<path>.seed-backup-<stamp>` backup first, then inserts missing rows; `--update-existing` additionally overwrites rows whose content drifted from the JSON (deep-compare per column). `LEARNPATH_AUTH_DB_PATH` for temp DBs |
+| `backend/src/careerSimulation/simulationStore.js` | Reads simulations from auth DB + `UPCOMING_SIMULATIONS_PLACEHOLDERS` (filtered so a seeded major is never also a placeholder) |
+| `backend/src/routes/careerSimulation.js` | `/api/mo-phong-nghe-nghiep/*`: list, detail, `evaluateRound` (400 for unsupported engine; PID tolerance default 35), save-log |
+| `backend/test/integration/careerSimulationSeeds.test.js` | Seed contract: 5 files, 3 engines in order, real admission numbers, BME-01 links real ET2 curriculum courses, tuned PID presets win while defaults lose (physics harness mirrors `PidTuningLab.jsx`) |
+| `frontend/src/components/simulation/` | `SimulationExperience` (shell), `CabinetTroubleshooter` (`ui.inputPrefix`), `LogicRunner`, `PidTuningLab` (disturbance writes `valueRef` + clears history), `CareerRadarReport` (renders `admissionReference.note`), `Factory3DCanvas` (EE-E1 only) |
 | `RUBRIC_CHANGELOG.md` | M-0 change record and rollback notes |
 | `frontend/src/context/AuthContext.jsx` | Auth state, login/register/logout/changePassword, 401 handling |
 | `frontend/src/components/ProtectedRoute.jsx` | Redirects guests to `/dang-nhap` and preserves the target |

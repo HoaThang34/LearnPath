@@ -1,0 +1,298 @@
+{
+  "majorCode": "LOG-01",
+  "majorName": "Logistics & Quản lý Chuỗi cung ứng",
+  "industryCluster": "Kinh tế & Quản lý",
+  "badgeTitle": "Thuyền trưởng Điều phối Kho",
+  "overview": {
+    "title": "Logistics & Quản lý Chuỗi cung ứng là gì?",
+    "description": "Ngành lo cho hành trình của mọi sản phẩm: từ nguyên liệu vào kho, hàng hoá lưu trữ, phân loại theo tuyến, đến khi shipper giao tận tay khách. Kỹ sư logistics dùng dữ liệu và hệ thống kho thông minh (WMS, robot AGV, mã vạch) để hàng không bị trễ, tồn kho không bị ứ và chi phí vận chuyển ở mức thấp nhất.",
+    "roles": [
+      {
+        "title": "Kỹ sư Vận hành Kho (Warehouse Operations)",
+        "description": "Điều phối ca sản xuất tại kho: chia việc nhận - lưu - phân loại - giao, theo dõi KPI xuất nhập và xử lý sự cố kẹt hàng trong giờ cao điểm.",
+        "skills": ["Phần mềm WMS", "KPI kho (đơn/giờ, sai lệch)", "Sắp xếp vị trí lưu trữ", "Quản lý nhân sự theo ca"]
+      },
+      {
+        "title": "Kỹ sư Tối ưu Tuyến & Phân phối",
+        "description": "Thiết kế mạng lưới kho - điểm giao, lập và tối ưu tuyến giao hàng mỗi ngày bằng thuật toán để giảm quãng đường và giờ chờ tài xế.",
+        "skills": ["Tối ưu tuyến (VRP/TSP)", "GIS & bản đồ", "Phân tích chi phí vận chuyển", "Python / Excel nâng cao"]
+      },
+      {
+        "title": "Chuyên viên Dự báo Nhu cầu & Kế hoạch S&OP",
+        "description": "Dự báo nhu cầu theo mùa, lịch khuyến mãi và lịch sử bán hàng; điều phối cùng mua hàng, sản xuất và bán hàng để không bị hết hàng hay ứ tồn.",
+        "skills": ["Dự báo thời series", "Kế hoạch tổng hợp S&OP", "Power BI / Excel", "Phân tích tồn kho"]
+      },
+      {
+        "title": "Quản lý Vận tải & Logistics Quốc tế",
+        "description": "Đàm phán giá cước với hãng tàu, forwarder; theo dõi chứng từ hải quan và kiểm soát thời gian giao hàng đường dài, đường biển.",
+        "skills": ["Incoterms & chứng từ", "Hải quan & thuế GTGT", "Đàm phán cước vận chuyển", "Tiếng Anh thương mại"]
+      }
+    ],
+    "salaryLadder": [
+      { "level": "Nhân viên vận hành mới tốt nghiệp (0 - 1 năm)", "range": "10 - 15 triệu/tháng", "note": "Thực tập sinh hoặc điều phối viên ca trực tại kho" },
+      { "level": "Điều phối viên có kinh nghiệm (2 - 4 năm)", "range": "17 - 28 triệu/tháng", "note": "Phụ trách độc lập tuyến giao hoặc nhóm kho cụ thể" },
+      { "level": "Trưởng phòng Vận hành / Quản lý mạng lưới (5+ năm)", "range": "32 - 60+ triệu/tháng", "note": "Quản lý mạng lưới kho, tài xế và chỉ tiêu chi phí toàn khu vực" }
+    ],
+    "topEmployers": [
+      "Giao Hàng Nhanh (GHN)",
+      "Giao Hàng Tiết Kiệm (GHTK)",
+      "Viettel Post",
+      "Shopee Vietnam",
+      "DKSH Việt Nam",
+      "Kuehne + Nagel Việt Nam",
+      "DHL Supply Chain Việt Nam"
+    ],
+    "estimatedMinutes": 6,
+    "radarAxes": [
+      { "key": "organization", "label": "Tính Tổ chức", "value": 91 },
+      { "key": "analysis", "label": "Phân tích Dữ liệu", "value": 85 },
+      { "key": "stress", "label": "Chịu Áp Lực Cao Điểm", "value": 88 },
+      { "key": "communication", "label": "Giao tiếp Điều phối", "value": 87 },
+      { "key": "speed", "label": "Tốc độ Quyết Định", "value": 84 }
+    ],
+    "reportHeadline": "Chúc mừng bạn đã hoàn thành ca trực Logistics & Chuỗi cung ứng!",
+    "reportSummary": "Bạn đã xử lý đúng 3 việc mà một điều phối viên làm mỗi ngày: sửa sự cố trạm phân loại, thiết kế logic điều phối đơn hàng và ổn định độ chính xác dự báo dưới cao điểm. Ngành này sống bằng sự chính xác và tốc độ."
+  },
+  "dayInLife": [
+    {
+      "time": "07:00 - 07:30",
+      "title": "Nhận bàn giao ca đêm & kiểm tra chỉ tiêu tồn kho",
+      "detail": "Xem báo cáo xuất nhập đêm qua, số đơn tồn đọng và tình hình hàng chờ phân loại để chia việc cho đội sáng sớm.",
+      "tools": ["Bảng điều phối WMS", "Sổ bàn giao ca", "Trà đá sáng ☕"],
+      "stressLevel": 25
+    },
+    {
+      "time": "08:00 - 10:00",
+      "title": "Đi kiểm tra trạm quét mã vạch & giá kệ",
+      "detail": "Đi một vòng quanh kho, kiểm tra đầu quét, giá kệ và khu vực hàng chờ; xử lý ngay các kiện hàng bị gán sai vị trí lưu trữ.",
+      "tools": ["Máy quét mã vạch cầm tay", "Sơ đồ vị trí kệ (Bin map)", "Áo phản quang"],
+      "stressLevel": 40
+    },
+    {
+      "time": "10:00 - 11:30",
+      "title": "Họp điều phối tuyến giao cuối tuần",
+      "detail": "Cùng nhóm tối ưu tuyến tính lại số chuyến cho các quận trung tâm, cân bằng tải giữa tài xế để không chuyến nào quá tải giao.",
+      "tools": ["Bản đồ tuyến (GIS)", "Bảng chấm công tài xế", "Ứng dụng giao hàng"],
+      "stressLevel": 35
+    },
+    {
+      "time": "13:30 - 15:00",
+      "title": "BÁO ĐỘNG: Trạm phân loại dừng, 378 đơn bị kẹt",
+      "detail": "Đầu đọc RFID mất tín hiệu làm hàng không được gán vị trí. Vào tủ điều khiển, kiểm tra nguồn, đọc đèn cảm biến và xử lý đầu nối cáp bị đứt do băng chuyền rung.",
+      "tools": ["Đồng hồ vạn năng", "Sơ đồ tủ điều khiển", "Băng keo cáp chuyên dụng"],
+      "stressLevel": 90
+    },
+    {
+      "time": "15:00 - 16:30",
+      "title": "Cập nhật dự báo nhu cầu cho đợt khuyến mại",
+      "detail": "Đối chiếu số đơn thực tế với dự báo của tuần trước, chỉnh lại hệ số theo lịch khuyến mãi và gửi bản cập nhật cho nhóm mua hàng.",
+      "tools": ["Bảng tính dự báo", "Power BI", "Lịch khuyến mại"],
+      "stressLevel": 45
+    },
+    {
+      "time": "16:30 - 17:30",
+      "title": "Chốt chỉ số ca & bàn giao cho ca tối",
+      "detail": "Ghi lại tỷ lệ giao đúng hạn, số đơn lỗi và các sự cố đã xử lý; dặn dò ca tối về tuyến đang có nhiều đơn nhất.",
+      "tools": ["Bảng KPI ca trực", "Nhóm chat điều phối"],
+      "stressLevel": 20
+    }
+  ],
+  "gameRounds": [
+    {
+      "roundId": 1,
+      "type": "troubleshooting",
+      "title": "Vòng 1: Báo động kho - Trạm phân loại RFID dừng, 378 đơn bị kẹt",
+      "description": "Trạm phân loại tự động của kho đột ngột ngừng gán vị trí, hàng trăm kiện hàng dồn lại trên băng chuyền. Mỗi phút trễ giao làm mất khoảng 5.000.000 VNĐ tiền bồi thường và uy tín giao hàng. Hãy mở tủ điều khiển, kiểm tra nguồn và đèn cảm biến, rồi chọn cách xử lý an toàn nhất!",
+      "downtimeCostPerSecond": 83000,
+      "timeLimitSeconds": 90,
+      "faultStory": "Hệ thống WMS cảnh báo: 'RFID READ FAIL - 378 KIỆN HÀNG CHƯA GÁN VỊ TRÍ'. Băng chuyền vẫn chạy nhưng hàng không được phân loại, đèn tháp chuyển vàng.",
+      "ui": {
+        "bannerUnresolved": "BÁO ĐỘNG: TRẠM PHÂN LOẠI RFID DỪNG - 378 ĐƠN BỊ KẸT!",
+        "bannerResolved": "TRẠM PHÂN LOẠI ĐÃ PHỤC HỒI - HÀNG CHẠY LẠI!",
+        "cabinetTitle": "Tủ Điều Khiển Trạm Phân Loại WMS-HUB-03",
+        "cabinetMeta": "220V / Băng chuyền 1.2 m/s",
+        "doorTitle": "Cửa tủ trạm phân loại đang khóa an toàn",
+        "doorHint": "Bấm mở để kiểm tra nguồn cấp đầu đọc RFID và đèn cảm biến trạm.",
+        "doorButton": "Mở khóa cửa tủ",
+        "powerLabel": "Nguồn cấp đầu đọc RFID",
+        "powerHint": "Bấm để dùng que đo VOM",
+        "powerResult": "VOM: 24.3 VDC (OK)",
+        "relayLabel": "Rơ le điều khiển băng chuyền",
+        "relaySub": "Khởi động mềm 3 pha",
+        "controllerBrand": "SIEMENS",
+        "controllerModel": "SIMATIC S7-1500 (HUB-03)",
+        "statusRun": "RUN",
+        "statusFault": "FAULT / READ FAIL",
+        "inputsTitle": "Trạng thái đèn LED cảm biến trạm (M1 - M8):",
+        "inputs": ["PWR", "SCAN", "BELT", "RFID", "SORT", "NET", "FAN", "UPS"],
+        "inputPrefix": "",
+        "targetInput": "RFID",
+        "targetInputNote": ": Đầu đọc RFID không nhận diện kiện hàng",
+        "diagnosis": "💡 Kết quả chẩn đoán: Đèn RFID tắt dù kiện hàng vẫn lăn qua trạm — đầu đọc RFID mất tín hiệu do cáp anten bị đứt khi băng chuyền rung, 378 đơn hàng chưa được gán vị trí.",
+        "panelTitle": "Quyết định khắc phục của Điều phối viên",
+        "panelLocked": "Hãy mở tủ điều khiển, kiểm tra nguồn và đọc đèn cảm biến trước khi quyết định.",
+        "panelPrompt": "Bạn đã thấy đèn RFID tắt. Cách xử lý nào vừa lấy lại trạm phân loại nhanh vừa không mất dữ liệu đơn hàng?"
+      },
+      "interactiveSteps": [
+        {
+          "stepId": "power_check",
+          "action": "Đo nguồn cấp cho đầu đọc RFID",
+          "correctTool": "vom",
+          "resultGood": "VOM chỉ 24.3 VDC. Nguồn cấp ổn định, loại trừ lỗi mất nguồn cấp.",
+          "hint": "Nguồn tốt, hãy kiểm tra đèn LED cảm biến trên trạm."
+        },
+        {
+          "stepId": "led_check",
+          "action": "Soi đèn LED cảm biến trạm phân loại",
+          "correctTool": "inspect_plc",
+          "resultGood": "Đèn RFID tắt trong khi PWR, SCAN, BELT sáng ổn định — đầu đọc mất tín hiệu anten.",
+          "hint": "Đầu đọc RFID không có tín hiệu. Hãy chọn phương án khắc phục đúng."
+        },
+        {
+          "stepId": "fix_action",
+          "action": "Quyết định cách xử lý sự cố trạm phân loại",
+          "options": [
+            {
+              "id": "opt1",
+              "text": "Xoá toàn bộ dữ liệu đơn hàng trong ca và nhập lại tay cho nhanh",
+              "isCorrect": false,
+              "penalty": 25,
+              "feedback": "Rất rủi ro! Nhập tay hàng trăm đơn vừa chậm vừa dễ sai, mà còn có nguy cơ mất dữ liệu đơn đã quét."
+            },
+            {
+              "id": "opt2",
+              "text": "Tắt hệ thống phân loại, cho nhân viên phân loại thủ công cả ca (sản lượng giảm khoảng 70%)",
+              "isCorrect": false,
+              "penalty": 15,
+              "feedback": "Không phải cách tối ưu! Phân loại thủ công cả ca khiến tồn kho dồn lại và tỷ lệ giao đúng hạn sụt nghiêm trọng."
+            },
+            {
+              "id": "opt3",
+              "text": "Thay cáp anten đầu đọc RFID bị đứt do băng chuyền rung và hiệu chỉnh lại anten theo quy trình",
+              "isCorrect": true,
+              "penalty": 0,
+              "feedback": "CHÍNH XÁC! Đầu đọc lấy lại tín hiệu, đèn RFID sáng xanh, các kiện hàng được gán vị trí trở lại và trạm phân loại hoạt động êm ru."
+            }
+          ]
+        }
+      ],
+      "expReward": 350,
+      "badgeAwarded": {
+        "id": "badge_hub_rescuer",
+        "name": "Người Hùng Cứu Kho",
+        "icon": "Wrench",
+        "description": "Khôi phục trạm phân loại RFID trong tích tắc, hàng trăm đơn hàng không bị trễ giao."
+      }
+    },
+    {
+      "roundId": 2,
+      "type": "logic_sequencer",
+      "title": "Vòng 2: The Logic Runner - Lập trình logic điều phối đơn giao",
+      "description": "Hệ thống điều phối cần quyết định mỗi đơn đi đâu. Hãy sắp xếp các khối điều kiện và hành động thành đúng trình tự: nhận đơn, lọc điều kiện, gom theo tuyến, phân công tài xế và cập nhật trạng thái. Sai trình tự là đơn bị giao nhầm tuyến!",
+      "downtimeCostPerSecond": 0,
+      "timeLimitSeconds": 120,
+      "targetProducts": 5,
+      "ui": {
+        "stationTitle": "Mô Phỏng Trạm Phân Loại & Điều Phối Đơn 2D",
+        "counterLabel": "Đơn phân phối đúng:",
+        "targetCount": 5,
+        "legendGood": "Đơn đúng tuyến (cho giao)",
+        "legendDefect": "Đơn sai tuyến (phải phân lại)",
+        "legendSensor": "Vùng quét mã vận đơn",
+        "panelTitle": "Sắp xếp Thứ tự Khối Logic Điều Phối",
+        "panelHint": "Xếp đúng trình tự: nhận đơn từ WMS → lọc điều kiện tuyến → gom nhóm theo khu vực → phân công tài xế → cập nhật trạng thái.",
+        "runButton": "Chạy điều phối & Giao thử",
+        "blockPrefix": "Bước",
+        "cameraLabel": "WMS",
+        "binLabel": "KHAY PHÂN LẠI"
+      },
+      "availableBlocks": [
+        { "id": "B1", "name": "Nhận đơn từ WMS & in nhãn vận đơn", "category": "trigger", "icon": "ArrowRight" },
+        { "id": "B2", "name": "Điều kiện: Quãng đường giao tối đa 8 km (giao gần)", "category": "condition", "icon": "Scan" },
+        { "id": "B3", "name": "Gom nhóm đơn theo tuyến khu vực trong 5 phút", "category": "timing", "icon": "Clock" },
+        { "id": "B4", "name": "Phân công tài xế & xuất kho theo lô", "category": "action", "icon": "Zap" },
+        { "id": "B5", "name": "Cập nhật trạng thái đơn & bật theo dõi thời gian thực", "category": "action", "icon": "RotateCcw" }
+      ],
+      "correctSequence": ["B1", "B2", "B3", "B4", "B5"],
+      "successFeedback": "CHÍNH XÁC 100%! Đơn hàng được lọc đúng tuyến, gom nhóm đúng khu vực và phân công đúng tài xế — không đơn nào bị giao nhầm!",
+      "failFeedback": "ĐƠN BỊ GIAO NHẦM TUYẾN! Thứ tự sai khiến đơn bị phân công trước khi gom nhóm. Hãy rà lại: nhận đơn → lọc điều kiện → gom tuyến → phân công → cập nhật!",
+      "expReward": 450,
+      "badgeAwarded": {
+        "id": "badge_route_master",
+        "name": "Bậc Thầy Điều Phối Tuyến",
+        "icon": "Cpu",
+        "description": "Thiết lập logic điều phối đúng trình tự, đơn hàng luôn đi đúng tuyến."
+      }
+    },
+    {
+      "roundId": 3,
+      "type": "pid_tuning",
+      "title": "Vòng 3: Ổn định độ chính xác dự báo nhu cầu trước cao điểm",
+      "description": "Mô hình dự báo nhu cầu đang giữ độ chính xác ở mức tốt, nhưng đợt khuyến mại lớn làm đơn hàng tăng vọt ngoài dự kiến. Hãy tinh chỉnh P, I và D để đưa độ chính xác dự báo về đúng 95% (±1%) — đúng dự báo thì kho vừa không hết hàng, vừa không bị ứ tồn!",
+      "targetValue": 95,
+      "acceptableTolerance": 1,
+      "initialDisturbance": -10,
+      "optimalPID": { "kp": 55, "ki": 60, "kd": 55 },
+      "ui": {
+        "unit": "%",
+        "axisMin": 60,
+        "axisMax": 100,
+        "ambientValue": 65,
+        "safeBand": 1,
+        "disturbanceAmount": 10,
+        "initialValue": 86,
+        "graphTitle": "Đồ Thị Độ Chính Xác Dự Báo Nhu Cầu (%) Thời Gian Thực",
+        "currentLabel": "Độ chính xác dự báo hiện tại:",
+        "targetLabel": "MỤC TIÊU 95%",
+        "safeBandLabel": "Dải màu xanh: độ chính xác đạt yêu cầu (94% - 96%)",
+        "disturbanceLabel": "Thử thách: Cao điểm khuyến mại tăng vọt đơn (-10%)",
+        "disturbanceFeedback": "BÁO ĐỘNG: Đơn hàng cao điểm vượt xa dự báo, độ chính xác sụt 10%! Hãy quan sát bộ điều khiển PID điều chỉnh về mốc 95%!",
+        "pLabel": "Kp (Tỉ lệ - Phản ứng với sai số dự báo)",
+        "pCaption": "Tăng Kp giúp dự báo bật lại nhanh sau cú sốc đơn hàng, nhưng để quá cao sẽ gây dao động giữa các kỳ dự báo.",
+        "iLabel": "Ki (Tích phân - Khử sai số hệ thống tích lũy)",
+        "iCaption": "Khử dần sai số lệch kéo dài (hết hàng hoặc ứ tồn), đưa dự báo về đúng mốc 95%.",
+        "dLabel": "Kd (Vi phân - Giảm rung khi nhu cầu biến động)",
+        "dCaption": "Dự đoán xu hướng biến động đơn hàng và ghìm dao động của mô hình sớm."
+      },
+      "successFeedback": "ỔN ĐỊNH! Độ chính xác dự báo giữ đúng 95% — kho không bị hết hàng lúc cao điểm và cũng không bị ứ tồn sau đó!",
+      "failFeedback": "Bộ tham số đã ổn định nhưng còn lệch nhiều so với tham chiếu. Hãy bấm nút ⚡ Gợi ý Mentor để xem bộ tham số mẫu, rồi tinh chỉnh gần lại.",
+      "expReward": 500,
+      "badgeAwarded": {
+        "id": "badge_demand_wizard",
+        "name": "Nhà Tiên Tri Nhu Cầu",
+        "icon": "Activity",
+        "description": "Ổn định độ chính xác dự báo nhu cầu bằng bộ điều khiển PID giữa bão cao điểm."
+      }
+    }
+  ],
+  "realityCheck": {
+    "advantages": [
+      "Ngành không bao giờ hết việc: mọi công ty bán hàng đều cần vận chuyển, kho bãi và chuỗi cung ứng.",
+      "Môi trường năng động, thường xuyên phải ra kho và gặp gỡ tài xế, đối tác thay vì ngồi bàn giấy cả ngày.",
+      "Dữ liệu vận hành phong phú nên người giỏi phân tích thăng tiến rất nhanh.",
+      "Có cơ hội làm việc cho các tập đoàn quốc tế (DHL, Kuehne + Nagel, DKSH) với môi trường chuyên nghiệp."
+    ],
+    "challenges": [
+      "Giờ cao điểm và cuối mùa sale thường phải làm thêm giờ, thậm trực đêm khi hàng về dồn dập.",
+      "Áp lực giao đúng hẹn cao: mỗi chuyến trễ đều ảnh hưởng trực tiếp đến trải nghiệm khách hàng.",
+      "Làm việc nhiều ngoài kho, phải di chuyển nhiều và chịu thời tiết nóng lạnh theo mùa.",
+      "Cần liên tục cập nhật công nghệ kho (WMS, robot AGV, mã vạch) để không bị lỗi thời."
+    ]
+  },
+  "riasecMapping": {
+    "primary": "C",
+    "primaryName": "Conventional (Quy củ / Hệ thống)",
+    "secondary": "E",
+    "secondaryName": "Enterprising (Năng động / Quản lý)",
+    "description": "Ngành hợp với người thích làm việc có quy trình, số liệu rõ ràng, đồng thời biết điều phối người - hàng - tuyến và quyết định nhanh trong giờ cao điểm."
+  },
+  "admissionReference": {
+    "schoolName": "Đại học Bách khoa Hà Nội",
+    "schoolCode": "BKA",
+    "majorName": "Logistics và Quản lý chuỗi cung ứng (CT tiên tiến)",
+    "majorCode": "LOG-01",
+    "targetBlocks": ["A01", "B03", "C01", "C02", "D07", "X02"],
+    "benchmarkHistory": [{ "year": 2025, "score": 25.06 }],
+    "note": "Số liệu lấy từ bảng điểm chuẩn của trường, phương thức thi THPT năm 2025 cho ngành Logistics và Quản lý chuỗi cung ứng (chương trình tiên tiến) — mã EM-E14."
+  }
+}

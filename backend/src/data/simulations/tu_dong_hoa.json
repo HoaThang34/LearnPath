@@ -41,7 +41,9 @@
       "Schneider Electric",
       "ABB Automation",
       "Unilever / Heineken / Vinamilk (Nhà máy Mega tự động)"
-    ]
+    ],
+    "estimatedMinutes": 6,
+    "showFactory3d": true
   },
   "dayInLife": [
     {
@@ -173,7 +175,7 @@
       "targetValue": 200,
       "acceptableTolerance": 2.5,
       "initialDisturbance": -35,
-      "optimalPID": { "kp": 60, "ki": 30, "kd": 45 },
+      "optimalPID": { "kp": 60, "ki": 75, "kd": 45 },
       "expReward": 500,
       "badgeAwarded": {
         "id": "badge_pid_guru",

@@ -60,75 +60,25 @@ router.post('/:majorCode/submit-round', (req, res) => {
       return res.status(404).json({ error: 'Không tìm thấy kịch bản ngành này.' });
     }
 
-    const round = sim.gameRounds.find((r) => r.roundId === Number(roundId));
+    const rounds = Array.isArray(sim.gameRounds) ? sim.gameRounds : [];
+    const round = rounds.find((r) => r.roundId === Number(roundId));
     if (!round) {
       return res.status(404).json({ error: 'Không tìm thấy vòng chơi tương ứng.' });
     }
 
-    let isSuccess = false;
-    let feedback = '';
-    let expEarned = 0;
-    let badge = null;
-
-    if (round.type === 'troubleshooting') {
-      const selectedOptionId = submission?.selectedOptionId;
-      const sensorStep = round.interactiveSteps.find((s) => s.stepId === 'sensor_action');
-      const option = sensorStep?.options?.find((o) => o.id === selectedOptionId);
-
-      if (option && option.isCorrect) {
-        isSuccess = true;
-        feedback = option.feedback;
-        expEarned = round.expReward;
-        badge = round.badgeAwarded;
-      } else {
-        isSuccess = false;
-        feedback = option ? option.feedback : 'Lựa chọn chưa chính xác!';
-      }
-    } else if (round.type === 'logic_sequencer') {
-      const sequence = submission?.sequence || [];
-      const correct = round.correctSequence || [];
-      const isMatch =
-        sequence.length === correct.length &&
-        sequence.every((val, idx) => val === correct[idx]);
-
-      if (isMatch) {
-        isSuccess = true;
-        feedback = 'Tuyệt vời! Chuỗi logic tuần tự hoàn toàn chính xác. Dây chuyền phân loại 100% không làm rơi vỡ!';
-        expEarned = round.expReward;
-        badge = round.badgeAwarded;
-      } else {
-        isSuccess = false;
-        feedback = 'Thứ tự logic chưa chuẩn xác, sản phẩm có thể bị kẹt hoặc gạt hụt. Hãy rà soát lại thứ tự điều kiện & hành động!';
-      }
-    } else if (round.type === 'pid_tuning') {
-      const { kp, ki, kd } = submission || {};
-      const targetKp = round.optimalPID?.kp || 60;
-      const targetKi = round.optimalPID?.ki || 30;
-      const targetKd = round.optimalPID?.kd || 45;
-
-      const diff =
-        Math.abs(Number(kp) - targetKp) +
-        Math.abs(Number(ki) - targetKi) +
-        Math.abs(Number(kd) - targetKd);
-
-      // Cho phép sai số dung sai tổng cộng 35 điểm
-      if (diff <= 35) {
-        isSuccess = true;
-        feedback = 'Rất ấn tượng! Thuật toán PID đã dập tắt dao động và ổn định nhiệt độ lò ở 200°C chuẩn xác!';
-        expEarned = round.expReward;
-        badge = round.badgeAwarded;
-      } else {
-        isSuccess = false;
-        feedback = 'Nhiệt độ vẫn còn dao động hoặc vọt lố quá mức cho phép. Hãy tăng D để hãm vọt lố hoặc chỉnh lại I!';
-      }
+    const evaluation = evaluateRound(round, submission || {});
+    if (!evaluation) {
+      return res
+        .status(400)
+        .json({ error: `Loại vòng chơi "${round.type}" chưa được hỗ trợ.` });
     }
 
     res.json({
       success: true,
-      isSuccess,
-      feedback,
-      expEarned: isSuccess ? expEarned : 0,
-      badge: isSuccess ? badge : null,
+      isSuccess: evaluation.isSuccess,
+      feedback: evaluation.feedback,
+      expEarned: evaluation.isSuccess ? evaluation.expReward : 0,
+      badge: evaluation.isSuccess ? round.badgeAwarded : null,
       linkedCourse: round.linkedCourse,
     });
   } catch (error) {
@@ -136,6 +86,81 @@ router.post('/:majorCode/submit-round', (req, res) => {
     res.status(500).json({ error: 'Lỗi kiểm tra vòng chơi mô phỏng.' });
   }
 });
+
+// Evaluates one round. Returns null for an unsupported round type so the
+// route can answer 400 instead of pretending the answer was wrong.
+// Every message prefers the copy stored in the simulation script and only
+// falls back to the original automation wording.
+function evaluateRound(round, submission) {
+  if (round.type === 'troubleshooting') {
+    const steps = Array.isArray(round.interactiveSteps) ? round.interactiveSteps : [];
+    const requestedStep = submission.stepId
+      ? steps.find((step) => step.stepId === submission.stepId && Array.isArray(step.options))
+      : null;
+    const optionStep =
+      requestedStep || steps.find((step) => Array.isArray(step.options) && step.options.length > 0);
+    const option = optionStep
+      ? optionStep.options.find((item) => item.id === submission.selectedOptionId)
+      : null;
+
+    if (!option) {
+      return {
+        isSuccess: false,
+        feedback: round.failFeedback || 'Chưa chọn phương án xử lý. Hãy kiểm tra lại các bước chẩn đoán!',
+        expReward: 0,
+      };
+    }
+
+    return {
+      isSuccess: Boolean(option.isCorrect),
+      feedback:
+        option.feedback ||
+        (option.isCorrect
+          ? round.successFeedback || 'Xử lý thành công!'
+          : round.failFeedback || 'Phương án chưa chính xác, hãy thử lại!'),
+      expReward: round.expReward || 0,
+    };
+  }
+
+  if (round.type === 'logic_sequencer') {
+    const sequence = Array.isArray(submission.sequence) ? submission.sequence : [];
+    const correct = Array.isArray(round.correctSequence) ? round.correctSequence : [];
+    const isMatch =
+      sequence.length === correct.length && sequence.every((val, idx) => val === correct[idx]);
+
+    return {
+      isSuccess: isMatch,
+      feedback: isMatch
+        ? round.successFeedback ||
+          'Tuyệt vời! Chuỗi logic tuần tự hoàn toàn chính xác. Dây chuyền phân loại 100% không làm rơi vỡ!'
+        : round.failFeedback ||
+          'Thứ tự logic chưa chuẩn xác, sản phẩm có thể bị kẹt hoặc gạt hụt. Hãy rà soát lại thứ tự điều kiện & hành động!',
+      expReward: round.expReward || 0,
+    };
+  }
+
+  if (round.type === 'pid_tuning') {
+    const optimal = round.optimalPID || {};
+    const tolerance = Number.isFinite(Number(round.tolerance)) ? Number(round.tolerance) : 35;
+    const diff =
+      Math.abs(Number(submission.kp) - Number(optimal.kp || 60)) +
+      Math.abs(Number(submission.ki) - Number(optimal.ki || 30)) +
+      Math.abs(Number(submission.kd) - Number(optimal.kd || 45));
+    const isSuccess = Number.isFinite(diff) && diff <= tolerance;
+
+    return {
+      isSuccess,
+      feedback: isSuccess
+        ? round.successFeedback ||
+          'Rất ấn tượng! Thuật toán PID đã dập tắt dao động và ổn định nhiệt độ lò ở 200°C chuẩn xác!'
+        : round.failFeedback ||
+          'Giá trị điều khiển vẫn chưa ổn định. Hãy tăng P để phản ứng nhanh hơn, chỉnh I để khử sai số tĩnh hoặc tăng D để hãm dao động!',
+      expReward: round.expReward || 0,
+    };
+  }
+
+  return null;
+}
 
 // POST /api/mo-phong-nghe-nghiep/:majorCode/save-log - Lưu tiến trình hoàn thành game của người dùng
 router.post('/:majorCode/save-log', requireAuth, async (req, res) => {

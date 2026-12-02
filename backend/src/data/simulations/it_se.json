@@ -1,0 +1,298 @@
+{
+  "majorCode": "IT-SE",
+  "majorName": "Công nghệ thông tin (Kỹ thuật Phần mềm)",
+  "industryCluster": "Công nghệ Thông tin",
+  "badgeTitle": "Lập trình viên Siêu cấp",
+  "overview": {
+    "title": "Công nghệ Thông tin (Kỹ thuật Phần mềm) là gì?",
+    "description": "Kỹ thuật Phần mềm là ngành biến ý tưởng thành sản phẩm số chạy hàng triệu lượt mỗi ngày: ứng dụng ngân hàng, ví điện tử, sàn thương mại điện tử. Kỹ sư phần mềm không chỉ viết code mà còn thiết kế kiến trúc, kiểm thử, triển khai và bảo trì hệ thống sao cho nhanh, ổn định và an toàn.",
+    "roles": [
+      {
+        "title": "Kỹ sư Phát triển phần mềm (Full-stack)",
+        "description": "Viết mã nguồn cho giao diện và máy chủ, thiết kế API, tối ưu truy vấn cơ sở dữ liệu và sửa lỗi sản phẩm theo yêu cầu kinh doanh.",
+        "skills": ["React / Node.js", "Thiết kế REST API", "Git & Code Review", "Kiểm thử đơn vị (Unit Test)"]
+      },
+      {
+        "title": "Kỹ sư Kiểm thử tự động (QA Automation)",
+        "description": "Thiết kế bộ kiểm thử tự động, mô phỏng hành vi người dùng, bắt lỗi trước khi phát hành và bảo vệ chất lượng mỗi bản phát hành.",
+        "skills": ["Playwright / Selenium", "Kiểm thử hồi quy", "Viết kịch bản test", "Phân tích lỗi & báo cáo"]
+      },
+      {
+        "title": "Kỹ sư DevOps & Hạ tầng Cloud",
+        "description": "Xây dựng đường ống tích hợp - triển khai tự động (CI/CD), vận hành cụm máy chủ, giám sát hệ thống và xử lý sự cố ngoài giờ làm việc.",
+        "skills": ["Docker / Kubernetes", "CI/CD (Jenkins, GitLab)", "AWS / Azure", "Giám sát & cảnh báo"]
+      },
+      {
+        "title": "Kỹ sư Phân tích & Thiết kế hệ thống",
+        "description": "Làm việc với khách hàng để chốt yêu cầu, mô hình hóa hệ thống, chọn công nghệ và dẫn dắt nhóm kỹ thuật đưa giải pháp vào vận hành.",
+        "skills": ["Mô hình hóa UML", "Thiết kế kiến trúc", "Quản lý yêu cầu", "Giao tiếp & thuyết trình"]
+      }
+    ],
+    "salaryLadder": [
+      { "level": "Lập trình viên mới tốt nghiệp (0 - 1 năm)", "range": "12 - 18 triệu/tháng", "note": "Thực tập sinh hoặc Fresher tham gia dự án có mentor dẫn dắt" },
+      { "level": "Kỹ sư có kinh nghiệm (2 - 4 năm)", "range": "22 - 40 triệu/tháng", "note": "Phụ trách độc lập module, review code và hướng dẫn thực tập sinh" },
+      { "level": "Trưởng nhóm / Kiến trúc sư phần mềm (5+ năm)", "range": "45 - 90+ triệu/tháng", "note": "Thiết kế kiến trúc, quản lý nhóm phát triển và quyết định công nghệ" }
+    ],
+    "topEmployers": [
+      "FPT Software",
+      "Viettel Group",
+      "VNG Corporation",
+      "KMS Technology",
+      "Samsung SDS Vietnam",
+      "Shopee Vietnam",
+      "MoMo (Ví điện tử)"
+    ],
+    "estimatedMinutes": 6,
+    "radarAxes": [
+      { "key": "logic", "label": "Tư duy Logic", "value": 92 },
+      { "key": "architecture", "label": "Thiết kế Kiến trúc", "value": 88 },
+      { "key": "discipline", "label": "Kỷ luật Code", "value": 90 },
+      { "key": "deadline", "label": "Chịu áp lực Deadline", "value": 84 },
+      { "key": "teamwork", "label": "Làm việc Nhóm", "value": 80 }
+    ],
+    "reportHeadline": "Chúc mừng bạn đã hoàn thành ca trực Kỹ thuật Phần mềm!",
+    "reportSummary": "Bạn đã xử lý 3 tình huống gần với công việc thật nhất của một kỹ sư phần mềm: xử lý sự cố production, thiết kế pipeline phát hành và ổn định hệ thống dưới tải. Đây chính là nhịp làm việc hàng ngày của nghề."
+  },
+  "dayInLife": [
+    {
+      "time": "08:30 - 09:00",
+      "title": "Đọc nhật ký hệ thống & xử lý cảnh báo qua đêm",
+      "detail": "Mở bảng giám sát, kiểm tra cảnh báo của đêm qua, xem tốc độ phản hồi API và số lỗi phát sinh trong khi cả team còn chưa tới công ty.",
+      "tools": ["Grafana Dashboard", "Sentry (báo lỗi)", "Cà phê sáng ☕"],
+      "stressLevel": 25
+    },
+    {
+      "time": "09:00 - 09:30",
+      "title": "Họp stand-up 15 phút cùng nhóm phát triển",
+      "detail": "Mỗi người báo cáo: hôm qua làm gì, hôm nay làm gì và đang vướng ở đâu. Product Owner chốt lại các task cần đẩy nhanh trước đợt phát hành cuối tuần.",
+      "tools": ["Jira Board", "Google Meet", "Sổ tay task"],
+      "stressLevel": 20
+    },
+    {
+      "time": "09:30 - 11:30",
+      "title": "Lập trình tính năng mới cho tính năng thanh toán",
+      "detail": "Viết API tích hợp cổng thanh toán, thêm kiểm thử cho nhánh lỗi trùng giao dịch và tự review lại code trước khi gửi lên kho mã.",
+      "tools": ["VS Code / JetBrains", "Git & GitLab", "Postman"],
+      "stressLevel": 45
+    },
+    {
+      "time": "13:30 - 15:00",
+      "title": "BÁO ĐỘNG: Dịch vụ thanh toán ngoài giờ cao điểm",
+      "detail": "Nhận tin nhắn cảnh báo: API trả lỗi 500 hàng loạt. Vào đọc log, khoanh vùng bản phát hành 14:02, rollback và theo dõi chỉ số phục hồi từng phút.",
+      "tools": ["Terminal & kubectl", "Grafana", "Nhóm chat khẩn cấp"],
+      "stressLevel": 90
+    },
+    {
+      "time": "15:00 - 16:30",
+      "title": "Review code cho đồng nghiệp & sửa lỗi kiểm thử",
+      "detail": "Đọc pull request của 2 đồng nghiệp, góp ý cách đặt tên hàm và cấu trúc dữ liệu, sau đó tự sửa các kiểm thử đang lỗi trên máy tích hợp liên tục.",
+      "tools": ["GitLab Merge Request", "Trình kiểm thử tự động"],
+      "stressLevel": 40
+    },
+    {
+      "time": "16:30 - 17:30",
+      "title": "Triển khai bản vá & viết ghi chú bàn giao",
+      "detail": "Đẩy bản vá lên môi trường thử nghiệm, chạy kiểm thử hồi quy, cập nhật tài liệu và để lại ghi chú cho ca trực ngày mai.",
+      "tools": ["CI/CD Pipeline", "Tài liệu kỹ thuật (Wiki)"],
+      "stressLevel": 30
+    }
+  ],
+  "gameRounds": [
+    {
+      "roundId": 1,
+      "type": "troubleshooting",
+      "title": "Vòng 1: Báo động production - API thanh toán trả lỗi 500",
+      "description": "Đúng giờ cao điểm, hệ thống thanh toán của shop online bắt đầu trả lỗi 500 hàng loạt, khách không thể đặt hàng. Mỗi phút gián đoạn làm mất khoảng 4.800.000 VNĐ đơn hàng. Hãy mở tủ rack, kiểm tra nguồn và đèn báo, rồi chọn cách xử lý an toàn nhất cho dữ liệu giao dịch!",
+      "downtimeCostPerSecond": 80000,
+      "timeLimitSeconds": 90,
+      "faultStory": "Màn hình giám sát cảnh báo: 'HTTP 500 - payment-service không phản hồi, 378 đơn hàng đang kẹt ở bước thanh toán'. Nhóm vận hành bấm chuông gọi kỹ sư trực.",
+      "ui": {
+        "bannerUnresolved": "BÁO ĐỘNG: API THANH TOÁN TRẢ LỖI 500 TỔNG!",
+        "bannerResolved": "HỆ THỐNG ĐÃ PHỤC HỒI - ĐƠN HÀNG CHẠY LẠI!",
+        "cabinetTitle": "Tủ Rack Máy Chủ Prod-Cluster-02",
+        "cabinetMeta": "UPS 220V / Hai đường mạng dự phòng",
+        "doorTitle": "Cửa rack đang khóa an toàn (khu vực dữ liệu)",
+        "doorHint": "Bấm mở để kiểm tra đèn LED báo lỗi và đo nguồn cấp cho dàn máy chủ.",
+        "doorButton": "Mở khóa cửa rack",
+        "powerLabel": "Nguồn UPS 220V",
+        "powerHint": "Bấm để đo bằng đồng hồ vạn năng",
+        "powerResult": "VOM: 220.4 VAC (OK)",
+        "relayLabel": "Công tắc mạng dự phòng",
+        "relaySub": "Failover UPS + switch kép",
+        "controllerBrand": "DELL",
+        "controllerModel": "PowerEdge R750 (Docker Swarm)",
+        "statusRun": "ONLINE",
+        "statusFault": "DOWN / 500 ERROR",
+        "inputsTitle": "Trạng thái đèn LED báo trên rack (Rack 1 - Rack 8):",
+        "inputs": ["PWR", "NET", "DISK", "RAID", "CPU", "MEM", "FAN", "PSU"],
+        "inputPrefix": "",
+        "targetInput": "RAID",
+        "targetInputNote": ": LED báo lỗi cụm RAID dự phòng",
+        "diagnosis": "💡 Kết quả chẩn đoán: Đèn RAID nhấp nháy đỏ — một ổ trong cụm RAID1 đang báo lỗi nên container lưu đơn hàng liên tục retry. Nguồn UPS và đường mạng vẫn ổn định.",
+        "panelTitle": "Quyết định khắc phục của Kỹ sư",
+        "panelLocked": "Hãy mở cửa rack, kiểm tra nguồn và đọc đèn LED trước khi quyết định cách xử lý.",
+        "panelPrompt": "Bạn đã thấy cảnh báo RAID. Cách xử lý nào vừa khôi phục dịch vụ vừa không làm mất dữ liệu đơn hàng?"
+      },
+      "interactiveSteps": [
+        {
+          "stepId": "power_check",
+          "action": "Đo điện áp UPS cấp cho dàn rack",
+          "correctTool": "vom",
+          "resultGood": "Đồng hồ vạn năng chỉ 220.4 VAC. Nguồn cấp ổn định, loại trừ lỗi mất điện.",
+          "hint": "Nguồn tốt, hãy kiểm tra đèn LED báo lỗi trên các khay máy chủ."
+        },
+        {
+          "stepId": "led_check",
+          "action": "Soi đèn LED báo lỗi trên mặt trước rack",
+          "correctTool": "inspect_plc",
+          "resultGood": "Đèn RAID nhấp nháy đỏ trong khi các đèn PWR, NET sáng xanh ổn định.",
+          "hint": "Cụm lưu trữ đang có vấn đề. Hãy xem phương án xử lý nào an toàn cho dữ liệu."
+        },
+        {
+          "stepId": "fix_action",
+          "action": "Quyết định cách xử lý sự cố thanh toán",
+          "options": [
+            {
+              "id": "opt1",
+              "text": "Khởi động lại toàn bộ cụm Kubernetes ngay (mất khoảng 30 phút, nguy cơ mất giao dịch chưa ghi)",
+              "isCorrect": false,
+              "penalty": 20,
+              "feedback": "Quá liều! Khởi động cả cụm đúng lúc đang xử lý đơn sẽ kéo dài downtime và có thể mất các giao dịch chưa được ghi vào cơ sở dữ liệu."
+            },
+            {
+              "id": "opt2",
+              "text": "Nâng cấp khung thanh toán lên bản mới nhất ngay giữa giờ cao điểm",
+              "isCorrect": false,
+              "penalty": 15,
+              "feedback": "Sai thời điểm! Nâng cấp giữa giờ cao điểm vừa không cứu được đơn hàng đang kẹt vừa tạo thêm rủi ro lỗi mới."
+            },
+            {
+              "id": "opt3",
+              "text": "Hoàn tác (rollback) bản phát hành 14:02 về phiên bản trước và chuyển lưu lượng sang 2 pod dự phòng",
+              "isCorrect": true,
+              "penalty": 0,
+              "feedback": "CHÍNH XÁC! Rollback nhanh trong vài phút, lưu lượng chuyển sang pod dự phòng, hệ thống thanh toán hoạt động trở lại mà không mất dữ liệu đơn hàng."
+            }
+          ]
+        }
+      ],
+      "expReward": 350,
+      "badgeAwarded": {
+        "id": "badge_incident_commander",
+        "name": "Thủ Lĩnh Xử Lý Sự Cố Production",
+        "icon": "Wrench",
+        "description": "Khôi phục dịch vụ ngoài giờ cao điểm mà không làm mất dữ liệu giao dịch."
+      }
+    },
+    {
+      "roundId": 2,
+      "type": "logic_sequencer",
+      "title": "Vòng 2: The Logic Runner - Thiết kế pipeline phát hành phần mềm",
+      "description": "Nhóm vừa hoàn thành tính năng mới và cần đưa code lên môi trường thử nghiệm. Hãy sắp xếp các khối điều kiện và hành động thành đúng trình tự pipeline: tích hợp, kiểm thử, duyệt, đóng gói và triển khai — sai một bước là build lỗi sẽ bị đẩy lên production!",
+      "downtimeCostPerSecond": 0,
+      "timeLimitSeconds": 120,
+      "targetProducts": 5,
+      "ui": {
+        "stationTitle": "Mô Phỏng Pipeline Tích Hợp Liên Tục CI/CD (2D)",
+        "counterLabel": "Số build đạt:",
+        "targetCount": 5,
+        "legendGood": "Build thành công (cho qua)",
+        "legendDefect": "Build lỗi (phải chặn lại)",
+        "legendSensor": "Cổng kiểm thử tự động",
+        "panelTitle": "Sắp xếp Thứ tự Khối Lệnh Pipeline",
+        "panelHint": "Xếp đúng trình tự: tích hợp code → chạy kiểm thử → duyệt người review → đóng gói → triển khai.",
+        "runButton": "Chạy pipeline & Triển khai",
+        "blockPrefix": "Bước",
+        "cameraLabel": "CI",
+        "binLabel": "KHO BUILD"
+      },
+      "availableBlocks": [
+        { "id": "B1", "name": "Nhận commit từ nhánh main (kích hoạt pipeline)", "category": "trigger", "icon": "ArrowRight" },
+        { "id": "B2", "name": "Chạy bộ kiểm thử tự động: toàn bộ phải đạt 100%", "category": "test", "icon": "Scan" },
+        { "id": "B3", "name": "Chờ 1 reviewer phê duyệt pull request", "category": "review", "icon": "Clock" },
+        { "id": "B4", "name": "Đóng gói Docker image & quét lỗ hổng bảo mật", "category": "build", "icon": "Zap" },
+        { "id": "B5", "name": "Triển khai lên môi trường staging & thông báo nhóm", "category": "deploy", "icon": "RotateCcw" }
+      ],
+      "correctSequence": ["B1", "B2", "B3", "B4", "B5"],
+      "successFeedback": "CHÍNH XÁC 100%! Pipeline chạy trơn tru: code được kiểm thử, duyệt và triển khai lên staging mà không có build lỗi nào lọt qua!",
+      "failFeedback": "BUILD BỊ CHẶN! Thứ tự sai khiến code lỗi lọt lên môi trường triển khai. Hãy rà lại: kiểm thử phải chạy trước khi duyệt, đóng gói phải làm trước khi triển khai!",
+      "expReward": 450,
+      "badgeAwarded": {
+        "id": "badge_pipeline_architect",
+        "name": "Kiến Trúc Sư Pipeline",
+        "icon": "Cpu",
+        "description": "Thiết kế pipeline CI/CD đúng trình tự từ commit đến môi trường triển khai."
+      }
+    },
+    {
+      "roundId": 3,
+      "type": "pid_tuning",
+      "title": "Vòng 3: Ổn định tỷ lệ Cache Hit dưới tải tăng đột biến",
+      "description": "Hệ thống tìm kiếm đang giữ tỷ lệ Cache Hit ở mức tốt, nhưng một đợt khuyến mại kéo theo lưu lượng tăng vọt làm cache miss liên tục. Hãy tinh chỉnh 3 thanh trượt P, I và D để đưa tỷ lệ Cache Hit ổn định về đúng 95% (±1%) và chống dao động giữa các nút cache!",
+      "targetValue": 95,
+      "acceptableTolerance": 1,
+      "initialDisturbance": -12,
+      "optimalPID": { "kp": 55, "ki": 60, "kd": 55 },
+      "ui": {
+        "unit": "%",
+        "axisMin": 50,
+        "axisMax": 100,
+        "ambientValue": 55,
+        "safeBand": 1,
+        "disturbanceAmount": 12,
+        "initialValue": 88,
+        "graphTitle": "Đồ Thị Tỷ Lệ Cache Hit (%) Thời Gian Thực",
+        "currentLabel": "Tỷ lệ Cache Hit hiện tại:",
+        "targetLabel": "MỤC TIÊU 95%",
+        "safeBandLabel": "Dải màu xanh: tỷ lệ đạt yêu cầu (94% - 96%)",
+        "disturbanceLabel": "Thử thách: Cú tăng lưu lượng đột ngột (-12%)",
+        "disturbanceFeedback": "BÁO ĐỘNG: Lưu lượng tìm kiếm tăng vọt làm cache miss liên tục! Tỷ lệ sụt 12% — hãy quan sát bộ điều khiển PID bù lại!",
+        "pLabel": "Kp (Tỉ lệ - Phản ứng ngay với cache miss)",
+        "pCaption": "Tăng Kp giúp tỷ lệ bật lại nhanh, nhưng để quá cao sẽ gây dao động giữa các nút cache.",
+        "iLabel": "Ki (Tích phân - Khử sai số tồn đọng)",
+        "iCaption": "Khử phần trăm hụt tích lũy theo thời gian, đưa tỷ lệ về đúng mốc 95%.",
+        "dLabel": "Kd (Vi phân - Giảm rung khi đổi workload)",
+        "dCaption": "Dự đoán xu hướng biến thiên lưu lượng và ghìm dao động sớm."
+      },
+      "successFeedback": "XUẤT SẮC! Tỷ lệ Cache Hit ổn định ở 95%, người dùng không còn thấy trang tải chậm!",
+      "failFeedback": "Bộ tham số đã ổn định nhưng còn lệch nhiều so với tham chiếu. Hãy bấm nút ⚡ Gợi ý Mentor để xem bộ tham số mẫu, rồi tinh chỉnh gần lại.",
+      "expReward": 500,
+      "badgeAwarded": {
+        "id": "badge_pid_performance",
+        "name": "Bậc Thầy Ổn Định Hiệu Năng",
+        "icon": "Activity",
+        "description": "Dập tắt dao động hiệu năng hệ thống bằng bộ điều khiển PID vòng kín."
+      }
+    }
+  ],
+  "realityCheck": {
+    "advantages": [
+      "Nhu cầu nhân lực lớn và liên tục: hầu hết mọi doanh nghiệp, ngân hàng và công ty phần mềm đều cần kỹ sư phát triển.",
+      "Có thể làm việc linh hoạt: văn phòng, làm từ xa hoặc làm việc với đội ngũ ở nhiều quốc gia.",
+      "Bắt đầu nhanh với chi phí học tập thấp: chỉ cần máy tính, mạng internet và sự kiên trì luyện tập.",
+      "Lộ trình thăng tiến rõ ràng: từ lập trình viên đến nhóm trưởng, kiến trúc sư hoặc chuyên gia công nghệ."
+    ],
+    "challenges": [
+      "Phải học công nghệ mới liên tục vì công cụ và khung phần mềm đổi mới rất nhanh.",
+      "Áp lực tiến độ và lịch phát hành: có khi phải xử lý lỗi khẩn cấp ngoài giờ hành chính.",
+      "Ngồi làm việc với máy tính nhiều, dễ mỏi mắt và mỏi cổ vai gáy nếu không giữ thói quen vận động.",
+      "Sản phẩm lỗi ảnh hưởng trực tiếp đến người dùng nên áp lực trách nhiệm khá cao."
+    ]
+  },
+  "riasecMapping": {
+    "primary": "I",
+    "primaryName": "Investigative (Nghiên cứu / Khám phá)",
+    "secondary": "C",
+    "secondaryName": "Conventional (Quy củ / Hệ thống)",
+    "description": "Ngành này phù hợp với người thích tư duy logic, mổ xẻ vấn đề thành từng lớp nhỏ và làm việc theo quy trình kỷ luật: phân tích yêu cầu, viết code, kiểm thử, rồi mới phát hành."
+  },
+  "admissionReference": {
+    "schoolName": "Đại học Bách khoa Hà Nội",
+    "schoolCode": "BKA",
+    "majorName": "Công nghệ thông tin (Việt - Nhật)",
+    "majorCode": "IT-SE",
+    "targetBlocks": ["A00", "A01", "D28"],
+    "benchmarkHistory": [{ "year": 2025, "score": 27.97 }],
+    "note": "Số liệu lấy từ bảng điểm chuẩn của trường, phương thức thi THPT năm 2025 cho ngành Công nghệ thông tin (Việt - Nhật) — mã IT-E6. Trường chưa công bố dòng điểm chuẩn riêng cho chuyên ngành Kỹ thuật phần mềm nên đây là số tham khảo gần nhất."
+  }
+}

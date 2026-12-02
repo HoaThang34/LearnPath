@@ -1,6 +1,6 @@
 # KNOWN_ISSUES — Verified bugs and risks
 
-> Last verified: **2026-10-23**.
+> Last verified: **2026-12-02**.
 > Priority: **P0** = broken build/data loss/security; **P1** = wrong result or broken core feature; **P2** = UX/performance/edge case; **P3** = cosmetic/docs.
 > Status: **Fixed** = changed and verified; **Mitigated** = harmful symptom removed/disclosed, root cause remains; **Open** = verified and unresolved; **Deferred** = needs a product/data decision.
 
@@ -41,6 +41,9 @@ All fixes below are in the working tree only. Nothing has been committed or push
 | KI-25 | P2 | Performance | First `/api/career/recommendations` request scans `diem_thi_thptqg` per rubric combo; cached 10 min | Open |
 | KI-26 | P3 | Docs/data | Mathematical proof shows 62/64 sets across 143/145 rubrics; 79 was an early unnormalized draft | Resolved |
 | KI-27 | P3 | AI chat UI | Switching conversation / starting a new chat is still blocked while a turn is streaming (only leaving the page resumes) | Deferred |
+| KI-28 | P2 | Career map | Rubric major name can resolve to a different program than the drawer's score | Open |
+| KI-29 | P2 | Simulation data | Simulation benchmarks quote `diem_chuan` rows that differ from the official HUST PDF for ME1/EM-E14/ET2 | Mitigated |
+| KI-30 | P1 | Simulation game | EE-E1 PID round: shipped `optimalPID` never stabilises, so the mentor hint loses | Fixed |
 
 ## Data snapshot
 
@@ -453,6 +456,69 @@ exact, and the UI shows "Khớp tương ứng (tên gần đúng)" for `standard
 (`standard_major_code`), or show the matched program name + campus explicitly in the panel header so the user
 can see which program each number belongs to. Needs a product decision on whether `diem_chuan` and
 `program_admission_stats` must be joined on `program_key`.
+
+## KI-29 — Simulation benchmarks can differ from the official HUST cutoff table (Mitigated)
+
+Observed 2026-12-02 while writing the four new simulation seeds. The `admissionReference.benchmarkHistory`
+values come from the live `diem_chuan` table (nam = 2025, thi THPT), but the official HUST admission-information
+PDF in the repo quotes a different 2025 THPT cutoff for three of the four programs:
+
+| Major | Simulation JSON (DB `diem_chuan`) | HUST PDF, "Năm 2025" THPT | Program |
+|---|---|---|---|
+| IT-SE | 27.97 (IT-E6) | **27.97 — matches** | Công nghệ thông tin (Việt - Nhật) |
+| ME-ROBOT | 28.47 (ME1) | **27.90** | Kỹ thuật Cơ điện tử |
+| LOG-01 | 25.06 (EM-E14) | **23.71** | Logistics và Quản lý chuỗi cung ứng (CT tiên tiến) |
+| BME-01 | 27.15 (ET2) | **26.32** | Kỹ thuật Y sinh |
+
+**Evidence**: `pdf-parse` extraction of `data/tinh_hinh_tuyen_sinh/source/thong-tin-tuyen-sinh-dai-hoc-2026f.pdf`
+(the "Năm 2025 | Năm 2024 — Điểm trúng tuyển/Thang điểm xét" table). Column order was verified against rows the
+two sources agree on: EE2 2025 = 28.48 and EE-E8 2025 = 28.12 match the live DB, and ITE6 2025 = 27.97 matches
+the IT-SE JSON. So the mismatch is limited to ME1, EM-E14, and ET2 — exactly the rows flagged when the seeds
+were written.
+
+**Impact**: a user comparing the simulation brief with the official HUST PDF sees two different numbers for the
+same program. No value is invented — each number comes from its own source — but the sources disagree. It is not
+known which admission round or scrape produced the DB rows.
+
+**Mitigation (in place)**: every benchmark row renders `admissionReference.note`, which states the source
+("Số liệu lấy từ bảng điểm chuẩn của trường, phương thức thi THPT năm 2025 …"). IT-SE additionally discloses
+that the DB has no exact "Kỹ thuật phần mềm" row at BKA and quotes the nearest program.
+
+**Remediation (deferred)**: decide which source is authoritative for the UI (DB `diem_chuan` vs the official PDF)
+and align them, or show both with explicit labels. Needs a product decision; do not silently change either
+number.
+
+## KI-30 — EE-E1 PID round ships a losing mentor preset (Fixed)
+
+Observed and fixed 2026-12-02 with a physics harness that replicates `PidTuningLab.jsx` exactly (50 ms tick, PID clamp,
+integral clamp ±100, history 100, stability = 40+ points with last 25 in `span/68` band and `|avg−target| < span/75`,
+defaults for EE-E1: axis 100–250 °C, ambient 25, disturbance 35, start 165, target 200):
+
+| Sliders | Clean run | After disturbance at tick 60 |
+|---|---|---|
+| Old shipped `optimalPID` `{60, 30, 45}` | **failed** | **failed** |
+| New shipped `optimalPID` `{60, 75, 45}` | passes | passes |
+| Untouched default `{25, 10, 10}` | fails (by design) | fails |
+
+A grid scan around the candidate (kp 50–70 × ki 65–85 × kd 35–55) shows **75/125** winning combos, all with
+`ki ≥ 75` — a wide plateau, so `{60, 75, 45}` is not a knife-edge point. The old preset sat outside the
+plateau (`ki = 30`), which is why the "⚡ Gợi ý Mentor" button handed the user a preset that could never satisfy
+its own win condition.
+
+**Fix (approved by the user 2026-12-02)**:
+
+- `backend/src/data/simulations/tu_dong_hoa.json`: `optimalPID` → `{ kp: 60, ki: 75, kd: 45 }`.
+- `backend/scripts/seed-career-simulations.js`: gained `--update-existing` (deep-compares each content column and
+  overwrites only the drifted ones) and now creates a real `<path>.seed-backup-<stamp>` copy before the first
+  write — the previous version claimed "a backup is created first" without creating one.
+- Real `auth.db` updated via `node scripts/seed-career-simulations.js --apply --update-existing`; backup
+  `backend/database/auth.db.seed-backup-20261201231041`. Read-back: EE-E1 `{"kp":60,"ki":75,"kd":45}`, all five
+  majors `published`, 0 placeholder cards.
+- Tests: `careerSimulationSeeds.test.js` now runs the PID harness over **all five** majors (preset wins clean +
+  disturbed, defaults lose) and submits EE-E1 round 3 through the real API; `careerSimulationApi.test.js` reads the
+  preset from the seed JSON instead of hardcoding it.
+
+**Evidence**: backend suite 319/319 passing after the change.
 
 ## Out of scope / not changed
 

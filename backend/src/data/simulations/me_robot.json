@@ -1,0 +1,298 @@
+{
+  "majorCode": "ME-ROBOT",
+  "majorName": "Kỹ thuật Cơ điện tử & Robot",
+  "industryCluster": "Kỹ thuật & Công nghệ",
+  "badgeTitle": "Bậc Thầy Lắp Ráp Robot",
+  "overview": {
+    "title": "Kỹ thuật Cơ điện tử & Robot là gì?",
+    "description": "Ngành giao thoa giữa cơ khí chính xác, điện - điện tử và lập trình: từ thiết kế chi tiết cơ khí, chọn động servo và cảm biến, đến nạp lệnh cho cánh tay robot 6 bậc tự do. Kỹ sư cơ điện tử là người biến bản vẽ thành cỗ máy biết tự mình làm việc chính xác đến từng phần nghìn milimét.",
+    "roles": [
+      {
+        "title": "Kỹ sư Tích hợp & Lắp ráp Robot công nghiệp",
+        "description": "Lắp đặt, đấu nối và nghiệm thu cụm robot hàn, robot gắp dính cho nhà máy; chọn gripper, cáp và bộ giảm chấn phù hợp cho từng chi tiết.",
+        "skills": ["Đọc bản vẽ 3D (CAD)", "Chọn servo & bộ giảm chấn", "Nghiệm thu an toàn ISO 10218", "Đấu nối khí nén - điện"]
+      },
+      {
+        "title": "Kỹ sư Lập trình vận hành robot",
+        "description": "Viết chương trình cho robot bằng bộ điều khiển cầm tay, dạy robot các điểm lộ trình và tối ưu thời gian chu kỳ cho từng trạm sản xuất.",
+        "skills": ["Teach Pendant (KUKA, FANUC)", "RobotStudio / WorkVisual", "Tối ưu chu kỳ sản xuất", "Tích hợp thị giác máy"]
+      },
+      {
+        "title": "Kỹ sư R&D Cơ điện tử (Embedded)",
+        "description": "Thiết kế bo mạch điều khiển, viết firmware cho vi điều khiển và mô phỏng động học cho sản phẩm robot, thiết bị tự động hóa thế hệ mới.",
+        "skills": ["Vi điều khiển STM32", "C/C++ nhúng", "Mô phỏng kinematics", "Đọc datasheet linh kiện"]
+      },
+      {
+        "title": "Kỹ sư Dịch vụ & Bảo trì sau bán hàng",
+        "description": "Trực tiếp xuống nhà máy khách hàng để hiệu chỉnh, xử lý sự cố và đào tạo vận hành cho dây chuyền robot.",
+        "skills": ["Chẩn đoán lỗi thiết bị", "Đọc sơ đồ điện - cơ", "Tiếng Anh chuyên ngành", "Làm việc theo ca kíp"]
+      }
+    ],
+    "salaryLadder": [
+      { "level": "Kỹ sư mới tốt nghiệp (0 - 1 năm)", "range": "11 - 16 triệu/tháng", "note": "Thực tập sinh hoặc kỹ sư hỗ trợ tại xưởng lắp ráp" },
+      { "level": "Kỹ sư có kinh nghiệm (2 - 4 năm)", "range": "18 - 30 triệu/tháng", "note": "Tích hợp độc lập một trạm robot hoặc phụ trách bảo trì cụm máy" },
+      { "level": "Trưởng nhóm / Kỹ sư Giải pháp (5+ năm)", "range": "35 - 65+ triệu/tháng", "note": "Chủ trì dự án dây chuyền tự động hóa trọn gói cho khách hàng" }
+    ],
+    "topEmployers": [
+      "VinFast (Tổ hợp sản xuất ô tô điện)",
+      "Samsung Electronics Vietnam",
+      "Foxconn Vietnam",
+      "Thaco Industries",
+      "ABB (robot công nghiệp)",
+      "KUKA (đối tác tích hợp)",
+      "Yamaha Motor Việt Nam"
+    ],
+    "estimatedMinutes": 7,
+    "radarAxes": [
+      { "key": "mechanics", "label": "Tư duy Cơ khí", "value": 90 },
+      { "key": "control", "label": "Tư duy Điều khiển", "value": 88 },
+      { "key": "precision", "label": "Tính Chính xác", "value": 92 },
+      { "key": "safety", "label": "Ý thức An toàn", "value": 86 },
+      { "key": "handson", "label": "Khả năng Thực hành", "value": 89 }
+    ],
+    "reportHeadline": "Chúc mừng bạn đã hoàn thành ca trực Kỹ thuật Cơ điện tử & Robot!",
+    "reportSummary": "Ba tình huống vừa qua chính là công việc hằng ngày của kỹ sư cơ điện tử: xử lý sự cố an toàn của robot, sắp xếp logic vận hành và tinh chỉnh bộ điều khiển cho động cơ. Bạn đã thấy mình hợp với nghề tới đâu?"
+  },
+  "dayInLife": [
+    {
+      "time": "07:30 - 08:00",
+      "title": "Đi kiểm tra vòng an toàn trước ca sản xuất",
+      "detail": "Đi một vòng quanh xưởng, kiểm tra rào chắn an toàn, nút dừng khẩn cấp và áp suất khí nén trước khi dây chuyền khởi động ca sáng.",
+      "tools": ["Bảng kiểm an toàn", "Máy đo áp suất khí", "Thẻ an toàn lao động"],
+      "stressLevel": 25
+    },
+    {
+      "time": "08:00 - 09:30",
+      "title": "Dạy lại lộ trình cho robot hàn trạm 3",
+      "detail": "Nhận yêu cầu đổi kiểu hàn trên chi tiết mới, dùng bộ điều khiển cầm tay chỉnh từng điểm lộ trình và kiểm tra vùng an toàn với công nhân.",
+      "tools": ["Teach Pendant", "Bản vẽ 3D CAD", "Khẩu trang hàn"],
+      "stressLevel": 45
+    },
+    {
+      "time": "09:30 - 11:00",
+      "title": "Họp kỹ thuật tối ưu chu kỳ sản xuất",
+      "detail": "Cùng nhóm cơ khí tính lại thời gian gắp - đặt để rút chu kỳ trạm từ 6.5s xuống 6.0s, tăng sản lượng mà không tăng số robot.",
+      "tools": ["Bảng thời gian chu kỳ", "Phần mềm mô phỏng"],
+      "stressLevel": 35
+    },
+    {
+      "time": "13:30 - 15:00",
+      "title": "BÁO ĐỘNG: Robot trạm lắp dừng ở chế độ an toàn",
+      "detail": "Chuông báo kêu, robot đóng băng giữa chừng. Đọc nhật ký lỗi, phát hiện rào chắn an toàn mất tín hiệu do cáp bị kẹt khi băng chuyền rung, xử lý trong 20 phút.",
+      "tools": ["Máy đo đồng hồ vạn năng", "Sơ đồ điện tủ robot", "Bộ cờ lê - tuýp"],
+      "stressLevel": 90
+    },
+    {
+      "time": "15:00 - 16:30",
+      "title": "Viết firmware cho bo mạch cảm biến mới",
+      "detail": "Đọc datasheet cảm biến lực, viết hàm hiệu chuẩn cho bo vi điều khiển và gửi bản thử nghiệm cho phòng thí nghiệm đánh giá.",
+      "tools": ["Keil / STM32CubeIDE", "Máy phân tích logic", "Oscilloscope"],
+      "stressLevel": 40
+    },
+    {
+      "time": "16:30 - 17:00",
+      "title": "Bàn giao ca & lưu bản chương trình robot",
+      "detail": "Sao lưu chương trình robot đã chỉnh lên máy chủ, ghi rõ thay đổi vào nhật ký ca trực cho kỹ sư ca sau.",
+      "tools": ["USB/Server backup", "Nhật ký ca trực"],
+      "stressLevel": 15
+    }
+  ],
+  "gameRounds": [
+    {
+      "roundId": 1,
+      "type": "troubleshooting",
+      "title": "Vòng 1: Robot trạm lắp dừng khẩn cấp - Bắt bệnh hệ thống an toàn",
+      "description": "Robot gắp - đặt tại trạm lắp ráp bất ngờ đóng băng ở chế độ an toàn, cả dây chuyền dừng theo. Mỗi phút dừng mất khoảng 6.000.000 VNĐ sản lượng. Hãy mở tủ điều khiển, kiểm tra nguồn cấp và đèn tín hiệu, rồi chọn cách xử lý vừa an toàn cho người vận hành vừa nhanh cho dây chuyền!",
+      "downtimeCostPerSecond": 100000,
+      "timeLimitSeconds": 90,
+      "faultStory": "Màn hình HMI báo: 'SAFETY STOP - RÀO CHẶT AN TOÀN MAT KHÔNG CÓ TÍN HIỆU'. Đèn tháp chuyển đỏ, robot đứng yên giữa trạm.",
+      "ui": {
+        "bannerUnresolved": "BÁO ĐỘNG: ROBOT TRẠM LẮP DỪNG KHẨN CẤP!",
+        "bannerResolved": "HỆ THỐNG AN TOÀN ĐÃ PHỤC HỒI - ROBOT CHẠY LẠI!",
+        "cabinetTitle": "Tủ Điều Kiển Robot Robocell R-07",
+        "cabinetMeta": "380V 3 pha / Khí nén 6 bar",
+        "doorTitle": "Cửa tủ robot đang khóa an toàn",
+        "doorHint": "Bấm mở để kiểm tra rơ le an toàn và đèn tín hiệu cảm biến.",
+        "doorButton": "Mở khóa cửa tủ",
+        "powerLabel": "Nguồn servo 48VDC",
+        "powerHint": "Bấm để dùng que đo VOM",
+        "powerResult": "VOM: 48.1 VDC (OK)",
+        "relayLabel": "Rơ le an toàn (Safety Relay)",
+        "relaySub": "Kêp đôi cho nút dừng khẩn cấp",
+        "controllerBrand": "KUKA",
+        "controllerModel": "KR C5 (Cabinet R-07)",
+        "statusRun": "AUT",
+        "statusFault": "STOP / SAFETY",
+        "inputsTitle": "Trạng thái đèn LED tín hiệu an toàn (SAFE 1 - SAFE 8):",
+        "inputs": ["MAIN", "E-STOP", "AIR", "SAFE", "SERVO", "VISION", "NET", "TEMP"],
+        "inputPrefix": "",
+        "targetInput": "SAFE",
+        "targetInputNote": ": Tín hiệu rào chắn an toàn (light curtain)",
+        "diagnosis": "💡 Kết quả chẩn đoán: Đèn SAFE tắt dù rào chắn thông thoáng — đầu nối cáp tín hiệu rào chắn an toàn bị lỏng do rung động, hệ thống mất kênh an toàn nên robot tự khóa.",
+        "panelTitle": "Quyết định khắc phục của Kỹ sư",
+        "panelLocked": "Hãy mở tủ robot, kiểm tra nguồn servo và đọc đèn tín hiệu trước khi quyết định.",
+        "panelPrompt": "Bạn đã thấy đèn SAFE tắt. Cách xử lý nào vừa an toàn cho người vận hành vừa nhanh cho dây chuyền?"
+      },
+      "interactiveSteps": [
+        {
+          "stepId": "power_check",
+          "action": "Đo nguồn servo 48VDC cấp cho tủ robot",
+          "correctTool": "vom",
+          "resultGood": "VOM chỉ 48.1 VDC. Nguồn servo ổn định, loại trừ lỗi mất nguồn.",
+          "hint": "Nguồn tốt, hãy kiểm tra đèn tín hiệu an toàn trên tủ."
+        },
+        {
+          "stepId": "led_check",
+          "action": "Soi dàn đèn LED tín hiệu an toàn",
+          "correctTool": "inspect_plc",
+          "resultGood": "Đèn SAFE tắt trong khi MAIN, E-STOP, AIR vẫn sáng — kênh an toàn bị đứt tín hiệu.",
+          "hint": "Rào chắn an toàn mất tín hiệu. Hãy chọn cách khắc phục đúng quy trình an toàn."
+        },
+        {
+          "stepId": "fix_action",
+          "action": "Quyết định cách xử lý sự cố an toàn robot",
+          "options": [
+            {
+              "id": "opt1",
+              "text": "Thay toàn bộ bộ servo động cơ chính của robot (chi phí lớn, mất 4 tiếng)",
+              "isCorrect": false,
+              "penalty": 20,
+              "feedback": "Sai hoàn toàn! Động cơ servo vẫn khỏe mạnh, thay thế gây lãng phí lớn và kéo dài downtime không cần thiết."
+            },
+            {
+              "id": "opt2",
+              "text": "Vô hiệu hóa rào chắn an toàn để robot chạy tiếp cho kịp sản lượng",
+              "isCorrect": false,
+              "penalty": 25,
+              "feedback": "NGUY HIỂM! Tắt hệ thống an toàn để chạy máy là vi phạm quy tắc bảo hộ, có thể gây tai nạn cho công nhân đang đứng gần robot."
+            },
+            {
+              "id": "opt3",
+              "text": "Kiểm tra và thay đầu nối cáp tín hiệu rào chắn an toàn bị lỏng do rung động, siết lại ốc gá",
+              "isCorrect": true,
+              "penalty": 0,
+              "feedback": "CHÍNH XÁC! Kêp an toàn lấy lại tín hiệu, đèn SAFE sáng xanh, robot rời khỏi chế độ dừng và hoạt động trở lại êm ru."
+            }
+          ]
+        }
+      ],
+      "expReward": 350,
+      "badgeAwarded": {
+        "id": "badge_safety_first",
+        "name": "Bàn Tay Vàng An Toàn Công Nghiệp",
+        "icon": "Wrench",
+        "description": "Khôi phục hệ thống an toàn robot đúng quy trình mà không phải đánh đổi bằng sự an toàn của công nhân."
+      }
+    },
+    {
+      "roundId": 2,
+      "type": "logic_sequencer",
+      "title": "Vòng 2: The Logic Runner - Lập trình chu trình gắp - đặt chi tiết",
+      "description": "Cánh tay robot cần gắp chi tiết từ khay và đặt vào đúng vị trí lắp ráp. Hãy sắp xếp các khối điều kiện và hành động thành đúng trình tự: kẹp, xác nhận, chờ ổn định, di chuyển, rồi thả. Sai trình tự là chi tiết bị rơi hoặc lắp lệch vị trí!",
+      "downtimeCostPerSecond": 0,
+      "timeLimitSeconds": 120,
+      "targetProducts": 5,
+      "ui": {
+        "stationTitle": "Mô Phỏng Trạm Lắp Ráp Robot 2D (Visual Simulation)",
+        "counterLabel": "Chi tiết lắp đúng:",
+        "targetCount": 5,
+        "legendGood": "Chi tiết đạt chuẩn (lắp tiếp)",
+        "legendDefect": "Chi tiết lệch vị trí (phải loại)",
+        "legendSensor": "Vùng cảm biến kẹp chi tiết",
+        "panelTitle": "Sắp xếp Thứ tự Khối Lệnh Robot",
+        "panelHint": "Xếp đúng trình tự: kẹp chi tiết → xác nhận đã kẹp → chờ ổn định → di chuyển tới vị trí lắp → thả chi tiết.",
+        "runButton": "Nạp chương trình & Chạy thử",
+        "blockPrefix": "Khối",
+        "cameraLabel": "VISION",
+        "binLabel": "KHAY LOẠI"
+      },
+      "availableBlocks": [
+        { "id": "B1", "name": "Kích hoạt gripper kẹp chi tiết từ khay (Gripper ON)", "category": "action", "icon": "Zap" },
+        { "id": "B2", "name": "Cảm biến xác nhận chi tiết đã được kẹp chắc (Gripped = TRUE)", "category": "condition", "icon": "Scan" },
+        { "id": "B3", "name": "Đợi 0.3 giây cho chi tiết ổn định trong kẹp", "category": "timing", "icon": "Clock" },
+        { "id": "B4", "name": "Di chuyển cánh tay tới vị trí lắp ráp trên băng chuyền", "category": "action", "icon": "ArrowRight" },
+        { "id": "B5", "name": "Mở gripper thả chi tiết & đưa cánh tay về vị trí gốc", "category": "action", "icon": "RotateCcw" }
+      ],
+      "correctSequence": ["B1", "B2", "B3", "B4", "B5"],
+      "successFeedback": "CHÍNH XÁC 100%! Cánh tay robot kẹp chắc, chờ đúng lúc và thả chi tiết vào đúng vị trí lắp ráp trên từng kiện!",
+      "failFeedback": "CHI TIẾT BỊ RƠI LỆCH! Thứ tự sai khiến gripper thả sớm hoặc di chuyển khi chi tiết chưa ổn định. Hãy kiểm tra lại: kẹp → xác nhận → chờ → di chuyển → thả!",
+      "expReward": 450,
+      "badgeAwarded": {
+        "id": "badge_robot_programmer",
+        "name": "Nhà Lập Trình Robot",
+        "icon": "Cpu",
+        "description": "Sắp xếp chu trình gắp - đặt hoàn hảo, chi tiết nào cũng vào đúng vị trí."
+      }
+    },
+    {
+      "roundId": 3,
+      "type": "pid_tuning",
+      "title": "Vòng 3: Ổn định vận tốc động cơ servo dưới tải biến thiên",
+      "description": "Động cơ servo của trục chính đang giữ vận tốc quay ổn định ở 150 rpm. Bất ngờ chi tiết nặng bị kẹp làm tải tăng đột ngột, tốc độ trượt xuống. Hãy tinh chỉnh P, I và D để đưa vận tốc về đúng 150 rpm (±5 rpm) và giữ cho cánh tay robot di chuyển mượt mà!",
+      "targetValue": 150,
+      "acceptableTolerance": 5,
+      "initialDisturbance": -40,
+      "optimalPID": { "kp": 55, "ki": 80, "kd": 55 },
+      "ui": {
+        "unit": " rpm",
+        "axisMin": 0,
+        "axisMax": 250,
+        "ambientValue": 0,
+        "safeBand": 5,
+        "disturbanceAmount": 40,
+        "initialValue": 60,
+        "graphTitle": "Đồ Thị Vận Tốc Động Cơ Servo (rpm) Thời Gian Thực",
+        "currentLabel": "Vận tốc hiện tại:",
+        "targetLabel": "MỤC TIÊU 150 rpm",
+        "safeBandLabel": "Dải màu xanh: vận tốc cho phép (145 - 155 rpm)",
+        "disturbanceLabel": "Thử thách: Tải cơ học tăng đột ngột (-40 rpm)",
+        "disturbanceFeedback": "BÁO ĐỘNG: Chi tiết nặng bị kẹp làm tải trục tăng, vận tốc trượt xuống 40 rpm! Hãy quan sát bộ điều khiển PID bù Moment lại!",
+        "pLabel": "Kp (Tỉ lệ - Phản ứng với sai số tải)",
+        "pCaption": "Tăng Kp giúp vận tốc bật lại nhanh khi bị tải giật, nhưng để quá cao sẽ gây rung trục.",
+        "iLabel": "Ki (Tích phân - Khử sai số tĩnh do ma sát)",
+        "iCaption": "Khử dần sai số còn tồn do ma sát và tải trọng, đưa vận tốc về đúng 150 rpm.",
+        "dLabel": "Kd (Vi phân - Giảm rung khi đổi tải)",
+        "dCaption": "Dự đoán xu hướng biến thiên Moment và ghìm dao động của trục cơ."
+      },
+      "successFeedback": "ỔN ĐỊNH! Vận tốc trục servo giữ đúng 150 rpm, cánh tay robot di chuyển mượt mà chính xác trên từng chi tiết!",
+      "failFeedback": "Bộ tham số đã ổn định nhưng còn lệch nhiều so với tham chiếu. Hãy bấm nút ⚡ Gợi ý Mentor để xem bộ tham số mẫu, rồi tinh chỉnh gần lại.",
+      "expReward": 500,
+      "badgeAwarded": {
+        "id": "badge_pid_motion",
+        "name": "Bậc Thầy Điều Khiển Chuyển Động",
+        "icon": "Activity",
+        "description": "Dập tắt dao động vận tốc động cơ servo bằng bộ điều khiển PID vòng kín."
+      }
+    }
+  ],
+  "realityCheck": {
+    "advantages": [
+      "Nhu cầu cao ở mọi nhà máy có robot: ô tô, điện tử, nhựa, thực phẩm, linh kiện đều cần kỹ sư cơ điện tử.",
+      "Kết hợp cả phần cứng lẫn phần mềm nên công việc ít bị đơn điệu, luôn có thiết bị mới để khám phá.",
+      "Kỹ năng đắt giá và khó bị thay thế: phải đấu nối, căn chỉnh và nghiệm thu trực tiếp trên máy.",
+      "Cơ hội tu nghiệp và làm việc với công nghệ Đức, Nhật, Hàn Quốc rất lớn."
+    ],
+    "challenges": [
+      "Thường phải làm theo ca kíp và trực khi dây chuyền gặp sự cố khẩn cấp.",
+      "Làm việc trong xưởng có tiếng ồn, nhiệt độ cao và phải đeo đồ bảo hộ suốt ngày.",
+      "Áp lực lớn khi mỗi phút dây chuyền dừng đều tính bằng tiền triệu.",
+      "Phải liên tục cập nhật dòng robot, bộ điều khiển và phần mềm mô phỏng mới."
+    ]
+  },
+  "riasecMapping": {
+    "primary": "R",
+    "primaryName": "Realistic (Thực tế / Kỹ thuật)",
+    "secondary": "I",
+    "secondaryName": "Investigative (Nghiên cứu / Khám phá)",
+    "description": "Ngành dành cho người thích làm việc với máy móc, công cụ vật lý, tư duy cơ - điện - điều khiển và không ngại xuống xưởng để tự tay nghiệm thu thiết bị."
+  },
+  "admissionReference": {
+    "schoolName": "Đại học Bách khoa Hà Nội",
+    "schoolCode": "BKA",
+    "majorName": "Kỹ thuật Cơ điện tử",
+    "majorCode": "ME-ROBOT",
+    "targetBlocks": ["A00", "A01", "B03", "C01", "C02", "X02"],
+    "benchmarkHistory": [{ "year": 2025, "score": 28.47 }],
+    "note": "Số liệu lấy từ bảng điểm chuẩn của trường, phương thức thi THPT năm 2025 cho ngành Kỹ thuật Cơ điện tử — mã ME1."
+  }
+}
