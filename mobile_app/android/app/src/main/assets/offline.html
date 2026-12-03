@@ -1,0 +1,47 @@
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Hệ thống gặp sự cố</title>
+  <style type="text/css">
+    :root { --background-color: white; --primary-color: #1C1C1E; }
+    [data-theme="dark"] { --background-color: #121212; --primary-color: #eee; }
+    [data-theme="light"] { --background-color: white; --primary-color: #1C1C1E; }
+    html, body { background-color: var(--background-color) !important; }
+    html, body, button { font-family: Arial, Helvetica, sans-serif; font-size: 18px; }
+    div.container { color: var(--primary-color); position: relative; top: 100px; text-align: center; padding: 0 16px; }
+    #logo svg { width: 96px; height: 96px; }
+    #logo svg path, #logo svg circle { stroke: var(--primary-color); }
+    button { padding: 10px 30px; margin: 4px 2px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="logo">
+      <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M48 8 L90 82 H6 Z" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M48 36 V58" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="48" cy="70" r="3" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <span id="message">
+      <p>Hệ thống đang gặp sự cố<br/>Vui lòng thử lại sau</p>
+    </span>
+    <button id="retryButton" type="button" onclick="gonative.webview.reload()">Thử lại</button>
+  </div>
+  <script>
+    function updateDarkMode() {
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    }
+    updateDarkMode();
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)')
+        .addEventListener('change', updateDarkMode);
+    }
+  </script>
+</body>
+</html>
