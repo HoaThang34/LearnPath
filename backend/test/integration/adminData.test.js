@@ -148,7 +148,8 @@ async function createAdmissionFixture() {
       ma_truong TEXT,
       ten_truong TEXT,
       noi_dung TEXT,
-      nguon TEXT
+      nguon TEXT,
+      nam INTEGER NOT NULL DEFAULT 2026
     );
   `);
 
@@ -166,7 +167,10 @@ async function createAdmissionFixture() {
     "INSERT INTO diem_thi_thptqg (sbd, tinh, toan, van, ly, hoa, sinh, ngoai_ngu) VALUES ('01000001', 'Hà Nội', 9, 8, 8.5, 7, 6, 9.5)"
   );
   db.run(
-    "INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nguon) VALUES ('BKA', 'Đại học Bách khoa Hà Nội', '# Đề án BKA\nNội dung đầy đủ.', 'https://example.test/bka')"
+    "INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nguon, nam) VALUES ('BKA', 'Đại học Bách khoa Hà Nội', '# Đề án BKA 2026\nNội dung đầy đủ.', 'https://example.test/bka', 2026)"
+  );
+  db.run(
+    "INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nguon, nam) VALUES ('BKA', 'Đại học Bách khoa Hà Nội', '# Đề án BKA 2027\nNội dung đề án 2027.', 'https://example.test/bka-2027', 2027)"
   );
 
   fs.writeFileSync(ADMISSION_DB_PATH, Buffer.from(db.export()));
@@ -359,6 +363,16 @@ test('admin data API integration', async (t) => {
     });
     assert.equal(detail.response.status, 200);
     assert.match(detail.data.data.noi_dung, /chỉnh sửa bởi quản trị viên/);
+
+    // Moving the 2026 row onto 2027 would collide with the seeded 2027 row.
+    const conflict = await request('/api/admin/data/de_an_tuyen_sinh/1', {
+      method: 'PATCH',
+      cookie: state.cookie,
+      csrf: state.csrf,
+      body: { nam: 2027 },
+    });
+    assert.equal(conflict.response.status, 409);
+    assert.match(conflict.data.error, /nam=2027/);
   });
 
   await t.test('updates benchmark score (chỉnh sửa điểm chuẩn)', async () => {
@@ -385,6 +399,18 @@ test('admin data API integration', async (t) => {
   });
 
   await t.test('manually creates new proposal and benchmark score (thêm dữ liệu mới thủ công)', async () => {
+    const missingYear = await request('/api/admin/data/de_an_tuyen_sinh', {
+      method: 'POST',
+      cookie: state.cookie,
+      csrf: state.csrf,
+      body: {
+        ma_truong: 'NEW',
+        ten_truong: 'Trường thiếu năm',
+        noi_dung: '# Đề án thiếu năm',
+      },
+    });
+    assert.equal(missingYear.response.status, 400);
+
     const newProposal = await request('/api/admin/data/de_an_tuyen_sinh', {
       method: 'POST',
       cookie: state.cookie,
@@ -392,13 +418,30 @@ test('admin data API integration', async (t) => {
       body: {
         ma_truong: 'XYZ',
         ten_truong: 'Trường XYZ',
+        nam: 2027,
         noi_dung: '# Đề án tuyển sinh Trường XYZ\nNội dung tuyển sinh mới được thêm thủ công.',
         nguon: 'https://xyz.edu.vn/tuyensinh',
       },
     });
     assert.equal(newProposal.response.status, 201);
     assert.equal(newProposal.data.data.ma_truong, 'XYZ');
+    assert.equal(newProposal.data.data.nam, 2027);
     assert.match(newProposal.data.data.noi_dung, /thêm thủ công/);
+
+    // Same (ma_truong, nam) is rejected with a Vietnamese 409 (D6a).
+    const duplicateProposal = await request('/api/admin/data/de_an_tuyen_sinh', {
+      method: 'POST',
+      cookie: state.cookie,
+      csrf: state.csrf,
+      body: {
+        ma_truong: 'XYZ',
+        ten_truong: 'Trường XYZ',
+        nam: 2027,
+        noi_dung: '# Đề án trùng năm',
+      },
+    });
+    assert.equal(duplicateProposal.response.status, 409);
+    assert.match(duplicateProposal.data.error, /Đề án tuyển sinh đã tồn tại với ma_truong=XYZ, nam=2027/);
 
     const newScore = await request('/api/admin/data/diem_chuan', {
       method: 'POST',

@@ -53,7 +53,7 @@ export const getNhomNganh = () => api.get('/diem-chuan/nhom-nganh');
 
 // De An
 export const getDeAn = (params) => api.get('/de-an', { params });
-export const getDeAnByMaTruong = (maTruong) => api.get(`/de-an/${maTruong}`);
+export const getDeAnByMaTruong = (maTruong, params) => api.get(`/de-an/${maTruong}`, { params });
 
 // Diem Thi
 export const getRanking = (params) => api.get('/diem-thi/ranking', { params });

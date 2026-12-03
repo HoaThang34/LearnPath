@@ -19,4 +19,18 @@ function parsePagination(query, { defaultLimit = 100, maxLimit = 1000 } = {}) {
   return { limit, offset };
 }
 
-module.exports = { parsePagination };
+/**
+ * Optional admission-year filter (?nam=2026|2027). Returns { nam: undefined}
+ * when the parameter is absent, { nam } for a valid year, or { error }.
+ */
+function parseYear(query) {
+  const raw = query.nam;
+  if (raw === undefined) return { nam: undefined };
+  const nam = Number(raw);
+  if (!Number.isInteger(nam) || nam < 2000 || nam > 2100) {
+    return { error: 'nam must be an integer between 2000 and 2100' };
+  }
+  return { nam };
+}
+
+module.exports = { parsePagination, parseYear };

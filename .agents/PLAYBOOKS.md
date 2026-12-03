@@ -85,7 +85,8 @@ This is **L3**. Ask the user, make a backup, and plan rollback first.
 5. Use a `toNumber()` helper that preserves `0` and returns `null` only for non-numeric/blank values.
 6. For block files, parse the header content and support comma-separated codes; do not filter by filename.
 7. Log skipped files and per-file errors; never use an empty `catch`.
-8. Test with an isolated DB:
+8. Admission proposals are imported from **two** folders — `data/de_an_tuyen_sinh/` (year 2026) and `data/de_an_tuyen_sinh_2027/` (year 2027); the folder decides the `nam` tag (`importDeAn` iterates `[{dir, nam}, …]`). To add a new year, create a new folder and add it to that list instead of editing rows by hand. For an existing live DB, prefer an additive script like `backend/scripts/import-de-an-2027.js` (dry-run default, `--apply` = backup → `ALTER`/insert with `WHERE NOT EXISTS` → `quick_check` → atomic write) over a rebuild.
+9. Test with an isolated DB:
 
 ```powershell
 $env:LEARNPATH_DB_PATH = Join-Path $env:TEMP "learnpath-test.db"
@@ -94,7 +95,7 @@ node .agents/scripts/inspect-db.js --db $env:LEARNPATH_DB_PATH
 Remove-Item Env:\LEARNPATH_DB_PATH
 ```
 
-9. Only rebuild the real DB after approval and a backup.
+10. Only rebuild the real DB after approval and a backup.
 
 ## 5. Fix a wrong school mapping
 
@@ -194,7 +195,8 @@ Admin changes are L3 when they touch auth/session/CSRF, the auth DB schema, the 
 2. **Chỉnh sửa đề án tuyển sinh (`de_an_tuyen_sinh`)**:
    - Chọn bảng `Đề án tuyển sinh`, tìm kiếm theo mã trường hoặc tên trường.
    - Nhấn **Sửa** tại dòng cần cập nhật.
-   - Form hỗ trợ chỉnh sửa `ma_truong`, `ten_truong`, `nguon`, và `noi_dung` (hỗ trợ chuyển đổi giữa tab **Soạn thảo** và tab **Xem trước Markdown** trực tiếp).
+   - Form hỗ trợ chỉnh sửa `ma_truong`, `ten_truong`, **`nam`** (năm đề án, bắt buộc, 2000–2100), `nguon`, và `noi_dung` (hỗ trợ chuyển đổi giữa tab **Soạn thảo** và tab **Xem trước Markdown** trực tiếp).
+   - Mỗi trường chỉ có **một đề án mỗi năm**: tạo trùng `(ma_truong, nam)` trả về 409; tìm kiếm "2027" lọc theo cột năm.
    - Nhấn **Lưu thay đổi**; hệ thống sao lưu tự động và kiểm tra tính toàn vẹn trước khi cập nhật.
 3. **Chỉnh sửa điểm chuẩn (`diem_chuan`)**:
    - Chọn bảng `Điểm chuẩn`, tìm kiếm theo mã trường, ngành, phương thức hoặc tổ hợp môn.

@@ -66,7 +66,8 @@ async function setupMainDb() {
       ma_truong TEXT,
       ten_truong TEXT,
       noi_dung TEXT,
-      nguon TEXT
+      nguon TEXT,
+      nam INTEGER NOT NULL DEFAULT 2026
     );
     CREATE TABLE diem_thi_thptqg (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,8 +87,12 @@ async function setupMainDb() {
      VALUES ('BKA', 'Đại học Bách Khoa Hà Nội', 'Khoa học máy tính', 'A00', 28.5, 2025, 'Điểm thi THPT')`
   );
   db.run(
-    `INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung)
-     VALUES ('BKA', 'Đại học Bách Khoa Hà Nội', '# Đề án tuyển sinh BKA 2026\nChỉ tiêu tuyển sinh 8000 sinh viên.')`
+    `INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nam)
+     VALUES ('BKA', 'Đại học Bách Khoa Hà Nội', '# Đề án tuyển sinh BKA 2026\nChỉ tiêu tuyển sinh 8000 sinh viên.', 2026)`
+  );
+  db.run(
+    `INSERT INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nam)
+     VALUES ('BKA', 'Đại học Bách Khoa Hà Nội', '# Đề án tuyển sinh BKA 2027\nChỉ tiêu tuyển sinh 8500 sinh viên.', 2027)`
   );
 
   // Admission-stats pilot rows for get_program_admission_context.
@@ -247,7 +252,44 @@ test('get_de_an_excerpt safely retrieves text without evaluating instructions', 
   const res = await executeTool('get_de_an_excerpt', { schoolCode: 'BKA' }, { userId });
   assert.equal(res.ok, true);
   assert.equal(res.data.maTruong, 'BKA');
+  assert.equal(res.data.nam, 2027, 'default is the newest year');
+  assert.ok(res.data.trichDoan.includes('BKA 2027'));
   assert.ok(res.data.trichDoan.includes('DU_LIEU_DE_AN'));
+  assert.equal(res.artifacts[0].title, 'Đề án BKA (2027)');
+});
+
+test('get_de_an_excerpt honors the year parameter', async () => {
+  const userId = createUser('test_dean_year_user');
+
+  const old = await executeTool('get_de_an_excerpt', { schoolCode: 'BKA', year: 2026 }, { userId });
+  assert.equal(old.ok, true);
+  assert.equal(old.data.nam, 2026);
+  assert.ok(old.data.trichDoan.includes('BKA 2026'));
+
+  const bad = await executeTool('get_de_an_excerpt', { schoolCode: 'BKA', year: 'abc' }, { userId });
+  assert.equal(bad.ok, false);
+  assert.match(bad.data.error, /year/);
+
+  const missing = await executeTool(
+    'get_de_an_excerpt',
+    { schoolCode: 'BKA', year: 1999 },
+    { userId }
+  );
+  assert.equal(missing.ok, false);
+  assert.match(missing.data.error, /year/);
+});
+
+test('get_de_an_excerpt finds a school by name even with two year rows', async () => {
+  const userId = createUser('test_dean_name_user');
+  const res = await executeTool(
+    'get_de_an_excerpt',
+    { schoolName: 'Bách Khoa Hà Nội' },
+    { userId }
+  );
+  assert.equal(res.ok, true);
+  assert.equal(res.data.canChonTruong, undefined, 'two years of one school is not a choice list');
+  assert.equal(res.data.maTruong, 'BKA');
+  assert.equal(res.data.nam, 2027);
 });
 
 test('get_program_admission_context reports B/D/G without inventing values', async () => {

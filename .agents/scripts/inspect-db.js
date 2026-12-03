@@ -130,7 +130,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   section('1. TABLES & ROW COUNTS');
   const expectedCounts = {
-    de_an_tuyen_sinh: 307,
+    de_an_tuyen_sinh: 325,
     diem_chuan: 2617,
     diem_thi_thptqg: 1131975,
     // Current live DB baseline. The fixed importer parses 281 source codes;
@@ -412,8 +412,10 @@ async function main() {
   const daEmptyCode = one(
     "SELECT COUNT(*) AS n FROM de_an_tuyen_sinh WHERE ma_truong IS NULL OR TRIM(ma_truong) = ''"
   ).n;
+  // One row per (school, year) is by design now, so only a repeated pair is a
+  // real duplicate.
   const daDupCodes = all(
-    "SELECT ma_truong, COUNT(*) AS n FROM de_an_tuyen_sinh WHERE ma_truong IS NOT NULL AND TRIM(ma_truong) <> '' GROUP BY ma_truong HAVING COUNT(*) > 1 ORDER BY n DESC"
+    "SELECT ma_truong, nam, COUNT(*) AS n FROM de_an_tuyen_sinh WHERE ma_truong IS NOT NULL AND TRIM(ma_truong) <> '' GROUP BY ma_truong, nam HAVING COUNT(*) > 1 ORDER BY n DESC"
   );
   const daCodes = new Set(
     all(
@@ -423,8 +425,8 @@ async function main() {
   const daMissingSchool = [...daCodes].filter((c) => !truongByCode.has(c));
   console.log('Proposals               : ' + fmt(daTotal) + ' rows');
   console.log('Proposals missing ma_truong: ' + fmt(daEmptyCode));
-  console.log('Duplicate proposal codes: ' + fmt(daDupCodes.length));
-  for (const r of daDupCodes.slice(0, 10)) console.log('  - ' + r.ma_truong + ' (' + r.n + ')');
+  console.log('Duplicate (ma_truong, nam) pairs: ' + fmt(daDupCodes.length));
+  for (const r of daDupCodes.slice(0, 10)) console.log('  - ' + r.ma_truong + ' (' + r.nam + ', ' + r.n + ')');
   console.log('Proposal codes missing from truong: ' + fmt(daMissingSchool.length));
   if (daMissingSchool.length) console.log('  ' + daMissingSchool.slice(0, 20).join(', '));
 

@@ -9,7 +9,7 @@ Website giúp học sinh THPT tra cứu đề án tuyển sinh, điểm chuẩn,
 - **Tài khoản** — đăng ký bằng tên đăng nhập + mật khẩu nhập hai lần, đăng nhập/đăng xuất, đổi mật khẩu; các trang tính năng, hồ sơ và API dữ liệu yêu cầu đăng nhập.
 - **Thông tin cá nhân** — quản lý hồ sơ học sinh: Họ và tên, lớp, trường, điểm các môn trên lớp (tự do thêm môn và điểm), chứng chỉ đạt được (TSA, HSA, V-ACT, IELTS...), mục tiêu trường/ngành, tổ hợp thi 3 môn THPTQG mong muốn, ghi chú freestyle (sở thích, tính cách).
 - **Quản trị** — khu vực ẩn `/admin` với đăng nhập quản trị riêng; chỉnh sửa đề án tuyển sinh, chỉnh sửa điểm chuẩn, thêm dữ liệu mới thủ công vào cả 5 bảng tuyển sinh, chỉnh trọng số 12 khối ngành và mức ưu tiên môn trong `/admin_career`, quản lý tài khoản (khóa, xóa mềm, khôi phục, đặt lại mật khẩu, tạo hàng loạt) và nhật ký thao tác.
-- **Đề án tuyển sinh** — 307 đề án Markdown, tìm theo trường, xem nội dung + mục lục.
+- **Đề án tuyển sinh** — 325 đề án Markdown (307 trường; 18 trường có cả đề án 2026 lẫn 2027), tìm theo trường, xem nội dung + mục lục, đổi năm 2026/2027.
 - **Điểm chuẩn** — 2.617 dòng theo 5 phương thức: THPT, ĐGNL HSA, ĐGTD TSA, ĐGNL V-ACT, SAT.
 - **Khối thi** — 245 khối trong DB hiện tại; mã import mới đọc được 281 khối từ nguồn, chờ rebuild; xem trường và ngành theo khối, so sánh tối đa 5 ngành.
 - **Tra cứu thứ hạng** — tra cứu thứ hạng điểm thi THPTQG, Đánh giá năng lực ĐHQGHN (HSA) và Đánh giá tư duy ĐHBKHN (TSA) theo phổ điểm thực tế từ cổng Tuyensinh247.
@@ -149,7 +149,8 @@ LearnPath/
 │       ├── database/         # db.js (runtime) + init.js (schema/import)
 │       └── routes/           # auth, admin*, diemChuan, deAn, khoiThi, diemThi
 ├── data/
-│   ├── de_an_tuyen_sinh/     # 307 file Markdown
+│   ├── de_an_tuyen_sinh/     # 307 file Markdown (đề án 2026)
+│   ├── de_an_tuyen_sinh_2027/ # 18 file Markdown (đề án 2027)
 │   ├── diem_chuan/           # 9 file JSON (5 file điểm chuẩn + metadata)
 │   ├── diem_thptqg_2026/     # CSV điểm thi
 │   └── khoi_thi/             # TXT theo khối + theo trường
@@ -238,7 +239,8 @@ Chi tiết query, response và lỗi: [`.agents/ARCHITECTURE.md`](.agents/ARCHIT
 
 | Nguồn | Định dạng | Số lượng | Bảng đích |
 |---|---|---|---|
-| `data/de_an_tuyen_sinh/` | Markdown | 307 file | `de_an_tuyen_sinh` |
+| `data/de_an_tuyen_sinh/` | Markdown | 307 file (2026) | `de_an_tuyen_sinh` |
+| `data/de_an_tuyen_sinh_2027/` | Markdown | 18 file (2027) | `de_an_tuyen_sinh` |
 | `data/diem_chuan/scraped_tuyensinh*.json` | JSON | 37 school key / 2.617 mark | `diem_chuan` |
 | `data/diem_thptqg_2026/diem_thi_THPTQG_2026.csv` | CSV (UTF-8 BOM) | 1.131.975 dòng | `diem_thi_thptqg` |
 | `data/khoi_thi/theo_khoi_thi/` | TXT | 260 file → 245 DB hiện tại / 281 mã từ parser mới | `khoi_thi` |

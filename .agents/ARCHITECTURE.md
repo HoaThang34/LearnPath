@@ -229,19 +229,20 @@ Returns `{ status: "ok", timestamp: ISO-8601 }`. Public.
 
 ### `GET /api/de-an`
 
-List admission proposals.
+List admission proposals (both years by default).
 
 | Param | Type | Default | Notes |
 |---|---|---|---|
 | `search` | string | — | `LIKE` on `ma_truong` or `ten_truong` |
+| `nam` | integer | — | Optional year filter (2000–2100); invalid → 400 |
 | `limit` | integer | 100 | 1–1000; invalid → 400 |
 | `offset` | integer | 0 | >= 0; invalid → 400 |
 
-Returns `{ data: [{id, ma_truong, ten_truong}], total }`. `total` is the real count after `search`, not the page size.
+Returns `{ data: [{id, ma_truong, ten_truong, nam}], total }`. `total` is the real count after `search`/`nam`, not the page size. Rows are ordered by `ten_truong, nam DESC`.
 
 ### `GET /api/de-an/:maTruong`
 
-Returns the full Markdown row. 404 if the code does not exist.
+Returns the full Markdown row (including `nam` and `nguon`). 404 if the code does not exist. With `?nam=<year>` it returns that year's proposal (404 when the school has no proposal for the year); without `?nam` it returns the **newest** year (`ORDER BY nam DESC, id DESC`). `?nam` invalid → 400.
 
 ### `GET /api/diem-chuan`
 
@@ -610,7 +611,10 @@ Indexes: `ma_truong`, `phuong_thuc`, `to_hop_mon`.
 | `ma_truong` | TEXT | School code |
 | `ten_truong` | TEXT | School name |
 | `noi_dung` | TEXT | Full Markdown |
-| `nguon` | TEXT | Source (currently empty) |
+| `nguon` | TEXT | Source URL (empty on 2026 rows, filled for 2027 rows) |
+| `nam` | INTEGER NOT NULL DEFAULT 2026 | Proposal year (2026 or 2027) |
+
+One row per school per year: 325 rows (307 for 2026 + 18 for 2027), 307 distinct schools. Unique index `idx_de_an_ma_nam (ma_truong, nam)` enforces the pair; the admin API returns 409 on duplicates (`uniqueTogether` in `dataSchema.js`).
 
 ### `program_admission_stats` (admission DB, additive)
 
@@ -811,7 +815,7 @@ Indexes: `assessment_snapshots(user_id, created_at DESC)`, `snapshot_major_fits(
 4. Import schools from `data/khoi_thi/theo_truong/*.txt`.
 5. Import score rows from `data/diem_chuan/*.json`.
 6. Import candidates from `data/diem_thptqg_2026/*.csv`.
-7. Import proposals from `data/de_an_tuyen_sinh/*.md`.
+7. Import proposals from `data/de_an_tuyen_sinh/*.md` (year 2026) and `data/de_an_tuyen_sinh_2027/*.md` (year 2027); the folder decides the `nam` tag.
 8. Create indexes and save the DB.
 
 ### Block parser

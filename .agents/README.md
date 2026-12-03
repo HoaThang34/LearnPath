@@ -25,7 +25,7 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 - **Scope**: admission data is read-only for users and editable by admins through a hidden `/admin` area (sửa đề án tuyển sinh, sửa điểm chuẩn, thêm dữ liệu mới thủ công); home and auth pages are public.
 - **Frontend**: React 18 + Vite 5 + Tailwind 3; 11 protected feature pages plus home, login, register, change password, and a lazy admin area.
 - **Backend**: Express 4 + `sql.js`; the admission DB is loaded into RAM and admin writes go through a guarded engine; auth uses a separate small writable auth DB (schema v12).
-- **Data**: 307 proposal Markdown files; 2,617 score rows; 1,131,975 candidates; 260 schools; 245 blocks in the current DB; 192 `program_admission_stats` rows (BKA pilot 2024–2026).
+- **Data**: 325 proposal rows — 307 Markdown files for 2026 plus 18 files in `data/de_an_tuyen_sinh_2027/` (tagged `nam=2027`); 2,617 score rows; 1,131,975 candidates; 260 schools; 245 blocks in the current DB; 192 `program_admission_stats` rows (BKA pilot 2024–2026).
 - **Longitudinal layer**: `/api/tinh-hinh-tuyen-sinh` (Q/N/B/D/G) + `/api/snapshots` (frozen marks, `GET /compare`) + a `/so-sanh-tien-trinh` page + 3 read-only agent tools. Fixed labels: B = "Tỷ lệ thực hiện chỉ tiêu" (never "độ hot"), D = "Chưa có dữ liệu" when `nv1Status = NO_DATA` (never inferred), fit ratios are never "% đỗ".
 - **Current risk area**: admin/auth operational limits, the unexpected real auth DB migration, data mapping/coverage, ranking semantics, and rubric↔program name ambiguity (KI-28). See `KNOWN_ISSUES.md`.
 
@@ -69,6 +69,7 @@ Purpose: help the next agent/session understand LearnPath **in a few minutes**, 
 | AI provider | Switched 2026-12-02 | `backend/.env` → `https://api.taphoaai.info.vn/v1`, `claude-fable-5`; real `/chat/completions` chat + tool-call + SSE stream round-trip OK (note: `claude-fable-5.1` is listed by `/v1/models` but returns 404 "not supported by any configured account in this group") |
 | AI agent upgrade | Pass 2026-12-01 | Detached runs + resume + self-learning: backend `npm test` 266/266, frontend `npm test` 22/22, `npm run build` pass; live E2E smoke 26/26 (client disconnected mid-run → answer saved `done`, resume stream replayed `done`, foreign attach 404, 2 facts learned, usage counted); real auth DB migrated v10→v11 with backup |
 | Admission stats + snapshots (P1/P2) | Pass 2026-12-01 | backend `npm test` **315/315**, `npm run test:db` **14/14**, frontend `npm test` **40/40**, `npm run build` pass. New tests: `admissionStats` unit 8, `snapshots` integration 18, `admissionStats` integration 14, `agentPrompt` 4, `agentTools` 12, frontend `admissionStats` 9 + `snapshotHelpers` 9. Live smoke (temp auth DB + real admission DB): `GET /api/tinh-hinh-tuyen-sinh?ma_truong=BKA` → 200 `available:true`, 72 programs × 2024/2025/2026, every `nv1Status=NO_DATA`, `labels.fulfillmentRate="Tỷ lệ thực hiện chỉ tiêu"`; `major_name=Khoa học máy tính` → `confidence=standard`, unknown name → `programs=[]`; `POST /api/snapshots` → 201 then 200 `unchanged`; `PUT /api/career/scores` → `snapshot.created=true`, identical re-save → `unchanged`, compare → `scoreChanges=1 status=added`; 401 anonymous, 400 bad `year`/`limit`/`source`/duplicate ids, 404 unknown/foreign mark. Real admission DB: only the additive `program_admission_stats` table added (192 rows), old tables unchanged, backup `learnpath-20261201-022849-*`; temp auth DB used for smoke and deleted |
+| Đề án tuyển sinh 2027 (F1–F8) | Pass 2026-12-03 | Live migration `backend/scripts/import-de-an-2027.js --apply` (backup `learnpath-backup-20261203-030612.db` in `$env:TEMP`, `quick_check=ok`): `de_an_tuyen_sinh` **325 rows** (307 `nam=2026` + 18 `nam=2027`), 307 distinct schools, unique index `idx_de_an_ma_nam`. API smoke: list `total=325`, `?nam=2027`→18, `?nam=2026`→307, `?nam=abc`→400, detail default `nam=2027`, `?nam=2026`→old content, unknown→404, anonymous→401. Admin smoke (temp DBs): `nam` meta column required 2000–2100, search "2027"→18, POST missing year→400, POST duplicate `(BKA,2027)`→409 `Đề án tuyển sinh đã tồn tại với ma_truong=BKA, nam=2027.`, PATCH conflict→409, backups+audit (`entity=de_an_tuyen_sinh`, create/update/delete). Tests: backend **328/328**, frontend **44/44** + `npm run build` pass; live DB SHA-256 unchanged after every non-F2 phase |
 
 Important: the 281-block result is from a **temporary** database. The live DB still has 245 blocks until the user approves a rebuild and a backup is made.
 
@@ -130,7 +131,8 @@ Important: the 281-block result is from a **temporary** database. The live DB st
 | `frontend/src/lib/api.js` | Axios client with credentials and auth methods |
 | `frontend/src/lib/adminApi.js` | Admin API client with cookie/CSRF handling |
 | `frontend/public/robots.txt` | Disallows `/admin` and `/api/` |
-| `data/de_an_tuyen_sinh/` | 307 school proposal Markdown files |
+| `data/de_an_tuyen_sinh/` | 307 school proposal Markdown files (year 2026) |
+| `data/de_an_tuyen_sinh_2027/` | 18 school proposal Markdown files (year 2027) |
 | `data/diem_chuan/` | Score JSON files |
 | `data/diem_thptqg_2026/` | Candidate CSV |
 | `data/khoi_thi/theo_khoi_thi/` | 260 block files |

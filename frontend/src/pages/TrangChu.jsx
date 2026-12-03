@@ -327,7 +327,7 @@ const coreFeatures = [
     link: '/phan-tich-nang-luc',
   },
   {
-    title: 'Đề án tuyển sinh 2026',
+    title: 'Đề án tuyển sinh 2026–2027',
     description: 'Tra cứu chỉ tiêu, phương thức xét tuyển, học phí và điều kiện tuyển sinh của hơn 200 trường đại học trên cả nước.',
     icon: Search,
     link: '/de-an',
@@ -1299,7 +1299,7 @@ export default function TrangChu() {
             </CardHeader>
             <CardContent className="p-4 pt-1 space-y-2">
               <p className="text-[11px] text-muted-foreground line-clamp-2">
-                Tra cứu đề án tuyển sinh và chỉ tiêu xét tuyển các trường ĐH năm 2026.
+                Tra cứu đề án tuyển sinh và chỉ tiêu xét tuyển các trường ĐH năm 2026–2027.
               </p>
               <Link
                 to="/de-an"

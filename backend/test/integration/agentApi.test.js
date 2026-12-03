@@ -97,7 +97,7 @@ before(async () => {
     CREATE TABLE khoi_thi (id INTEGER PRIMARY KEY AUTOINCREMENT, ma_khoi TEXT UNIQUE NOT NULL, mon_thi TEXT, so_truong INTEGER);
     CREATE TABLE truong (id INTEGER PRIMARY KEY AUTOINCREMENT, ma_truong TEXT UNIQUE NOT NULL, ten_truong TEXT NOT NULL);
     CREATE TABLE diem_chuan (id INTEGER PRIMARY KEY AUTOINCREMENT, ma_truong TEXT, truong TEXT NOT NULL, nganh TEXT NOT NULL, to_hop_mon TEXT, diem_chuan REAL, ghi_chu TEXT, nam INTEGER, phuong_thuc TEXT);
-    CREATE TABLE de_an_tuyen_sinh (id INTEGER PRIMARY KEY AUTOINCREMENT, ma_truong TEXT, ten_truong TEXT, noi_dung TEXT, nguon TEXT);
+    CREATE TABLE de_an_tuyen_sinh (id INTEGER PRIMARY KEY AUTOINCREMENT, ma_truong TEXT, ten_truong TEXT, noi_dung TEXT, nguon TEXT, nam INTEGER NOT NULL DEFAULT 2026);
     CREATE TABLE diem_thi_thptqg (id INTEGER PRIMARY KEY AUTOINCREMENT, toan REAL, van REAL, ly REAL, hoa REAL, sinh REAL, su REAL, dia REAL, tin_hoc REAL, ngoai_ngu REAL);
   `);
   fs.writeFileSync(MAIN_DB, Buffer.from(db.export()));

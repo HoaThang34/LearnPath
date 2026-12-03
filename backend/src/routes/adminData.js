@@ -89,7 +89,7 @@ function uniqueColumns(tableMeta) {
   return tableMeta.columns.filter((column) => column.unique && !column.readOnly);
 }
 
-function checkUnique(tableMeta, values, excludeId = null) {
+function checkUnique(tableMeta, values, excludeId = null, existing = null) {
   for (const column of uniqueColumns(tableMeta)) {
     const value = values[column.name];
     if (value === undefined || value === null) continue;
@@ -104,6 +104,31 @@ function checkUnique(tableMeta, values, excludeId = null) {
     const conflict = queryOne(sql, params);
     if (conflict) {
       throw new HttpError(409, `${column.name} đã tồn tại trong bảng ${tableMeta.label}.`);
+    }
+  }
+
+  // Composite uniqueness (e.g. de_an (ma_truong, nam)): PATCH may send only
+  // some key parts, so merge with the existing row before comparing.
+  const together = Array.isArray(tableMeta.uniqueTogether) ? tableMeta.uniqueTogether : [];
+  if (together.length > 1) {
+    const merged = { ...(existing || {}), ...values };
+    const ready = together.every(
+      (name) => merged[name] !== undefined && merged[name] !== null && merged[name] !== ''
+    );
+    if (ready) {
+      const params = together.map((name) => merged[name]);
+      let sql = `SELECT ${tableMeta.primaryKey} AS id FROM ${tableMeta.table} WHERE ${together
+        .map((name) => `${name} = ?`)
+        .join(' AND ')}`;
+      if (excludeId !== null) {
+        sql += ` AND ${tableMeta.primaryKey} <> ?`;
+        params.push(excludeId);
+      }
+      const conflict = queryOne(sql, params);
+      if (conflict) {
+        const described = together.map((name) => `${name}=${merged[name]}`).join(', ');
+        throw new HttpError(409, `${tableMeta.label} đã tồn tại với ${described}.`);
+      }
     }
   }
 }
@@ -270,7 +295,7 @@ router.patch(
     const validated = validateRow(tableMeta, getDataInput(req.body), { partial: true });
     if (!validated.ok) throw new HttpError(400, validated.error);
 
-    checkUnique(tableMeta, validated.values, id);
+    checkUnique(tableMeta, validated.values, id, existing);
 
     const dependencyKey =
       tableMeta.table === 'truong' && Object.prototype.hasOwnProperty.call(validated.values, 'ma_truong')

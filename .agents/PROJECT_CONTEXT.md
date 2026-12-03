@@ -101,7 +101,8 @@ Runtime facts:
 
 | Source | Format | Source count | Target table |
 |---|---|---|---|
-| `data/de_an_tuyen_sinh/` | Markdown | 307 files | `de_an_tuyen_sinh` |
+| `data/de_an_tuyen_sinh/` | Markdown | 307 files (year 2026) | `de_an_tuyen_sinh` (`nam = 2026`) |
+| `data/de_an_tuyen_sinh_2027/` | Markdown | 18 files (year 2027) | `de_an_tuyen_sinh` (`nam = 2027`) |
 | `data/diem_chuan/scraped_tuyensinh*.json` | JSON | 37 school keys / 2,617 mark entries | `diem_chuan` |
 | `data/diem_thptqg_2026/diem_thi_THPTQG_2026.csv` | CSV (UTF-8 BOM) | 1,131,975 rows | `diem_thi_thptqg` |
 | `data/khoi_thi/theo_khoi_thi/` | TXT | 260 files → **245 in the live DB**; parser now produces **281** | `khoi_thi` |
@@ -111,6 +112,10 @@ Runtime facts:
 Live DB snapshot (2026-10-23):
 
 - 1,131,975 candidates; 2,617 score rows; 307 proposals; 260 schools; 245 blocks; 192 `program_admission_stats` rows (BKA pilot).
+
+Live DB snapshot (2026-12-03, after the 2027 proposals migration):
+
+- 325 proposals across 307 schools: 307 rows `nam = 2026` + 18 rows `nam = 2027` (18 schools have both years, 289 only 2026); unique index `idx_de_an_ma_nam (ma_truong, nam)`.
 - 35 distinct score codes/names; only 33 join to `truong`; 227 of 260 schools have no score data.
 - 853 score rows have an empty `to_hop_mon`.
 - All 2,617 `diem_chuan` rows have `nam = 2025`, while the UI/product branding says 2026.

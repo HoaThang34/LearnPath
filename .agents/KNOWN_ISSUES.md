@@ -45,12 +45,13 @@ All fixes below are in the working tree only. Nothing has been committed or push
 | KI-29 | P2 | Simulation data | Simulation benchmarks quote `diem_chuan` rows that differ from the official HUST PDF for ME1/EM-E14/ET2 | Mitigated |
 | KI-30 | P1 | Simulation game | EE-E1 PID round: shipped `optimalPID` never stabilises, so the mentor hint loses | Fixed |
 | KI-31 | P2 | AI provider | New gateway (`api.taphoaai.info.vn`) returns malformed non-stream `tool_calls.arguments` (leading `{}`); the default streaming path is valid | Open |
+| KI-32 | P2 | Data coverage | AIS (Học viện Quốc tế) has no source page, so there is no 2026 **or** 2027 proposal for it (18 of the 19 schools collected for 2027 made it in) | Open |
 
 ## Data snapshot
 
 Live DB (`backend/database/learnpath.db`):
 
-- 1,131,975 candidates; 2,617 score rows; 307 proposals; 260 schools; 245 blocks.
+- 1,131,975 candidates; 2,617 score rows; 325 proposals (307 × 2026 + 18 × 2027, 307 distinct schools); 260 schools; 245 blocks.
 - 35 distinct score school codes/display names; only 33 join to `truong`.
 - 227 of 260 `truong` rows have no score rows.
 - 853 score rows have empty `to_hop_mon`.
@@ -58,9 +59,15 @@ Live DB (`backend/database/learnpath.db`):
 - 0 zero score cells; 6 candidate rows have all score fields null.
 - Ranking example `toan=8&van=8&ly=8` returns rank 420,859 of 1,131,975.
 
+Observation (2026-12-03): the live DB already had **281** `khoi_thi` rows *before* the 2027 proposals
+migration (verified from the pre-migration backup `learnpath-backup-20261203-030612.db`), while
+`inspect-db.js` still compares against a 245 baseline and `AGENTS.md` says "the live DB still has 245
+until a rebuild is approved" (KI-03c). A rebuild evidently happened outside this session. Left unchanged
+here — re-baselining a rebuild needs user approval (rule: ask first).
+
 Temporary import with the fixed code (`LEARNPATH_DB_PATH`):
 
-- 281 blocks; 260 schools; 2,617 score rows; 307 proposals; 1,131,975 candidates.
+- 281 blocks; 260 schools; 2,617 score rows; 325 proposals (307 × 2026 + 18 × 2027); 1,131,975 candidates.
 - 12 zero score cells; 5 all-null candidate rows.
 - 1 block file skipped because it has no block code.
 
@@ -546,6 +553,22 @@ as a Vietnamese error message and logged — never swallowed.
 
 **Remediation (deferred)**: either harden `parseArguments` (tolerate the gateway's `{}` prefix) or drop the
 non-stream fallback for this gateway. Needs user agreement because it changes agent behaviour.
+
+## KI-32 — AIS has no admission proposal for 2026 or 2027 (Open)
+
+Observed 2026-12-03 while collecting the 2027 proposals (`plans/de-an-tuyen-sinh-2027.md`, decision D8).
+
+**Evidence**: `data/de_an_tuyen_sinh_2027/` was built from the source site's sitemap; 18 of the 19 target
+schools have a proposal page. For AIS (Học viện Quốc tế) the sitemap has no detail page and 7 guessed URLs
+all return 404. There is also no `[AIS]` file in the 2026 set (`data/de_an_tuyen_sinh/`), so the school has
+no row at all in `de_an_tuyen_sinh` for either year and does not appear on the Đề án page.
+
+**Impact**: users cannot look up AIS proposals; `GET /api/de-an/AIS` → 404 (honest — no data to show).
+
+**Remediation**: when the source publishes a page, save it as `[AIS] - [Tên trường].md` in
+`data/de_an_tuyen_sinh_2027/` (UTF-8, no BOM) and re-run `node backend/scripts/import-de-an-2027.js --apply`
+(the `WHERE NOT EXISTS` guard makes it idempotent), or rebuild with `npm run db:init` after approval.
+Alternatively add the school's official PDF/Markdown as a new year folder per PLAYBOOKS §4.
 
 ## Out of scope / not changed
 

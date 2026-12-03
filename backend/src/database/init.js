@@ -292,21 +292,32 @@ function parseMD(filePath) {
 
 function importDeAn(db) {
   console.log('Importing de an tuyen sinh...');
-  const dir = path.join(DATA_DIR, 'de_an_tuyen_sinh');
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
-  let count = 0;
+  // Year folders: the 2026 set stays in de_an_tuyen_sinh/, the 2027 set was
+  // collected into de_an_tuyen_sinh_2027/. The folder decides the `nam` tag.
+  const sources = [
+    { dir: 'de_an_tuyen_sinh', nam: 2026 },
+    { dir: 'de_an_tuyen_sinh_2027', nam: 2027 },
+  ];
 
   try {
-    const stmt = db.prepare('INSERT OR IGNORE INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nguon) VALUES (?, ?, ?, ?)');
+    const stmt = db.prepare(
+      'INSERT OR IGNORE INTO de_an_tuyen_sinh (ma_truong, ten_truong, noi_dung, nguon, nam) VALUES (?, ?, ?, ?, ?)'
+    );
     db.run('BEGIN TRANSACTION');
-    for (const file of files) {
-      try {
-        const data = parseMD(path.join(dir, file));
-        stmt.run([data.ma_truong, data.ten_truong, data.noi_dung, '']);
-        count++;
-      } catch (e) {
-        console.error(`  Error importing proposal file ${file}:`, e.message);
+    for (const source of sources) {
+      const dir = path.join(DATA_DIR, source.dir);
+      const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
+      let count = 0;
+      for (const file of files) {
+        try {
+          const data = parseMD(path.join(dir, file));
+          stmt.run([data.ma_truong, data.ten_truong, data.noi_dung, '', source.nam]);
+          count++;
+        } catch (e) {
+          console.error(`  Error importing proposal file ${source.dir}/${file}:`, e.message);
+        }
       }
+      console.log(`  Imported ${count} records (${source.nam})`);
     }
     db.run('COMMIT');
     stmt.free();
@@ -314,7 +325,6 @@ function importDeAn(db) {
     db.run('ROLLBACK');
     console.error('Error importing de an:', e.message);
   }
-  console.log(`  Imported ${count} records`);
 }
 
 async function main() {
@@ -367,7 +377,8 @@ async function main() {
     ma_truong TEXT,
     ten_truong TEXT,
     noi_dung TEXT,
-    nguon TEXT
+    nguon TEXT,
+    nam INTEGER NOT NULL DEFAULT 2026
   )`);
 
   ensureProgramStatsSchema(db);
@@ -390,4 +401,4 @@ if (require.main === module) {
   main().catch(console.error);
 }
 
-module.exports = { main, initDatabase };
+module.exports = { main };

@@ -9,6 +9,7 @@ import rehypeRaw from 'rehype-raw'
 import rehypeSlug from 'rehype-slug'
 import GithubSlugger from 'github-slugger'
 import { getDeAn, getDeAnByMaTruong } from '@/lib/api'
+import { groupSchoolsByCode, pickDefaultYear } from '@/lib/deAnHelpers'
 
 function StepIndicator({ currentStep }) {
   const steps = [
@@ -180,8 +181,9 @@ function TableOfContents({ headings, isVisible, onToggle }) {
 }
 
 export default function DeAnTuyenSinh() {
-  const [schoolList, setSchoolList] = useState([])
+  const [schools, setSchools] = useState([])
   const [selectedSchool, setSelectedSchool] = useState(null)
+  const [selectedYear, setSelectedYear] = useState(null)
   const [schoolDetail, setSchoolDetail] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [loading, setLoading] = useState(false)
@@ -199,7 +201,7 @@ export default function DeAnTuyenSinh() {
     setError('')
     try {
       const res = await getDeAn({ limit: 500 })
-      setSchoolList(res.data.data)
+      setSchools(groupSchoolsByCode(res.data.data))
     } catch (err) {
       console.error(err)
       setError('Không thể tải danh sách trường. Vui lòng thử lại.')
@@ -208,16 +210,13 @@ export default function DeAnTuyenSinh() {
     }
   }
 
-  const handleSelectSchool = async (school) => {
+  const fetchDetail = async (maTruong, nam) => {
     const requestId = ++requestIdRef.current
     setLoading(true)
     setError('')
-    setSelectedSchool(school)
     setSchoolDetail(null)
-    setStep(2)
-    setShowToc(true)
     try {
-      const res = await getDeAnByMaTruong(school.ma_truong)
+      const res = await getDeAnByMaTruong(maTruong, nam ? { nam } : undefined)
       if (requestId !== requestIdRef.current) return
       setSchoolDetail(res.data.data)
     } catch (err) {
@@ -229,16 +228,33 @@ export default function DeAnTuyenSinh() {
     }
   }
 
+  const handleSelectSchool = (school) => {
+    const year = pickDefaultYear(school)
+    setSelectedSchool(school)
+    setSelectedYear(year)
+    setStep(2)
+    setShowToc(true)
+    fetchDetail(school.ma_truong, year)
+  }
+
+  const handleSelectYear = (year) => {
+    if (!selectedSchool || year === selectedYear) return
+    setSelectedYear(year)
+    setShowToc(true)
+    fetchDetail(selectedSchool.ma_truong, year)
+  }
+
   const goBack = () => {
     requestIdRef.current += 1
     setLoading(false)
     setError('')
     setStep(1)
     setSelectedSchool(null)
+    setSelectedYear(null)
     setSchoolDetail(null)
   }
 
-  const filteredSchools = schoolList.filter(s =>
+  const filteredSchools = schools.filter(s =>
     s.ten_truong.toLowerCase().includes(searchTerm.toLowerCase()) ||
     s.ma_truong.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -255,7 +271,7 @@ export default function DeAnTuyenSinh() {
         <BookOpen className="h-8 w-8 text-primary" />
         <div>
           <h1 className="text-2xl font-bold">Đề án tuyển sinh</h1>
-          <p className="text-muted-foreground">Tra cứu đề án tuyển sinh các trường đại học năm 2026</p>
+          <p className="text-muted-foreground">Tra cứu đề án tuyển sinh các trường đại học năm 2026–2027</p>
         </div>
       </div>
 
@@ -301,6 +317,22 @@ export default function DeAnTuyenSinh() {
                         {school.ma_truong}
                       </div>
                       <div className="font-medium text-sm line-clamp-2 min-h-[40px]">{school.ten_truong}</div>
+                      {school.years.length > 0 && (
+                        <div className="flex gap-1 mt-2">
+                          {school.years.map((year) => (
+                            <span
+                              key={year}
+                              className={`text-[11px] px-1.5 py-0.5 rounded font-mono ${
+                                year === school.years[0]
+                                  ? 'bg-primary text-primary-foreground'
+                                  : 'bg-muted text-muted-foreground'
+                              }`}
+                            >
+                              {year}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                     <FileText className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors ml-2 shrink-0" />
                   </div>
@@ -319,7 +351,7 @@ export default function DeAnTuyenSinh() {
       {/* STEP 2: Xem đề án */}
       {step === 2 && (
         <div>
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
             <Button variant="ghost" size="sm" onClick={goBack}>
               <ArrowLeft className="h-4 w-4 mr-1" /> Đổi trường
             </Button>
@@ -327,8 +359,28 @@ export default function DeAnTuyenSinh() {
               <span className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-bold text-sm font-mono">
                 {selectedSchool?.ma_truong}
               </span>
+              <span className="px-2 py-1 rounded-lg bg-primary text-primary-foreground font-bold text-sm font-mono">
+                {schoolDetail?.nam ?? selectedYear}
+              </span>
               <span className="text-sm font-medium">{selectedSchool?.ten_truong}</span>
             </div>
+            {selectedSchool?.years?.length > 1 && (
+              <div className="flex items-center gap-1 rounded-lg border p-1">
+                {selectedSchool.years.map((year) => (
+                  <button
+                    key={year}
+                    onClick={() => handleSelectYear(year)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-bold font-mono transition-colors ${
+                      year === selectedYear
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {year}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {loading ? (
@@ -339,7 +391,7 @@ export default function DeAnTuyenSinh() {
                 <div className="flex flex-col items-center text-center text-red-700">
                   <AlertTriangle className="h-10 w-10 mb-3" />
                   <p>{error}</p>
-                  <Button variant="outline" size="sm" className="mt-4" onClick={() => handleSelectSchool(selectedSchool)}>
+                  <Button variant="outline" size="sm" className="mt-4" onClick={() => fetchDetail(selectedSchool.ma_truong, selectedYear)}>
                     Thử lại
                   </Button>
                 </div>

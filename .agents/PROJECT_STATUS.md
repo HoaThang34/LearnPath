@@ -60,7 +60,8 @@
 
 | Source | Format | Count | Table |
 |---|---|---|---|
-| `data/de_an_tuyen_sinh/` | Markdown | 307 files | `de_an_tuyen_sinh` |
+| `data/de_an_tuyen_sinh/` | Markdown | 307 files (2026) | `de_an_tuyen_sinh` |
+| `data/de_an_tuyen_sinh_2027/` | Markdown | 18 files (2027) | `de_an_tuyen_sinh` |
 | `data/diem_chuan/*.json` | JSON | 37 school keys / 2,617 marks | `diem_chuan` |
 | `data/diem_thptqg_2026/*.csv` | CSV | 1,131,975 rows | `diem_thi_thptqg` |
 | `data/khoi_thi/theo_khoi_thi/` | TXT | 260 files → 245 live / 281 parser | `khoi_thi` |
@@ -83,7 +84,7 @@ Live DB coverage:
 | Home | Works | Public; marketing stats are static; auth-aware CTA |
 | Login/Register | Works | Vietnamese UI; confirmation validation; auto-login; redirect back to the intended page |
 | Change password | Works | `/doi-mat-khau`; required after temporary password; revokes other sessions |
-| Admission proposals | Works (protected) | 307 rows; real total; detail error/retry fixed; TOC IDs fixed |
+| Admission proposals | Works (protected) | 325 rows (307 schools × 2026 + 18 × 2027); year chips + year switcher; real total; detail error/retry fixed; TOC IDs fixed |
 | Benchmark scores | Partial (protected) | 5 methods; pagination fixed; `nhom_nganh` removed; data mapping/coverage open |
 | Exam blocks | Partial (protected) | 245 live blocks; 281 after rebuild; source vs joined count clarified |
 | THPTQG ranking | Partial (protected) | Errors shown; calculation semantics still wrong; warning added |
@@ -181,6 +182,15 @@ Live DB coverage:
 - **F4 Frontend**: `getAdmissionStats`/`getSnapshots`/`compareTwoSnapshots`… in `api.js`; pure `lib/admissionStats.js` + `lib/snapshotHelpers.js`; `AdmissionStatsPanel.jsx` (D3 bar Q + line N, indicator × year matrix, 3 disclaimers) under the F card in `CareerMap.jsx`; new lazy page `/so-sanh-tien-trinh` (list, 2-mark compare, overlaid RIASEC radar, diff tables, "Hỏi AI Agent" → `/tro-ly-ai?compare=a,b`); `TroLyAI` auto-sends that question **once** (ref guard + query cleared); nav item + link from the interest result page.
 - **F5 Verification**: backend `npm test` **315/315**, `npm run test:db` **14/14**, frontend `npm test` **40/40**, `npm run build` pass (3,064 modules); live smoke on a temp auth DB + real admission DB: 29 checks (401 anon, `available:true` 72 programs, every `nv1Status=NO_DATA`, `labels.fulfillmentRate="Tỷ lệ thực hiện chỉ tiêu"`, `major_name` standard/empty, 400/404 paths, snapshot create/dedupe/compare, interest-submit hook). Docs updated: `AGENTS.md`, `.agents/README|ARCHITECTURE|PROJECT_CONTEXT|TESTING|PLAYBOOKS|KNOWN_ISSUES` (new **KI-28**).
 - Not changed: no commit/push/PR; live admission DB tables other than the additive `program_admission_stats`; ranking/year/mapping semantics.
+
+### Session 9 — 2026-12-03 (đề án tuyển sinh 2027, `plans/de-an-tuyen-sinh-2027.md`)
+
+- **F1 Schema/importer**: `init.js` DDL adds `nam INTEGER NOT NULL DEFAULT 2026`; `importDeAn` now imports `data/de_an_tuyen_sinh/` (2026) + `data/de_an_tuyen_sinh_2027/` (2027, folder decides the tag); also fixed a pre-existing crash (`module.exports = { main, initDatabase }` referenced a non-existent symbol, breaking `npm run db:init`). Isolated import verified: 307 + 18 = 325 rows, live DB hash unchanged.
+- **F2 Live migration**: new `backend/scripts/import-de-an-2027.js` (dry-run default, `--apply` = backup → `ALTER TABLE` + backfill + 18 rows `WHERE NOT EXISTS` + unique index `idx_de_an_ma_nam`, through `writeAdmission` with `quick_check`); backup `learnpath-backup-20261203-030612.db` in `$env:TEMP`; live DB now **325 rows** (307 `nam=2026` + 18 `nam=2027`), 307 distinct schools.
+- **F3–F5 Backend**: `/api/de-an` accepts optional `?nam=` (400 invalid) on list+detail, detail defaults to the newest year; agent tool `get_de_an_excerpt` gains `year`, defaults to newest, `GROUP BY ma_truong` fixes the false `canChonTruong`, returns `nam`; admin meta adds required `nam` (2000–2100) + `searchColumns` + `uniqueTogether` → `checkUnique` 409 `Đề án tuyển sinh đã tồn tại với ma_truong=…, nam=…`.
+- **F6 Frontend**: `getDeAnByMaTruong(maTruong, params)`; new pure `lib/deAnHelpers.js` (`groupSchoolsByCode`, `pickDefaultYear`); `DeAnTuyenSinh.jsx` groups schools into one card with year chips (newest highlighted), step 2 has a year badge + `2027|2026` switcher reloading content+TOC; copy updated to "2026–2027" (page subtitle + `TrangChu`).
+- **F7–F8 Verification**: API smoke on live DB (temp auth DB) 10/10 (`total=325/18/307`, `?nam=abc`→400, detail default 2027/`?nam=2026`→old, 404, 401); admin smoke on temp DBs 14/14 (meta, search, 400 missing year, 409 duplicate with Vietnamese message, PATCH conflict, backups, audit `entity=de_an_tuyen_sinh`); backend `npm test` **328/328** (new `deAnApi.test.js` 7), frontend `npm test` **44/44** (new `deAnHelpers.test.js` 4) + `npm run build` pass; live DB SHA-256 unchanged outside F2. Data committed by the user as `78de462`; no commit made by the agent.
+- Known gap: **AIS** has no source page → no 2026/2027 proposal (logged in `KNOWN_ISSUES.md`).
 
 ## 7. Priorities
 

@@ -192,18 +192,18 @@ cd frontend && npm test && npm run build
 
 ## 7. Checklist theo dõi tiến độ
 
-- [ ] **D1–D8**: bạn duyệt (trả lời "duyệt theo khuyến nghị" hoặc chỉnh từng mục)
-- [ ] F1 — `init.js` + test cách ly: 307 (2026) + 18 (2027) = 325 trong DB tạm
-- [ ] F2 — script migration: dry-run OK → backup `$env:TEMP` → `--apply` → inspect-db 325 → restart backend
-- [ ] F3 — `deAn.js` + `deAnApi.test.js`
-- [ ] F4 — `tools.js get_de_an_excerpt` + fixture/tests agent
-- [ ] F5 — `dataSchema.js` (+ `adminData.js` nếu D6a) + fixture/admin tests
-- [ ] F6 — `api.js`, `DeAnTuyenSinh.jsx`, `TrangChu.jsx`, `deAnHelpers.js` + frontend tests + build
-- [ ] F7 — smoke API (bảng ở F7) + admin smoke temp DB + UI checklist tay (chip 2027/2026, đổi năm, TOC, console sạch)
-- [ ] F8 — `backend npm test` / `frontend npm test` / `npm run build` toàn bộ pass
-- [ ] F9 — 10 file tài liệu ở bảng trên
-- [ ] Chụp `Get-FileHash` trước/sau các pha code để chứng minh không ghi DB ngoài F2
-- [ ] Báo cáo nghiệm thu: file đã sửa, lệnh đã chạy, kết quả thật, rủi ro còn lại — **không commit/push** trừ khi được yêu cầu
+- [x] **D1–D8**: bạn duyệt qua "Tiến hành triển khai plan sau" (khuyến nghị giữ nguyên)
+- [x] F1 — `init.js` + test cách ly: 307 (2026) + 18 (2027) = 325 trong DB tạm (đồng thời sửa crash có sẵn `module.exports = { main, initDatabase }`)
+- [x] F2 — script migration: dry-run OK → backup `$env:TEMP\learnpath-backup-20261203-030612.db` → `--apply` (18 dòng, quick_check ok) → inspect-db 325 (backend chưa chạy nên không cần restart)
+- [x] F3 — `deAn.js` (`?nam` list/detail, `parseYear`) + `deAnApi.test.js` 7/7
+- [x] F4 — `tools.js get_de_an_excerpt` (`year`, `GROUP BY ma_truong`, trả `nam`) + fixture/tests agent (agentTools + agentApi)
+- [x] F5 — `dataSchema.js` (`nam` required + `searchColumns` + `uniqueTogether`) + `adminData.js` `checkUnique` 409 + fixture/admin tests 15/15
+- [x] F6 — `api.js`, `DeAnTuyenSinh.jsx` (chip năm, đổi năm), `TrangChu.jsx`, `deAnHelpers.js` + `deAnHelpers.test.js` 4/4 + build
+- [x] F7 — smoke API 10/10 (live DB, temp auth) + admin smoke temp DB 14/14 (409 tiếng Việt, audit, backup) — **UI checklist tay (chip, đổi năm, TOC, console) còn lại cho bạn**
+- [x] F8 — `backend npm test` **328/328** / `frontend npm test` **44/44** / `npm run build` toàn bộ pass
+- [x] F9 — 10 file tài liệu ở bảng trên (thêm KI-32 AIS + ghi nhận drift `khoi_thi` 245→281 có trước)
+- [x] Chụp `Get-FileHash` trước/sau các pha code: hash không đổi ở F1/F3–F9; chỉ F2 ghi DB (đúng dự kiến)
+- [x] Báo cáo nghiệm thu: file đã sửa, lệnh đã chạy, kết quả thật, rủi ro còn lại — **không commit/push**
 
 ---
 

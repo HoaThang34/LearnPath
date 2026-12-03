@@ -141,7 +141,7 @@ Expected:
 - Unauthenticated data request → `401`; response must not contain admission rows.
 - Register → `201`; `Set-Cookie` includes `lp_session`, `HttpOnly`, `SameSite=Lax`, `Path=/`; no token in the JSON body.
 - `/me` returns `{ data: { user: { id, username, createdAt } } }`; no `password_hash`.
-- Authenticated `/api/de-an?limit=2` → `200`, `total=307`.
+- Authenticated `/api/de-an?limit=2` → `200`, `total=325`.
 - Logout → `204`; a later `/api/auth/me` or data request → `401`.
 
 Additional auth checks:
@@ -177,8 +177,12 @@ Expected on the current live DB:
 
 | Check | Expected |
 |---|---|
-| `/api/de-an?limit=2` | `total=307`, `data.length=2` |
-| `/api/de-an?...search=Hà Nội` | `total=35` |
+| `/api/de-an?limit=2` | `total=325`, `data.length=2` |
+| `/api/de-an?...search=Hà Nội` | `total=36` (35 in 2026 + the BKA 2027 row) |
+| `/api/de-an?nam=2027` | `total=18` |
+| `/api/de-an?nam=2026` | `total=307` |
+| `/api/de-an/BKA` | `data.nam=2027` (newest year by default) |
+| `/api/de-an/BKA?nam=2026` | `data.nam=2026`, the 2026 Markdown |
 | `/api/diem-chuan?limit=2` | `total=2617`, `data.length=2` |
 | `/api/khoi-thi` | 245 rows (live DB); 281 after an approved rebuild |
 | `/api/khoi-thi/A00` | `so_truong=232`, `truong.length=25`, BKA `so_nganh=82` |
@@ -203,6 +207,7 @@ foreach ($path in @(
   'de-an?limit=0',
   'de-an?offset=-1',
   'de-an?limit=1001',
+  'de-an?nam=abc',
   'diem-chuan?limit=abc',
   'diem-chuan?offset=-1'
 )) {
@@ -524,7 +529,7 @@ Expected headline for the live DB:
 khoi_thi: 245
 truong: 260
 diem_chuan: 2617
-de_an_tuyen_sinh: 307
+de_an_tuyen_sinh: 325
 diem_thi_thptqg: 1131975
 source block codes: 281
 skipped block files: 1
@@ -560,13 +565,14 @@ Skipped 1 files without a valid block header:
 Imported 260 schools
 Total imported: 2617 records
 Imported 1131975 records
-Imported 307 records
+Imported 307 records (2026)
+Imported 18 records (2027)
 Database initialization complete!
 ```
 
 Expected temp-DB data:
 
-- 281 blocks; 260 schools; 2,617 score rows; 307 proposals; 1,131,975 candidates.
+- 281 blocks; 260 schools; 2,617 score rows; 325 proposals (307 × 2026 + 18 × 2027, 307 distinct schools); 1,131,975 candidates.
 - 12 zero score cells; 5 all-null candidate rows.
 - 1 skipped block file.
 

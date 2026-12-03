@@ -69,12 +69,16 @@ const DATA_TABLES = [
     table: 'de_an_tuyen_sinh',
     label: 'Đề án tuyển sinh',
     primaryKey: 'id',
-    searchColumns: ['ma_truong', 'ten_truong', 'nguon'],
+    searchColumns: ['ma_truong', 'ten_truong', 'nguon', 'nam'],
     defaultSort: 'id',
+    // One proposal per school per year (D6a): enforced in checkUnique and by
+    // the idx_de_an_ma_nam unique index.
+    uniqueTogether: ['ma_truong', 'nam'],
     columns: [
       { name: 'id', type: 'integer', readOnly: true, sortable: true },
       { name: 'ma_truong', type: 'string', nullable: true, maxLength: 32, sortable: true },
       { name: 'ten_truong', type: 'string', nullable: true, maxLength: 255, sortable: true },
+      { name: 'nam', type: 'integer', required: true, nullable: false, min: 2000, max: 2100, sortable: true },
       { name: 'noi_dung', type: 'text', nullable: true, maxLength: 1000000, sortable: false, listOmit: true },
       { name: 'nguon', type: 'string', nullable: true, maxLength: 512, sortable: true },
     ],
