@@ -22,6 +22,7 @@ import {
   PanelLeftClose,
   BookOpenCheck,
   Gamepad2,
+  Download,
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { Button, buttonVariants } from './ui/button'
@@ -40,6 +41,7 @@ const menuItems = [
   { path: '/kham-pha-so-thich', label: 'Sở thích nghề nghiệp', icon: Compass },
   { path: '/so-sanh-tien-trinh', label: 'So sánh tiến trình', icon: History },
   { path: '/tro-ly-ai', label: 'Trợ lý AI', icon: Bot },
+  { path: '/tai-ung-dung', label: 'Tải ứng dụng', icon: Download },
 ]
 
 export default function Layout({ children }) {
@@ -497,6 +499,16 @@ export default function Layout({ children }) {
 
             {/* Top Right: Giữ lại nút "thông tin cá nhân" ở góc bên trên tay phải */}
             <div className="flex items-center gap-2">
+              {location.pathname !== '/tai-ung-dung' && (
+                <Link
+                  to="/tai-ung-dung"
+                  className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                  title="Tải ứng dụng Android / iOS"
+                >
+                  <Download className="mr-1.5 h-4 w-4 shrink-0" />
+                  <span className="hidden sm:inline">Tải ứng dụng</span>
+                </Link>
+              )}
               {loading ? (
                 <div className="h-9 w-28 animate-pulse rounded-md bg-muted" aria-hidden="true" />
               ) : user ? (
@@ -627,8 +639,11 @@ export default function Layout({ children }) {
                     © 2026 LearnPath - Hệ thống tư vấn hướng nghiệp
                   </span>
                 </div>
-                <div className="text-sm text-muted-foreground">
-                  Dữ liệu tuyển sinh năm 2026
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <Link to="/tai-ung-dung" className="hover:text-foreground hover:underline">
+                    Tải ứng dụng Android / iOS
+                  </Link>
+                  <span>Dữ liệu tuyển sinh năm 2026</span>
                 </div>
               </div>
             </div>

@@ -16,6 +16,7 @@ import KhaoSat from './pages/KhaoSat'
 import IntroVideo from './components/IntroVideo'
 import PhanTichNangLuc from './pages/PhanTichNangLuc'
 import InterestLanding from './pages/InterestLanding'
+import TaiUngDung from './pages/TaiUngDung'
 
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const InterestRunner = lazy(() => import('./pages/InterestRunner'))
@@ -91,6 +92,7 @@ function App() {
               <Route path="/dang-nhap" element={<AuthPage mode="login" />} />
               <Route path="/dang-ky" element={<AuthPage mode="register" />} />
               <Route path="/doi-mat-khau" element={<ChangePasswordPage />} />
+              <Route path="/tai-ung-dung" element={<TaiUngDung />} />
               <Route
                 path="/chuong-trinh-hoc"
                 element={
